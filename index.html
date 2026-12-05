@@ -397,8 +397,11 @@ return false;
 
 const name=file.name.toLowerCase();
 
-return name.endsWith(".png") ||
-name==="club-collection-logo.jpg";
+return (
+(name.endsWith(".png") ||
+name==="club-collection-logo.jpg") &&
+!name.includes("stellar-media")
+);
 
 });
 
