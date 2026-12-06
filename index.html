@@ -389,6 +389,17 @@ throw new Error("Impossible de récupérer les fichiers GitHub.");
 
 const files=await response.json();
 
+const requestedLogos = [
+"2 chansons une voix.png",
+"clubbing party.jpg",
+"dance classic.jpg",
+"dj toche.jpg",
+"eurodance 80.jpg",
+"french.jpg",
+"into the mixx.jpg",
+"toute la dance.jpg"
+];
+
 const imageFiles=files.filter(file=>{
 
 if(file.type!=="file" || !file.download_url){
@@ -398,10 +409,11 @@ return false;
 const name=file.name.toLowerCase();
 
 return (
-(name.endsWith(".png") ||
-name==="club-collection-logo.jpg") &&
-!name.includes("stellar-media")
-);
+name.endsWith(".png") ||
+name==="club-collection-logo.jpg" ||
+requestedLogos.includes(name)
+) &&
+!name.includes("stellar-media");
 
 });
 
@@ -462,4 +474,3 @@ loadGitHubLogos();
 </script>
 
 </body>
-</html>
