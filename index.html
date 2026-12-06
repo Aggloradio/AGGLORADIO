@@ -21,6 +21,41 @@ header{text-align:center;padding:30px 15px;background:rgba(0,0,0,.45);border-bot
 .logo span{color:#00aaff}
 header p{margin-top:10px;color:#b9c9df;font-size:15px}
 
+/* NAVIGATION */
+
+.navigation{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+padding:15px 10px;
+background:rgba(5,10,25,.90);
+border-bottom:1px solid rgba(0,170,255,.35);
+flex-wrap:wrap
+}
+
+.navigation a{
+color:white;
+text-decoration:none;
+font-size:15px;
+font-weight:bold;
+letter-spacing:1px;
+padding:11px 22px;
+border:1px solid rgba(0,170,255,.45);
+border-radius:25px;
+transition:.3s
+}
+
+.navigation a:hover{
+background:linear-gradient(90deg,#007bff,#00c8ff);
+box-shadow:0 0 18px rgba(0,170,255,.5);
+transform:translateY(-2px)
+}
+
+html{
+scroll-behavior:smooth
+}
+
 main{flex:1;display:flex;flex-direction:column;align-items:center;padding:35px 15px;width:100%}
 
 /* LECTEUR */
@@ -154,6 +189,15 @@ footer a:hover{text-decoration:underline}
 .radio-icon{width:110px;height:110px;font-size:52px}
 .clock{font-size:30px}
 body{background-attachment:scroll}
+
+.navigation{
+gap:8px;
+}
+
+.navigation a{
+font-size:13px;
+padding:10px 15px;
+}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -169,11 +213,19 @@ body{background-attachment:scroll}
 <p>Les tubes de votre génération!</p>
 </header>
 
+<!-- NAVIGATION PRINCIPALE -->
+
+<nav class="navigation" aria-label="Navigation principale">
+<a href="#ecouter">ÉCOUTER</a>
+<a href="#emissions">ÉMISSIONS</a>
+<a href="mailto:aggloradio@mail.com">CONTACT</a>
+</nav>
+
 <main>
 
 <!-- LECTEUR RADIO -->
 
-<section class="player">
+<section class="player" id="ecouter">
 
 <div class="radio-icon">🎙️</div>
 <h1>AGGLORADIO</h1>
@@ -232,7 +284,7 @@ Chargement de nos logos...
 
 <!-- GRILLE DES PROGRAMMES -->
 
-<section class="programs">
+<section class="programs" id="emissions">
 
 <h2 class="programs-title">GRILLE DES PROGRAMMES</h2>
 <p class="programs-subtitle">VOTRE WEEK-END EN MUSIQUE</p>
@@ -389,6 +441,17 @@ throw new Error("Impossible de récupérer les fichiers GitHub.");
 
 const files=await response.json();
 
+const requestedLogos = [
+"2 chansons une voix.png",
+"clubbing party.jpg",
+"dance classic.jpg",
+"dj toche.jpg",
+"eurodance 80.jpg",
+"french.jpg",
+"into the mixx.jpg",
+"toute la dance.jpg"
+];
+
 const imageFiles=files.filter(file=>{
 
 if(file.type!=="file" || !file.download_url){
@@ -398,10 +461,11 @@ return false;
 const name=file.name.toLowerCase();
 
 return (
-(name.endsWith(".png") ||
-name==="club-collection-logo.jpg") &&
-!name.includes("stellar-media")
-);
+name.endsWith(".png") ||
+name==="club-collection-logo.jpg" ||
+requestedLogos.includes(name)
+) &&
+!name.includes("stellar-media");
 
 });
 
