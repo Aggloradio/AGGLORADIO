@@ -9,15 +9,32 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
 body{
 font-family:Arial,Helvetica,sans-serif;
 background:linear-gradient(rgba(5,10,25,.82),rgba(5,10,25,.90)),url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=3000") center center/cover fixed no-repeat;
-color:white;min-height:100vh;display:flex;flex-direction:column
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column
 }
 
-header{text-align:center;padding:30px 15px;background:rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.1)}
-.logo{font-size:clamp(32px,7vw,52px);font-weight:900;letter-spacing:3px;color:white;text-shadow:0 0 20px #008cff}
+header{
+text-align:center;
+padding:30px 15px;
+background:rgba(0,0,0,.45);
+border-bottom:1px solid rgba(255,255,255,.1)
+}
+
+.logo{
+font-size:clamp(32px,7vw,52px);
+font-weight:900;
+letter-spacing:3px;
+color:white;
+text-shadow:0 0 20px #008cff
+}
+
 .logo span{color:#00aaff}
 header p{margin-top:10px;color:#b9c9df;font-size:15px}
 
@@ -52,156 +69,169 @@ box-shadow:0 0 18px rgba(0,170,255,.5);
 transform:translateY(-2px)
 }
 
-html{
-scroll-behavior:smooth
+main{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:35px 15px;
+width:100%
 }
 
-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:35px 15px;width:100%}
-
-/* LECTEUR */
+/* LECTEUR RADIO */
 
 .player{
-width:100%;max-width:460px;background:rgba(10,17,34,.94);
-border:1px solid rgba(0,170,255,.4);border-radius:25px;
-padding:30px 25px;text-align:center;
+width:100%;
+max-width:460px;
+background:rgba(10,17,34,.94);
+border:1px solid rgba(0,170,255,.4);
+border-radius:25px;
+padding:30px 25px;
+text-align:center;
 box-shadow:0 0 35px rgba(0,140,255,.25)
 }
 
 .radio-icon{
-width:135px;height:135px;margin:0 auto 22px;border-radius:50%;
+width:135px;
+height:135px;
+margin:0 auto 22px;
+border-radius:50%;
 background:linear-gradient(145deg,#007bff,#00d4ff);
-display:flex;align-items:center;justify-content:center;font-size:65px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px;
 box-shadow:0 0 30px rgba(0,170,255,.45)
 }
 
 .player h1{font-size:27px;margin-bottom:8px}
 .subtitle{color:#a9bdd7;font-size:14px;margin-bottom:25px}
 
-.clock{font-size:36px;font-weight:bold;letter-spacing:3px;color:#00baff;text-shadow:0 0 15px rgba(0,170,255,.5);margin:15px 0 5px;font-variant-numeric:tabular-nums}
-.date{color:#b9c9df;font-size:14px;text-transform:capitalize;margin-bottom:20px}
+.clock{
+font-size:36px;
+font-weight:bold;
+letter-spacing:3px;
+color:#00baff;
+text-shadow:0 0 15px rgba(0,170,255,.5);
+margin:15px 0 5px;
+font-variant-numeric:tabular-nums
+}
 
-audio{width:100%;margin:10px 0 20px;height:45px}
+.date{
+color:#b9c9df;
+font-size:14px;
+text-transform:capitalize;
+margin-bottom:20px
+}
+
+audio{
+width:100%;
+margin:10px 0 20px;
+height:45px
+}
 
 .play-button{
-border:none;background:linear-gradient(90deg,#007bff,#00c8ff);
-color:white;font-size:17px;font-weight:bold;padding:16px 35px;
-border-radius:40px;cursor:pointer;transition:.3s;width:100%
+border:none;
+background:linear-gradient(90deg,#007bff,#00c8ff);
+color:white;
+font-size:17px;
+font-weight:bold;
+padding:16px 35px;
+border-radius:40px;
+cursor:pointer;
+transition:.3s;
+width:100%
 }
-.play-button:hover{transform:scale(1.04);box-shadow:0 0 25px rgba(0,170,255,.5)}
 
-.status{margin-top:20px;color:#9fb4ce;font-size:13px;min-height:18px}
+.play-button:hover{
+transform:scale(1.04);
+box-shadow:0 0 25px rgba(0,170,255,.5)
+}
+
+.status{
+margin-top:20px;
+color:#9fb4ce;
+font-size:13px;
+min-height:18px
+}
 
 /* BANDEAU ACTUALITES */
 
-.news-banner{width:100%;overflow:hidden;background:red;color:white;padding:12px 0;margin-top:15px;white-space:nowrap;border-radius:5px}
-.news-banner span{display:inline-block;padding-left:100%;animation:scroll-banner 18s linear infinite;font-size:15px;font-weight:bold}
-@keyframes scroll-banner{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.news-banner{
+width:100%;
+overflow:hidden;
+background:red;
+color:white;
+padding:12px 0;
+margin-top:15px;
+white-space:nowrap;
+border-radius:5px
+}
+
+.news-banner span{
+display:inline-block;
+padding-left:100%;
+animation:scroll-banner 18s linear infinite;
+font-size:15px;
+font-weight:bold
+}
+
+@keyframes scroll-banner{
+0%{transform:translateX(0)}
+100%{transform:translateX(-100%)}
+}
 
 /* EGALISEUR */
 
-.equalizer{height:45px;display:flex;justify-content:center;align-items:center;gap:5px;margin:20px 0}
-.equalizer span{width:5px;height:12px;border-radius:5px;background:#00baff}
-.equalizer.active span{animation:equalize .7s infinite ease-in-out alternate}
+.equalizer{
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:5px;
+margin:20px 0
+}
+
+.equalizer span{
+width:5px;
+height:12px;
+border-radius:5px;
+background:#00baff
+}
+
+.equalizer.active span{
+animation:equalize .7s infinite ease-in-out alternate
+}
+
 .equalizer span:nth-child(2n){animation-delay:.2s}
 .equalizer span:nth-child(3n){animation-delay:.4s}
-@keyframes equalize{from{height:8px}to{height:40px}}
+
+@keyframes equalize{
+from{height:8px}
+to{height:40px}
+}
 
 /* PARTENAIRE */
 
-.partner{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#b9c9df;font-size:14px}
-.partner img{display:block;width:150px;max-width:80%;height:auto;max-height:75px;object-fit:contain;margin:12px auto 0;background:white;border-radius:5px;padding:5px}
-
-/* BANDEAU LOGOS */
-
-.logos-section{
-width:100%;max-width:1000px;margin:30px auto 0;padding:18px 0;
-background:rgba(10,17,34,.96);
-border:1px solid rgba(0,170,255,.4);border-radius:18px;
-box-shadow:0 0 25px rgba(0,140,255,.18);overflow:hidden
+.partner{
+margin-top:28px;
+padding-top:20px;
+border-top:1px solid rgba(255,255,255,.12);
+color:#b9c9df;
+font-size:14px
 }
 
-.logos-title{text-align:center;font-size:19px;color:#00baff;font-weight:bold;letter-spacing:2px;margin-bottom:15px}
-
-.logos-viewport{width:100%;overflow:hidden;position:relative}
-
-.logos-track{
-display:flex;align-items:center;width:max-content;gap:25px;
-animation:logos-scroll 35s linear infinite;will-change:transform
-}
-
-.logos-group{display:flex;align-items:center;flex-shrink:0;gap:25px}
-
-.logos-group img{
-width:145px;height:95px;object-fit:contain;flex-shrink:0;
-padding:8px;background:rgba(255,255,255,.96);
-border-radius:12px;transition:transform .3s
-}
-
-.logos-group img:hover{transform:scale(1.08)}
-
-@keyframes logos-scroll{
-from{transform:translateX(0)}
-to{transform:translateX(-50%)}
-}
-
-.logos-loading{text-align:center;color:#9fb4ce;font-size:13px;padding:15px}
-
-/* GRILLE DES PROGRAMMES */
-
-.programs{
-width:100%;max-width:1000px;margin:35px auto;padding:25px;
-background:rgba(10,17,34,.96);border:1px solid rgba(0,170,255,.4);
-border-radius:22px;box-shadow:0 0 30px rgba(0,140,255,.18)
-}
-
-.programs-title{text-align:center;font-size:clamp(24px,5vw,36px);color:white;margin-bottom:8px;text-shadow:0 0 15px #008cff}
-.programs-subtitle{text-align:center;color:#00baff;margin-bottom:25px;font-weight:bold;letter-spacing:2px}
-
-.program-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.program-day{background:rgba(32,41,67,.95);border-radius:15px;padding:16px}
-.program-day h3{text-align:center;font-size:24px;margin-bottom:15px;color:red}
-.program-day.sunday h3{color:#00c8ff}
-.program-item{background:rgba(10,17,34,.9);border-radius:9px;padding:11px;margin-bottom:9px;border-left:3px solid red}
-.sunday .program-item{border-left-color:#00baff}
-.program-time{color:#8ddcff;font-size:13px;font-weight:bold;margin-bottom:5px}
-.program-name{color:white;font-size:14px;font-weight:bold}
-.program-footer{text-align:center;color:red;font-size:20px;font-weight:bold;margin-top:25px}
-
-/* PIED DE PAGE */
-
-footer{text-align:center;padding:22px 15px;color:#8298b5;font-size:13px;background:rgba(0,0,0,.65);line-height:1.9}
-footer strong,footer a{color:#00baff}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-
-/* MOBILE */
-
-@media(max-width:650px){
-.program-columns{grid-template-columns:1fr}
-.programs{padding:15px;margin:25px auto}
-.logos-section{margin-top:22px}
-.logos-group img{width:115px;height:80px}
-.logos-track,.logos-group{gap:15px}
-}
-
-@media(max-width:480px){
-.player{padding:25px 18px}
-.radio-icon{width:110px;height:110px;font-size:52px}
-.clock{font-size:30px}
-body{background-attachment:scroll}
-
-.navigation{
-gap:8px;
-}
-
-.navigation a{
-font-size:13px;
-padding:10px 15px;
-}
-}
-
-@media(prefers-reduced-motion:reduce){
-.logos-track,.news-banner span{animation:none}
+.partner img{
+display:block;
+width:150px;
+max-width:80%;
+height:auto;
+max-height:75px;
+object-fit:contain;
+margin:12px auto 0;
+background:white;
+border-radius:5px;
+padding:5px
 }
 </style>
 </head>
@@ -210,14 +240,15 @@ padding:10px 15px;
 
 <header>
 <div class="logo">AGGLO<span>RADIO</span></div>
-<p>Les tubes de votre génération!</p>
+<p>Les tubes de votre génération !</p>
 </header>
 
 <!-- NAVIGATION PRINCIPALE -->
 
 <nav class="navigation" aria-label="Navigation principale">
 <a href="#ecouter">ÉCOUTER</a>
-<a href="#emissions">ÉMISSIONS</a>
+<a href="#emissions">GRILLE DES PROGRAMMES</a>
+<a href="#nos-emissions">NOS ÉMISSIONS</a>
 <a href="mailto:aggloradio@mail.com">CONTACT</a>
 </nav>
 
@@ -228,6 +259,7 @@ padding:10px 15px;
 <section class="player" id="ecouter">
 
 <div class="radio-icon">🎙️</div>
+
 <h1>AGGLORADIO</h1>
 <p class="subtitle">Écoutez votre webradio en direct</p>
 
@@ -247,7 +279,9 @@ padding:10px 15px;
 Votre navigateur ne supporte pas la lecture audio.
 </audio>
 
-<button class="play-button" id="playButton">▶ ÉCOUTER AGGLORADIO</button>
+<button class="play-button" id="playButton">
+▶ ÉCOUTER AGGLORADIO
+</button>
 
 <p class="status" id="status" aria-live="polite"></p>
 
@@ -261,12 +295,102 @@ Avec notre partenaire:
 </div>
 
 </section>
+<!-- BANDEAU LOGOS MUSICAUX GITHUB -->
 
-<!-- BANDEAU DEFILANT DES LOGOS GITHUB -->
+<style>
+
+.logos-section{
+width:100%;
+max-width:1000px;
+margin:30px auto 0;
+padding:18px 0;
+background:rgba(10,17,34,.96);
+border:1px solid rgba(0,170,255,.4);
+border-radius:18px;
+box-shadow:0 0 25px rgba(0,140,255,.18);
+overflow:hidden
+}
+
+.logos-title{
+text-align:center;
+font-size:19px;
+color:#00baff;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:15px
+}
+
+.logos-viewport{
+width:100%;
+overflow:hidden;
+position:relative
+}
+
+.logos-track{
+display:flex;
+align-items:center;
+width:max-content;
+gap:25px;
+animation:logos-scroll 35s linear infinite;
+will-change:transform
+}
+
+.logos-group{
+display:flex;
+align-items:center;
+flex-shrink:0;
+gap:25px
+}
+
+.logos-group img{
+width:145px;
+height:95px;
+object-fit:contain;
+flex-shrink:0;
+padding:8px;
+background:rgba(255,255,255,.96);
+border-radius:12px;
+transition:transform .3s
+}
+
+.logos-group img:hover{
+transform:scale(1.08)
+}
+
+@keyframes logos-scroll{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+
+.logos-loading{
+text-align:center;
+color:#9fb4ce;
+font-size:13px;
+padding:15px
+}
+
+@media(max-width:650px){
+
+.logos-section{margin-top:22px}
+
+.logos-group img{
+width:115px;
+height:80px
+}
+
+.logos-track,.logos-group{gap:15px}
+
+}
+
+</style>
+
+<!-- SECTION À PLACER DANS MAIN -->
 
 <section class="logos-section" aria-label="Logos et partenaires">
 
-<div class="logos-title">DÉCOUVREZ NOS UNIVERS MUSICAUX</div>
+<div class="logos-title">
+DÉCOUVREZ NOS UNIVERS MUSICAUX
+</div>
 
 <div class="logos-viewport">
 
@@ -275,93 +399,486 @@ Chargement de nos logos...
 </div>
 
 <div class="logos-track" id="logosTrack" hidden>
+
 <div class="logos-group" id="logosGroup1"></div>
+
 <div class="logos-group" id="logosGroup2" aria-hidden="true"></div>
+
 </div>
 
 </div>
 </section>
-
 <!-- GRILLE DES PROGRAMMES -->
+
+<style>
+
+.programs{
+width:100%;
+max-width:1000px;
+margin:35px auto;
+padding:25px;
+background:rgba(10,17,34,.96);
+border:1px solid rgba(0,170,255,.4);
+border-radius:22px;
+box-shadow:0 0 30px rgba(0,140,255,.18)
+}
+
+.programs-title{
+text-align:center;
+font-size:clamp(24px,5vw,36px);
+color:white;
+margin-bottom:8px;
+text-shadow:0 0 15px #008cff
+}
+
+.programs-subtitle{
+text-align:center;
+color:#00baff;
+margin-bottom:25px;
+font-weight:bold;
+letter-spacing:2px
+}
+
+.program-columns{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:20px
+}
+
+.program-day{
+background:rgba(32,41,67,.95);
+border-radius:15px;
+padding:16px
+}
+
+.program-day h3{
+text-align:center;
+font-size:24px;
+margin-bottom:15px;
+color:red
+}
+
+.program-day.sunday h3{color:#00c8ff}
+
+.program-item{
+background:rgba(10,17,34,.9);
+border-radius:9px;
+padding:11px;
+margin-bottom:9px;
+border-left:3px solid red
+}
+
+.sunday .program-item{border-left-color:#00baff}
+
+.program-time{
+color:#8ddcff;
+font-size:13px;
+font-weight:bold;
+margin-bottom:5px
+}
+
+.program-name{
+color:white;
+font-size:14px;
+font-weight:bold
+}
+
+.program-footer{
+text-align:center;
+color:red;
+font-size:20px;
+font-weight:bold;
+margin-top:25px
+}
+
+@media(max-width:650px){
+.program-columns{grid-template-columns:1fr}
+.programs{padding:15px;margin:25px auto}
+}
+
+</style>
+
+<!-- SECTION GRILLE DES PROGRAMMES -->
 
 <section class="programs" id="emissions">
 
 <h2 class="programs-title">GRILLE DES PROGRAMMES</h2>
-<p class="programs-subtitle">VOTRE WEEK-END EN MUSIQUE</p>
+
+<p class="programs-subtitle">
+VOTRE WEEK-END EN MUSIQUE
+</p>
 
 <div class="program-columns">
 
+<!-- SAMEDI -->
+
 <div class="program-day">
+
 <h3>SAMEDI</h3>
 
-<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-name">French</div></div>
-<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-name">100% Français</div></div>
-<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-name">GÉNÉRATION TUBES</div></div>
-<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-name">DRIVE POP</div></div>
-<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-name">TOP RADIO</div></div>
-<div class="program-item"><div class="program-time">14H – 16H</div><div class="program-name">MAXI TUBES</div></div>
-<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-name">DANCE SENSATION</div></div>
-<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-name">PARTY MIX</div></div>
-<div class="program-item"><div class="program-time">18H – 19H</div><div class="program-name">EXTRA CLUB</div></div>
+<div class="program-item">
+<div class="program-time">07H – 09H</div>
+<div class="program-name">French</div>
 </div>
+
+<div class="program-item">
+<div class="program-time">09H – 10H</div>
+<div class="program-name">100% Français</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">10H – 12H</div>
+<div class="program-name">GÉNÉRATION TUBES</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">12H – 13H</div>
+<div class="program-name">DRIVE POP</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">13H – 14H</div>
+<div class="program-name">TOP RADIO</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">14H – 16H</div>
+<div class="program-name">MAXI TUBES</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">16H – 17H</div>
+<div class="program-name">DANCE SENSATION</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">17H – 18H</div>
+<div class="program-name">PARTY MIX</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">18H – 19H</div>
+<div class="program-name">EXTRA CLUB</div>
+</div>
+
+</div>
+
+<!-- DIMANCHE -->
 
 <div class="program-day sunday">
+
 <h3>DIMANCHE</h3>
 
-<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-name">French</div></div>
-<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-name">100% Français</div></div>
-<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-name">GÉNÉRATION TUBES</div></div>
-<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-name">CLUB COLLECTION</div></div>
-<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-name">CHÂTEAU DES PÉPITES</div></div>
-<div class="program-item"><div class="program-time">14H – 15H</div><div class="program-name">SALUT LES SIXTIES</div></div>
-<div class="program-item"><div class="program-time">15H – 16H</div><div class="program-name">LA DIMENSION</div></div>
-<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-name">DANCE SENSATION</div></div>
-<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-name">PARTY MIX</div></div>
+<div class="program-item">
+<div class="program-time">07H – 09H</div>
+<div class="program-name">French</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">09H – 10H</div>
+<div class="program-name">100% Français</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">10H – 12H</div>
+<div class="program-name">GÉNÉRATION TUBES</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">12H – 13H</div>
+<div class="program-name">CLUB COLLECTION</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">13H – 14H</div>
+<div class="program-name">CHÂTEAU DES PÉPITES</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">14H – 15H</div>
+<div class="program-name">SALUT LES SIXTIES</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">15H – 16H</div>
+<div class="program-name">LA DIMENSION</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">16H – 17H</div>
+<div class="program-name">DANCE SENSATION</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">17H – 18H</div>
+<div class="program-name">PARTY MIX</div>
 </div>
 
 </div>
 
-<div class="program-footer">LE WEEK-END EN MUSIQUE !</div>
+</div>
+
+<div class="program-footer">
+LE WEEK-END EN MUSIQUE !
+</div>
+
+</section>
+<!-- ========================================= -->
+<!-- RUBRIQUE NOS ÉMISSIONS -->
+<!-- ========================================= -->
+
+<style>
+
+.shows-section{
+width:100%;
+max-width:1100px;
+margin:35px auto;
+padding:28px;
+background:rgba(10,17,34,.96);
+border:1px solid rgba(0,170,255,.4);
+border-radius:22px;
+box-shadow:0 0 30px rgba(0,140,255,.18)
+}
+
+.shows-title{
+text-align:center;
+font-size:clamp(26px,5vw,36px);
+color:white;
+text-shadow:0 0 15px #008cff;
+margin-bottom:10px
+}
+
+.shows-subtitle{
+text-align:center;
+color:#00baff;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:30px
+}
+
+.shows-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:20px
+}
+
+.show-card{
+background:linear-gradient(145deg,rgba(32,41,67,.98),rgba(10,17,34,.98));
+border:1px solid rgba(0,170,255,.28);
+border-radius:16px;
+padding:20px;
+text-align:center;
+transition:.3s;
+min-width:0
+}
+
+.show-card:hover{
+transform:translateY(-5px);
+border-color:#00baff;
+box-shadow:0 0 22px rgba(0,170,255,.25)
+}
+
+.show-logo{
+width:100%;
+height:125px;
+object-fit:contain;
+background:rgba(255,255,255,.96);
+border-radius:12px;
+padding:10px;
+margin-bottom:16px
+}
+
+.show-placeholder{
+width:100%;
+height:125px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0066cc,#00baff);
+border-radius:12px;
+margin-bottom:16px;
+font-size:35px;
+font-weight:900;
+color:white;
+letter-spacing:2px;
+box-shadow:inset 0 0 20px rgba(255,255,255,.15)
+}
+
+.show-card h3{
+color:#00baff;
+font-size:17px;
+margin-bottom:12px;
+letter-spacing:.5px
+}
+
+.show-card p{
+color:#c3d1e4;
+font-size:14px;
+line-height:1.65;
+min-height:105px
+}
+
+.show-tags{
+color:#8ddcff;
+font-size:11px;
+font-weight:bold;
+letter-spacing:.5px;
+margin-top:15px;
+padding-top:12px;
+border-top:1px solid rgba(255,255,255,.12)
+}
+
+.show-schedule{
+margin-top:15px;
+padding:11px;
+background:rgba(0,120,255,.12);
+border:1px solid rgba(0,170,255,.25);
+border-radius:9px;
+color:white;
+font-size:12px;
+line-height:1.7
+}
+
+.show-schedule strong{
+display:block;
+color:#00baff;
+font-size:11px;
+letter-spacing:1px;
+margin-bottom:4px
+}
+
+.shows-loading{
+text-align:center;
+color:#9fb4ce;
+padding:25px
+}
+
+.shows-footer{
+text-align:center;
+color:#00baff;
+font-size:18px;
+font-weight:bold;
+margin-top:30px
+}
+
+@media(max-width:850px){
+.shows-grid{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+}
+
+@media(max-width:550px){
+
+.shows-section{
+padding:16px;
+margin:25px auto
+}
+
+.shows-grid{
+grid-template-columns:1fr;
+gap:15px
+}
+
+.show-card{
+padding:17px
+}
+
+.show-card p{
+min-height:auto
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+.show-card{transition:none}
+.show-card:hover{transform:none}
+}
+
+</style>
+
+<section class="shows-section" id="nos-emissions">
+
+<h2 class="shows-title">NOS ÉMISSIONS</h2>
+
+<p class="shows-subtitle">
+DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX
+</p>
+
+<div id="showsLoading" class="shows-loading">
+Chargement de nos émissions...
+</div>
+
+<div class="shows-grid" id="showsGrid"></div>
+
+<div class="shows-footer">
+AGGLORADIO – LE WEEK-END EN MUSIQUE !
+</div>
 
 </section>
 
 </main>
 
+<!-- ========================================= -->
+<!-- PIED DE PAGE -->
+<!-- ========================================= -->
+
 <footer>
+
 <strong>AGGLORADIO</strong><br>
+
 Pour tout contact ou suggestion :<br>
-<a href="mailto:aggloradio@mail.com">aggloradio@mail.com</a>
+
+<a href="mailto:aggloradio@mail.com">
+aggloradio@mail.com
+</a>
+
 <br>
-© <span id="year"></span> AGGLORADIO - Tous droits réservés
+
+© <span id="year"></span>
+AGGLORADIO - Tous droits réservés
+
 </footer>
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
 
 <script>
 
-// ANNEE
+/* ANNÉE */
 
 document.getElementById("year").textContent =
 new Date().getFullYear();
 
-// HORLOGE
+
+/* HORLOGE */
 
 function updateClock(){
+
 const now = new Date();
 
 document.getElementById("clock").textContent =
 now.toLocaleTimeString("fr-FR",{
-hour:"2-digit",minute:"2-digit",second:"2-digit"
+hour:"2-digit",
+minute:"2-digit",
+second:"2-digit"
 });
 
 document.getElementById("date").textContent =
 now.toLocaleDateString("fr-FR",{
-weekday:"long",day:"numeric",month:"long",year:"numeric"
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
 });
+
 }
 
 updateClock();
 setInterval(updateClock,1000);
 
-// LECTEUR RADIO
+
+/* LECTEUR RADIO */
 
 const radio=document.getElementById("radio");
 const button=document.getElementById("playButton");
@@ -369,51 +886,80 @@ const status=document.getElementById("status");
 const equalizer=document.getElementById("equalizer");
 
 button.addEventListener("click",async()=>{
+
 if(radio.paused){
+
 status.textContent="Connexion à AGGLORADIO...";
+
 try{
+
 await radio.play();
+
 }catch(error){
-status.textContent="Impossible de démarrer le flux. Réessayez.";
+
+status.textContent=
+"Impossible de démarrer le flux. Réessayez.";
+
 }
+
 }else{
+
 radio.pause();
+
 }
+
 });
 
 radio.addEventListener("playing",()=>{
+
 button.textContent="⏸ METTRE EN PAUSE";
 status.textContent="Vous écoutez AGGLORADIO !";
 equalizer.classList.add("active");
+
 });
 
 radio.addEventListener("pause",()=>{
+
 button.textContent="▶ ÉCOUTER AGGLORADIO";
 status.textContent="Lecture en pause";
 equalizer.classList.remove("active");
+
 });
 
 radio.addEventListener("waiting",()=>{
+
 status.textContent="Chargement du flux audio...";
+
 });
 
 radio.addEventListener("error",()=>{
-status.textContent="Flux momentanément indisponible. Réessayez.";
+
+status.textContent=
+"Flux momentanément indisponible. Réessayez.";
+
 equalizer.classList.remove("active");
+
 });
 
-// CHARGEMENT AUTOMATIQUE DES LOGOS GITHUB
+
+/* CONFIGURATION GITHUB */
 
 const GITHUB_API =
 "https://api.github.com/repos/aggloradio/AGGLORADIO/contents/?ref=main";
+
+
+/* CHARGEMENT DES LOGOS DÉFILANTS */
 
 const logosTrack=document.getElementById("logosTrack");
 const logosGroup1=document.getElementById("logosGroup1");
 const logosGroup2=document.getElementById("logosGroup2");
 const logosLoading=document.getElementById("logosLoading");
 
+
 function createLogo(file){
+
 const img=document.createElement("img");
+
 img.src=file.download_url;
 img.alt=file.name;
 img.title=file.name;
@@ -425,32 +971,11 @@ img.remove();
 });
 
 return img;
+
 }
 
-async function loadGitHubLogos(){
 
-try{
-
-const response=await fetch(GITHUB_API,{
-headers:{"Accept":"application/vnd.github+json"}
-});
-
-if(!response.ok){
-throw new Error("Impossible de récupérer les fichiers GitHub.");
-}
-
-const files=await response.json();
-
-const requestedLogos = [
-"2 chansons une voix.png",
-"clubbing party.jpg",
-"dance classic.jpg",
-"dj toche.jpg",
-"eurodance 80.jpg",
-"french.jpg",
-"into the mixx.jpg",
-"toute la dance.jpg"
-];
+function loadLogos(files){
 
 const imageFiles=files.filter(file=>{
 
@@ -458,14 +983,8 @@ if(file.type!=="file" || !file.download_url){
 return false;
 }
 
-const name=file.name.toLowerCase();
-
-return (
-name.endsWith(".png") ||
-name==="club-collection-logo.jpg" ||
-requestedLogos.includes(name)
-) &&
-!name.includes("stellar-media");
+return /\.(png|jpe?g|webp|gif)$/i.test(file.name)
+&& !file.name.toLowerCase().includes("stellar-media");
 
 });
 
@@ -474,54 +993,405 @@ a.name.localeCompare(b.name,"fr")
 );
 
 if(imageFiles.length===0){
-logosLoading.textContent="Aucun logo trouvé dans la branche main.";
+
+logosLoading.textContent=
+"Aucun logo trouvé dans la branche main.";
+
 return;
+
 }
 
-// PREMIER GROUPE
+/* PREMIER GROUPE */
 
 imageFiles.forEach(file=>{
+
 logosGroup1.appendChild(createLogo(file));
+
 });
 
-// DUPLICATION POUR LE DEFILEMENT CONTINU
+/* DUPLICATION POUR LE DÉFILEMENT */
 
 imageFiles.forEach(file=>{
+
 logosGroup2.appendChild(createLogo(file));
+
 });
 
-// ATTENDRE LE CHARGEMENT DES IMAGES
+/* AFFICHAGE APRÈS CHARGEMENT */
 
-await Promise.all(
-Array.from(logosGroup1.querySelectorAll("img")).map(img=>{
+const images=Array.from(
+logosGroup1.querySelectorAll("img")
+);
+
+Promise.all(images.map(img=>{
 
 if(img.complete){
 return Promise.resolve();
 }
 
 return new Promise(resolve=>{
+
 img.addEventListener("load",resolve,{once:true});
 img.addEventListener("error",resolve,{once:true});
+
 });
 
-})
-);
+})).then(()=>{
 
 logosLoading.hidden=true;
 logosTrack.hidden=false;
 
+});
+
+}
+
+
+/* ========================================= */
+/* DESCRIPTIONS DES ÉMISSIONS */
+/* ========================================= */
+
+const shows=[
+
+{
+name:"FRENCH",
+logo:"french.jpg",
+initials:"FR",
+description:"Un rendez-vous consacré à la chanson française et à ses plus belles mélodies. Des grands classiques aux succès incontournables, retrouvez les artistes qui ont marqué plusieurs générations.",
+tags:"CHANSON FRANÇAISE • VARIÉTÉ • POP",
+saturday:"07H – 09H",
+sunday:"07H – 09H"
+},
+
+{
+name:"100 % FRANÇAIS",
+logo:"2 chansons une voix.png",
+initials:"FR",
+description:"Le meilleur de la musique française réuni dans une seule émission ! Des années 80 à aujourd'hui, retrouvez les tubes qui font chanter et vibrer.",
+tags:"HITS FRANÇAIS • VARIÉTÉ • POP",
+saturday:"09H – 10H",
+sunday:"09H – 10H"
+},
+
+{
+name:"GÉNÉRATION TUBES",
+logo:"dance classic.jpg",
+initials:"GT",
+description:"Remontez le temps avec les plus grands hits des années 80, 90 et 2000. Des refrains cultes, des souvenirs inoubliables et des mélodies que l'on connaît tous !",
+tags:"ANNÉES 80 • 90 • 2000",
+saturday:"10H – 12H",
+sunday:"10H – 12H"
+},
+
+{
+name:"DRIVE POP",
+logo:"into the mixx.jpg",
+initials:"DP",
+description:"Le rendez-vous idéal pour accompagner vos déplacements ! Une sélection pop dynamique, des hits entraînants et des mélodies positives pour prendre la route en musique.",
+tags:"POP • HITS • BONNE HUMEUR",
+saturday:"12H – 13H",
+sunday:null
+},
+
+{
+name:"TOP RADIO",
+logo:"",
+initials:"TOP",
+description:"Retrouvez une sélection des titres incontournables et des morceaux qui font vibrer les auditeurs. Le rendez-vous des hits à ne pas manquer !",
+tags:"HITS • SÉLECTION MUSICALE",
+saturday:"13H – 14H",
+sunday:null
+},
+
+{
+name:"MAXI TUBES",
+logo:"dance classic.jpg",
+initials:"MT",
+description:"Place aux versions longues et aux grands formats qui ont fait danser les pistes ! Retrouvez les maxi 45 tours et les versions club incontournables.",
+tags:"MAXI 45 TOURS • EXTENDED • DISCO",
+saturday:"14H – 16H",
+sunday:null
+},
+
+{
+name:"DANCE SENSATION",
+logo:"eurodance 80.jpg",
+initials:"DS",
+description:"Préparez-vous à faire monter l'ambiance ! Les meilleurs titres dance, eurodance et dancefloor des années 90 et 2000 pour faire vibrer vos enceintes.",
+tags:"EURODANCE • DANCE • CLUB",
+saturday:"16H – 17H",
+sunday:"16H – 17H"
+},
+
+{
+name:"PARTY MIX",
+logo:"clubbing party.jpg",
+initials:"PM",
+description:"Le week-end prend une autre dimension ! Une sélection festive et rythmée pour retrouver les meilleurs sons et prolonger l'esprit de la fête.",
+tags:"DANCE • PARTY • HITS FESTIFS",
+saturday:"17H – 18H",
+sunday:"17H – 18H"
+},
+
+{
+name:"EXTRA CLUB",
+logo:"toute la dance.jpg",
+initials:"EC",
+description:"Entrez dans l'univers des clubs avec une sélection de musiques électroniques, de dance et de grands classiques des nuits festives.",
+tags:"CLUB • DANCE • ÉLECTRO",
+saturday:"18H – 19H",
+sunday:null
+},
+
+{
+name:"CLUB COLLECTION",
+logo:"club-collection-logo.jpg",
+initials:"CC",
+description:"Une collection de pépites incontournables qui ont marqué les discothèques. Les grands classiques disco, dance et club réunis pour les passionnés.",
+tags:"DISCO • CLUB • CLASSIQUES",
+saturday:null,
+sunday:"12H – 13H"
+},
+
+{
+name:"CHÂTEAU DES PÉPITES",
+logo:"",
+initials:"CP",
+description:"Poussez les portes d'un univers rempli de trésors musicaux ! Des titres parfois oubliés, des succès intemporels et des pépites à redécouvrir.",
+tags:"DÉCOUVERTES • SOUVENIRS • PÉPITES",
+saturday:null,
+sunday:"13H – 14H"
+},
+
+{
+name:"SALUT LES SIXTIES",
+logo:"",
+initials:"60",
+description:"Direction les années 60 ! Retrouvez les artistes légendaires, les mélodies mythiques et les chansons qui ont révolutionné la musique.",
+tags:"ANNÉES 60 • YÉYÉ • ROCK • POP",
+saturday:null,
+sunday:"14H – 15H"
+},
+
+{
+name:"LA DIMENSION",
+logo:"",
+initials:"LD",
+description:"Changez de dimension et laissez-vous transporter par une sélection musicale pleine de surprises, de sons marquants et de voyages musicaux hors du temps.",
+tags:"VOYAGE MUSICAL • DÉCOUVERTES",
+saturday:null,
+sunday:"15H – 16H"
+}
+
+];
+
+
+/* VISUEL DE REMPLACEMENT */
+
+function createPlaceholder(initials){
+
+const placeholder=document.createElement("div");
+
+placeholder.className="show-placeholder";
+placeholder.textContent=initials;
+
+return placeholder;
+
+}
+
+
+/* HORAIRES */
+
+function createSchedule(show){
+
+const schedule=document.createElement("div");
+
+schedule.className="show-schedule";
+
+const heading=document.createElement("strong");
+
+heading.textContent="HORAIRES DE DIFFUSION";
+
+schedule.appendChild(heading);
+
+if(show.saturday){
+
+const saturday=document.createElement("div");
+
+saturday.textContent=
+"SAMEDI : "+show.saturday;
+
+schedule.appendChild(saturday);
+
+}
+
+if(show.sunday){
+
+const sunday=document.createElement("div");
+
+sunday.textContent=
+"DIMANCHE : "+show.sunday;
+
+schedule.appendChild(sunday);
+
+}
+
+return schedule;
+
+}
+
+
+/* CRÉATION DES CARTES */
+
+function displayShows(files){
+
+const grid=document.getElementById("showsGrid");
+const loading=document.getElementById("showsLoading");
+
+const imageMap=new Map(
+
+files
+.filter(file=>
+file.type==="file" &&
+file.download_url &&
+/\.(png|jpe?g|webp)$/i.test(file.name)
+)
+.map(file=>[
+file.name.toLowerCase(),
+file.download_url
+])
+
+);
+
+shows.forEach(show=>{
+
+const card=document.createElement("article");
+
+card.className="show-card";
+
+/* LOGO */
+
+const logoUrl=show.logo
+? imageMap.get(show.logo.toLowerCase())
+: null;
+
+if(logoUrl){
+
+const img=document.createElement("img");
+
+img.className="show-logo";
+img.src=logoUrl;
+img.alt="Logo "+show.name;
+img.loading="lazy";
+img.decoding="async";
+
+img.addEventListener("error",()=>{
+
+img.replaceWith(
+createPlaceholder(show.initials)
+);
+
+});
+
+card.appendChild(img);
+
+}else{
+
+card.appendChild(
+createPlaceholder(show.initials)
+);
+
+}
+
+/* TITRE */
+
+const title=document.createElement("h3");
+
+title.textContent=show.name;
+
+/* DESCRIPTION */
+
+const description=document.createElement("p");
+
+description.textContent=show.description;
+
+/* STYLE MUSICAL */
+
+const tags=document.createElement("div");
+
+tags.className="show-tags";
+tags.textContent=show.tags;
+
+/* AJOUT DES ÉLÉMENTS */
+
+card.appendChild(title);
+card.appendChild(description);
+card.appendChild(tags);
+card.appendChild(createSchedule(show));
+
+grid.appendChild(card);
+
+});
+
+loading.hidden=true;
+
+}
+
+
+/* CHARGEMENT GITHUB */
+
+async function loadGitHubContent(){
+
+const loading=document.getElementById("showsLoading");
+
+try{
+
+const response=await fetch(GITHUB_API,{
+headers:{
+"Accept":"application/vnd.github+json"
+}
+});
+
+if(!response.ok){
+
+throw new Error(
+"Impossible de récupérer les fichiers GitHub."
+);
+
+}
+
+const files=await response.json();
+
+if(!Array.isArray(files)){
+
+throw new Error("Réponse GitHub invalide.");
+
+}
+
+/* LOGOS DÉFILANTS */
+
+loadLogos(files);
+
+/* CARTES DES ÉMISSIONS */
+
+displayShows(files);
+
 }catch(error){
 
-console.error("Erreur chargement des logos :",error);
+console.error("Erreur GitHub :",error);
 
 logosLoading.textContent=
-"Impossible de charger les logos. Réessayez ultérieurement.";
+"Impossible de charger les logos GitHub.";
+
+loading.textContent=
+"Impossible de charger les émissions. Réessayez ultérieurement.";
 
 }
 
 }
 
-loadGitHubLogos();
+/* LANCEMENT */
+
+loadGitHubContent();
 
 </script>
 
