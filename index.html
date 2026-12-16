@@ -432,8 +432,17 @@ margin-bottom:15px;
 color:white
 }
 
-.program-day.sunday h3{color:#00c8ff}
+/* JOURS BLEUS */
+.program-day.blue-day h3{
+color:#00c8ff;
+}
 
+/* JOURS BLANCS */
+.program-day.white-day h3{
+color:#ffffff;
+}
+
+/* CARTES DES PROGRAMMES */
 .program-item{
 background:rgba(10,17,34,.9);
 border-radius:9px;
@@ -442,7 +451,10 @@ margin-bottom:9px;
 border-left:3px solid white
 }
 
-.sunday .program-item{border-left-color:#00baff}
+/* BORDURE BLEUE POUR LES JOURS BLEUS */
+.blue-day .program-item{
+border-left-color:#00baff;
+}
 
 .program-time{
 color:#8ddcff;
@@ -457,17 +469,40 @@ font-size:14px;
 font-weight:bold
 }
 
-.program-footer{
+/* LOGO PROVISOIRE */
+.program-placeholder{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:10px;
 text-align:center;
-color:red;
-font-size:20px;
+color:white;
+font-size:11px;
 font-weight:bold;
-margin-top:25px
+letter-spacing:1px
+}
+
+.program-placeholder img{
+width:90px;
+height:65px;
+object-fit:contain;
+background:white;
+border-radius:8px;
+padding:5px
 }
 
 @media(max-width:650px){
-.program-columns{grid-template-columns:1fr}
-.programs{padding:15px;margin:25px auto}
+.program-columns{
+grid-template-columns:1fr
+}
+
+.programs{
+padding:15px;
+margin:25px auto
+}
+}
 }
 </style>
 
@@ -476,118 +511,245 @@ margin-top:25px
 <h2 class="programs-title">GRILLE DES PROGRAMMES</h2>
 
 <p class="programs-subtitle">
-VOTRE WEEK-END EN MUSIQUE
+VOTRE SEMAINE EN MUSIQUE
 </p>
 
-<div class="program-columns">
+<div class="program-columns" id="programColumns">
 
-<!-- SAMEDI -->
+<!-- LUNDI : MODELE DIMANCHE -->
 
-<div class="program-day">
-
-<h3>SAMEDI</h3>
+<div class="program-day blue-day">
+<h3>LUNDI</h3>
 
 <div class="program-item">
 <div class="program-time">07H – 09H</div>
-<div class="program-name">French</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">09H – 10H</div>
-<div class="program-name">100% Français</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">10H – 12H</div>
-<div class="program-name">GÉNÉRATION TUBES</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">12H – 13H</div>
-<div class="program-name">DRIVE POP</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">13H – 14H</div>
-<div class="program-name">TOP RADIO</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
 </div>
-
-<div class="program-item">
-<div class="program-time">14H – 16H</div>
-<div class="program-name">MAXI TUBES</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">16H – 17H</div>
-<div class="program-name">DANCE SENSATION</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">17H – 18H</div>
-<div class="program-name">PARTY MIX</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">18H – 19H</div>
-<div class="program-name">EXTRA CLUB</div>
-</div>
-
-</div>
-
-<!-- DIMANCHE -->
-
-<div class="program-day sunday">
-
-<h3>DIMANCHE</h3>
-
-<div class="program-item">
-<div class="program-time">07H – 09H</div>
-<div class="program-name">French</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">09H – 10H</div>
-<div class="program-name">100% Français</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">10H – 12H</div>
-<div class="program-name">GÉNÉRATION TUBES</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">12H – 13H</div>
-<div class="program-name">CLUB COLLECTION</div>
-</div>
-
-<div class="program-item">
-<div class="program-time">13H – 14H</div>
-<div class="program-name">CHÂTEAU DES PÉPITES</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">14H – 15H</div>
-<div class="program-name">SALUT LES SIXTISES</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">15H – 16H</div>
-<div class="program-name">LA DIMENSION 789</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">16H – 17H</div>
-<div class="program-name">DANCE SENSATION</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
 </div>
 
 <div class="program-item">
 <div class="program-time">17H – 18H</div>
-<div class="program-name">PARTY MIX</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+</div>
+
+<!-- MARDI : MODELE SAMEDI -->
+
+<div class="program-day white-day">
+<h3>MARDI</h3>
+
+<div class="program-item">
+<div class="program-time">07H – 09H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">09H – 10H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">10H – 12H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">12H – 13H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">13H – 14H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">14H – 16H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">16H – 17H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">17H – 18H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+
+<div class="program-item">
+<div class="program-time">18H – 19H</div>
+<div class="program-placeholder">
+<img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO">
+<span>PROGRAMME À VENIR</span>
+</div>
+</div>
+</div>
+
+<!-- MERCREDI -->
+
+<div class="program-day blue-day">
+<h3>MERCREDI</h3>
+<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">14H – 15H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">15H – 16H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+</div>
+
+<!-- JEUDI -->
+
+<div class="program-day white-day">
+<h3>JEUDI</h3>
+<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">14H – 16H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">18H – 19H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+</div>
+
+<!-- VENDREDI -->
+
+<div class="program-day blue-day">
+<h3>VENDREDI</h3>
+<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">14H – 15H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">15H – 16H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-placeholder"><img src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png" alt="Logo AGGLORADIO"><span>PROGRAMME À VENIR</span></div></div>
+</div>
+
+<!-- SAMEDI : HORAIRES ORIGINAUX INCHANGÉS -->
+
+<div class="program-day white-day">
+<h3>SAMEDI</h3>
+
+<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-name">French</div></div>
+<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-name">100% Français</div></div>
+<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-name">GÉNÉRATION TUBES</div></div>
+<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-name">DRIVE POP</div></div>
+<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-name">TOP RADIO</div></div>
+<div class="program-item"><div class="program-time">14H – 16H</div><div class="program-name">MAXI TUBES</div></div>
+<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-name">DANCE SENSATION</div></div>
+<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-name">PARTY MIX</div></div>
+<div class="program-item"><div class="program-time">18H – 19H</div><div class="program-name">EXTRA CLUB</div></div>
+</div>
+
+<!-- DIMANCHE : HORAIRES ORIGINAUX INCHANGÉS -->
+
+<div class="program-day blue-day">
+<h3>DIMANCHE</h3>
+
+<div class="program-item"><div class="program-time">07H – 09H</div><div class="program-name">French</div></div>
+<div class="program-item"><div class="program-time">09H – 10H</div><div class="program-name">100% Français</div></div>
+<div class="program-item"><div class="program-time">10H – 12H</div><div class="program-name">GÉNÉRATION TUBES</div></div>
+<div class="program-item"><div class="program-time">12H – 13H</div><div class="program-name">CLUB COLLECTION</div></div>
+<div class="program-item"><div class="program-time">13H – 14H</div><div class="program-name">CHÂTEAU DES PÉPITES</div></div>
+<div class="program-item"><div class="program-time">14H – 15H</div><div class="program-name">SALUT LES SIXTISES</div></div>
+<div class="program-item"><div class="program-time">15H – 16H</div><div class="program-name">LA DIMENSION 789</div></div>
+<div class="program-item"><div class="program-time">16H – 17H</div><div class="program-name">DANCE SENSATION</div></div>
+<div class="program-item"><div class="program-time">17H – 18H</div><div class="program-name">PARTY MIX</div></div>
 </div>
 
 </div>
-</div>
-
 </section>
 <!-- RUBRIQUE NOS ÉMISSIONS -->
 
