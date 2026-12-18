@@ -221,8 +221,11 @@ width:90px;height:65px;object-fit:contain;
 background:white;border-radius:8px;padding:5px
 }
 .program-night{
-color:#00baff;font-size:14px;font-weight:bold;
-text-align:center;padding:15px 5px
+display:flex;justify-content:center;align-items:center;padding:10px 5px
+}
+.program-night img{
+width:120px;height:85px;max-width:100%;object-fit:contain;
+background:white;border-radius:8px;padding:5px
 }
 
 /* NOS ÉMISSIONS */
@@ -565,7 +568,11 @@ if(program.night){
 
 const night=document.createElement("div");
 night.className="program-night";
-night.textContent="PROGRAMME DE NUIT";
+const nightLogo=document.createElement("img");
+nightLogo.src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20programme%20de%20nuit.png";
+nightLogo.alt="Logo Programme de nuit";
+nightLogo.loading="lazy";
+night.appendChild(nightLogo);
 item.appendChild(night);
 
 }else if(day.week){
@@ -897,7 +904,8 @@ return false;
 
 return /\.(png|jpe?g|webp|gif)$/i.test(file.name)
 && !file.name.toLowerCase().includes("stellar-media")
-&& !file.name.toLowerCase().includes("aggloradio");
+&& !file.name.toLowerCase().includes("aggloradio")
+    && file.name.toLowerCase()!=="logo programme de nuit.png";
 
 });
 
@@ -985,7 +993,6 @@ minutes>=program.start && minutes<program.end
 )||null;
 
 }
-
 /* ========================================= */
 /* AFFICHAGE DE L'ÉMISSION EN COURS */
 /* ========================================= */
