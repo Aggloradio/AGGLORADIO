@@ -10,13 +10,11 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
 font-family:Arial,Helvetica,sans-serif;
 background:linear-gradient(rgba(5,10,25,.82),rgba(5,10,25,.90)),url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=3000") center center/cover fixed no-repeat;
 color:white;min-height:100vh;display:flex;flex-direction:column
 }
-
 header{
 text-align:center;padding:30px 15px;
 background:rgba(0,0,0,.45);
@@ -29,7 +27,6 @@ text-shadow:0 0 20px #008cff
 }
 .logo span{color:#00aaff}
 header p{margin-top:10px;color:#b9c9df;font-size:15px}
-
 .navigation{
 display:flex;justify-content:center;align-items:center;
 gap:15px;padding:15px 10px;
@@ -48,12 +45,10 @@ background:linear-gradient(90deg,#007bff,#00c8ff);
 box-shadow:0 0 18px rgba(0,170,255,.5);
 transform:translateY(-2px)
 }
-
 main{
 flex:1;display:flex;flex-direction:column;
 align-items:center;padding:35px 15px;width:100%
 }
-
 .player{
 width:100%;max-width:460px;
 background:rgba(10,17,34,.94);
@@ -84,7 +79,6 @@ cursor:pointer;transition:.3s;width:100%
 }
 .play-button:hover{transform:scale(1.04);box-shadow:0 0 25px rgba(0,170,255,.5)}
 .status{margin-top:20px;color:#9fb4ce;font-size:13px;min-height:18px}
-
 .news-banner{
 width:100%;overflow:hidden;background:red;color:white;
 padding:12px 0;margin-top:15px;white-space:nowrap;border-radius:5px
@@ -98,7 +92,6 @@ font-size:15px;font-weight:bold
 0%{transform:translateX(0)}
 100%{transform:translateX(-100%)}
 }
-
 .equalizer{
 height:45px;display:flex;justify-content:center;
 align-items:center;gap:5px;margin:20px 0
@@ -110,7 +103,6 @@ width:5px;height:12px;border-radius:5px;background:#00baff
 .equalizer span:nth-child(2n){animation-delay:.2s}
 .equalizer span:nth-child(3n){animation-delay:.4s}
 @keyframes equalize{from{height:8px}to{height:40px}}
-
 .partner{
 margin-top:28px;padding-top:20px;
 border-top:1px solid rgba(255,255,255,.12);
@@ -121,9 +113,6 @@ display:block;width:150px;max-width:80%;height:auto;
 max-height:75px;object-fit:contain;margin:12px auto 0;
 background:white;border-radius:5px;padding:5px
 }
-
-/* BANDEAU LOGOS */
-
 .logos-section{
 width:100%;max-width:1000px;margin:30px auto 0;
 padding:18px 0;background:rgba(10,17,34,.96);
@@ -154,9 +143,6 @@ from{transform:translateX(0)}
 to{transform:translateX(-50%)}
 }
 .logos-loading{text-align:center;color:#9fb4ce;font-size:13px;padding:15px}
-
-/* EMISSION ACTUELLE */
-
 .current-show-section{
 width:100%;max-width:1000px;margin:30px auto 0;
 padding:22px;background:rgba(10,17,34,.96);
@@ -180,9 +166,6 @@ letter-spacing:1px;margin-bottom:9px
 .current-show-schedule{
 font-size:14px;color:#00baff;font-weight:bold;letter-spacing:1px
 }
-
-/* GRILLE DES PROGRAMMES */
-
 .programs{
 width:100%;max-width:1000px;margin:35px auto;
 padding:25px;background:rgba(10,17,34,.96);
@@ -227,9 +210,6 @@ display:flex;justify-content:center;align-items:center;padding:10px 5px
 width:120px;height:85px;max-width:100%;object-fit:contain;
 background:white;border-radius:8px;padding:5px
 }
-
-/* NOS ÉMISSIONS */
-
 .shows-section{
 width:100%;max-width:1100px;margin:35px auto;
 padding:28px;background:rgba(10,17,34,.96);
@@ -289,7 +269,6 @@ letter-spacing:1px;margin-bottom:4px
 text-align:center;color:#00baff;font-size:18px;
 font-weight:bold;margin-top:30px
 }
-
 footer{
 text-align:center;padding:25px 15px;
 background:rgba(0,0,0,.65);
@@ -299,7 +278,6 @@ border-top:1px solid rgba(0,170,255,.25)
 footer strong{color:white;font-size:18px}
 footer a{color:#00baff;text-decoration:none}
 footer a:hover{text-decoration:underline}
-
 @media(max-width:850px){
 .shows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -340,13 +318,10 @@ footer a:hover{text-decoration:underline}
 </nav>
 
 <main>
-
 <section class="player" id="ecouter">
-
 <div class="radio-icon">🎙️</div>
 <h1>AGGLORADIO</h1>
 <p class="subtitle">Écoutez votre webradio en direct</p>
-
 <div class="clock" id="clock">00:00:00</div>
 <div class="date" id="date"></div>
 
@@ -366,7 +341,6 @@ Votre navigateur ne supporte pas la lecture audio.
 <button class="play-button" id="playButton">
 ▶ ÉCOUTER AGGLORADIO
 </button>
-
 <p class="status" id="status" aria-live="polite"></p>
 
 <div class="news-banner">
@@ -377,84 +351,42 @@ Votre navigateur ne supporte pas la lecture audio.
 Avec notre partenaire:
 <img src="stellar-media.png.png" alt="Logo Stellar Media">
 </div>
-
 </section>
-
-<!-- EMISSION ACTUELLE -->
-
 <section class="current-show-section">
-
-<div class="current-show-title">
-ACTUELLEMENT SUR AGGLORADIO
-</div>
-
+<div class="current-show-title">ACTUELLEMENT SUR AGGLORADIO</div>
 <img
 id="currentShowImage"
 class="current-show-image"
-src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png"
+src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio%20final.png.png"
 alt="Logo AGGLORADIO"
 >
-
-<div id="currentShowName" class="current-show-name">
-AGGLORADIO
-</div>
-
-<div id="currentShowSchedule" class="current-show-schedule">
-HORS ANTENNE
-</div>
-
+<div id="currentShowName" class="current-show-name">AGGLORADIO</div>
+<div id="currentShowSchedule" class="current-show-schedule">HORS ANTENNE</div>
 </section>
 
-<!-- UNIVERS MUSICAUX -->
-
 <section class="logos-section" aria-label="Logos et partenaires">
-
 <div class="logos-title">DÉCOUVREZ NOS UNIVERS MUSICAUX</div>
-
 <div class="logos-viewport">
-
-<div class="logos-loading" id="logosLoading">
-Chargement de nos logos...
-</div>
-
+<div class="logos-loading" id="logosLoading">Chargement de nos logos...</div>
 <div class="logos-track" id="logosTrack" hidden>
 <div class="logos-group" id="logosGroup1"></div>
 <div class="logos-group" id="logosGroup2" aria-hidden="true"></div>
 </div>
-
 </div>
 </section>
-
-<!-- GRILLE DES PROGRAMMES -->
 
 <section class="programs" id="emissions">
-
 <h2 class="programs-title">GRILLE DES PROGRAMMES</h2>
-
 <p class="programs-subtitle">VOTRE SEMAINE EN MUSIQUE</p>
-
 <div class="program-columns" id="programColumns"></div>
-
 </section>
-
-<!-- NOS EMISSIONS -->
 
 <section class="shows-section" id="nos-emissions">
-
 <h2 class="shows-title">NOS ÉMISSIONS</h2>
-
-<p class="shows-subtitle">
-DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX
-</p>
-
-<div id="showsLoading" class="shows-loading">
-Chargement de nos émissions...
-</div>
-
+<p class="shows-subtitle">DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX</p>
+<div id="showsLoading" class="shows-loading">Chargement de nos émissions...</div>
 <div class="shows-grid" id="showsGrid"></div>
-
 </section>
-
 </main>
 
 <footer>
@@ -475,14 +407,21 @@ AGGLORADIO - Tous droits réservés
 const GITHUB_API =
 "https://api.github.com/repos/aggloradio/AGGLORADIO/contents/?ref=main";
 
+const GITHUB_RAW_BASE =
+"https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/";
+
 const DEFAULT_RADIO_LOGO =
-"https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio final.png.png";
+GITHUB_RAW_BASE + "logo%20aggloradio%20final.png.png";
+
+/* Chargement direct des images GitHub */
+function getGitHubLogo(filename){
+return GITHUB_RAW_BASE +
+filename.split("/").map(encodeURIComponent).join("/");
+}
 
 /* ========================================= */
 /* GRILLE DES PROGRAMMES */
 /* ========================================= */
-
-/* HORAIRES DU LUNDI AU VENDREDI */
 
 const weekdayPrograms = [
 {start:420,end:540,time:"07H – 09H",name:"PROGRAMME À VENIR"},
@@ -498,8 +437,6 @@ const weekdayPrograms = [
 {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
 ];
 
-/* SAMEDI : HORAIRES ORIGINAUX */
-
 const saturdayPrograms = [
 {start:420,end:540,time:"07H – 09H",name:"French"},
 {start:540,end:600,time:"09H – 10H",name:"100% Français"},
@@ -511,8 +448,6 @@ const saturdayPrograms = [
 {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
 {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"}
 ];
-
-/* DIMANCHE : HORAIRES ORIGINAUX */
 
 const sundayPrograms = [
 {start:420,end:540,time:"07H – 09H",name:"French"},
@@ -526,19 +461,19 @@ const sundayPrograms = [
 {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"}
 ];
 
-/* JOURS DE LA SEMAINE */
-
 const days = [
-{ name:"LUNDI",type:"blue-day",programs:weekdayPrograms,week:true },
-{ name:"MARDI",type:"white-day",programs:weekdayPrograms,week:true },
-{ name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true },
-{ name:"JEUDI",type:"white-day",programs:weekdayPrograms,week:true },
-{ name:"VENDREDI",type:"blue-day",programs:weekdayPrograms,week:true },
-{ name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false },
-{ name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false }
+{name:"LUNDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"MARDI",type:"white-day",programs:weekdayPrograms,week:true},
+{name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"JEUDI",type:"white-day",programs:weekdayPrograms,week:true},
+{name:"VENDREDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false},
+{name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false}
 ];
 
+/* ========================================= */
 /* CREATION AUTOMATIQUE DE LA GRILLE */
+/* ========================================= */
 
 function createProgramGrid(){
 
@@ -561,17 +496,18 @@ item.className="program-item";
 const time=document.createElement("div");
 time.className="program-time";
 time.textContent=program.time;
-
 item.appendChild(time);
 
 if(program.night){
 
 const night=document.createElement("div");
 night.className="program-night";
+
 const nightLogo=document.createElement("img");
-nightLogo.src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20programme%20de%20nuit.png";
+nightLogo.src=getGitHubLogo("logo programme de nuit.png");
 nightLogo.alt="Logo Programme de nuit";
 nightLogo.loading="lazy";
+
 night.appendChild(nightLogo);
 item.appendChild(night);
 
@@ -611,6 +547,7 @@ container.appendChild(daySection);
 }
 
 createProgramGrid();
+
 /* ========================================= */
 /* DESCRIPTIONS DES ÉMISSIONS */
 /* ========================================= */
@@ -619,7 +556,7 @@ const shows=[
 
 {
 name:"FRENCH",
-logo:"french.jpg",
+logo:"FRENCH.jpg",
 initials:"FR",
 description:"Un rendez-vous consacré à la chanson française et à ses plus belles mélodies. Des grands classiques aux succès incontournables, retrouvez les artistes qui ont marqué plusieurs générations.",
 tags:"CHANSON FRANÇAISE • VARIÉTÉ • POP",
@@ -629,7 +566,7 @@ sunday:"07H – 09H"
 
 {
 name:"100 % FRANÇAIS",
-logo:"100 POUR 100 FRANCAIS.png",
+logo:"100 POUR CENT FRANCAIS.png",
 initials:"FR",
 description:"Le meilleur de la musique française réuni dans une seule émission ! Des années 70 à aujourd'hui, retrouvez les tubes qui font chanter et vibrer.",
 tags:"HITS FRANÇAIS • VARIÉTÉ • POP",
@@ -748,7 +685,6 @@ sunday:"15H – 16H"
 }
 
 ];
-
 /* ========================================= */
 /* AFFICHAGE DES CARTES DES ÉMISSIONS */
 /* ========================================= */
@@ -793,41 +729,22 @@ return schedule;
 
 }
 
-function displayShows(files){
+function displayShows(){
 
 const grid=document.getElementById("showsGrid");
 const loading=document.getElementById("showsLoading");
 
 grid.innerHTML="";
 
-const imageMap=new Map(
-
-files
-.filter(file=>
-file.type==="file" &&
-file.download_url &&
-/\.(png|jpe?g|webp)$/i.test(file.name)
-)
-.map(file=>[
-file.name.toLowerCase(),
-file.download_url
-])
-
-);
-
 shows.forEach(show=>{
 
 const card=document.createElement("article");
 card.className="show-card";
 
-const logoUrl=imageMap.get(show.logo.toLowerCase());
-
-if(logoUrl){
-
 const img=document.createElement("img");
 
 img.className="show-logo";
-img.src=logoUrl;
+img.src=getGitHubLogo(show.logo);
 img.alt="Logo "+show.name;
 img.loading="lazy";
 img.decoding="async";
@@ -837,12 +754,6 @@ img.replaceWith(createPlaceholder(show.initials));
 });
 
 card.appendChild(img);
-
-}else{
-
-card.appendChild(createPlaceholder(show.initials));
-
-}
 
 const title=document.createElement("h3");
 title.textContent=show.name;
@@ -905,7 +816,7 @@ return false;
 return /\.(png|jpe?g|webp|gif)$/i.test(file.name)
 && !file.name.toLowerCase().includes("stellar-media")
 && !file.name.toLowerCase().includes("aggloradio")
-    && file.name.toLowerCase()!=="logo programme de nuit.png";
+&& file.name.toLowerCase()!=="logo programme de nuit.png";
 
 });
 
@@ -953,6 +864,7 @@ logosTrack.hidden=false;
 });
 
 }
+
 /* ========================================= */
 /* IDENTIFICATION DE L'ÉMISSION EN COURS */
 /* ========================================= */
@@ -964,28 +876,12 @@ const minutes=now.getHours()*60+now.getMinutes();
 
 let programs=[];
 
-/* DU LUNDI AU VENDREDI */
-
 if(day>=1 && day<=5){
-
 programs=weekdayPrograms;
-
-}
-
-/* SAMEDI */
-
-else if(day===6){
-
+}else if(day===6){
 programs=saturdayPrograms;
-
-}
-
-/* DIMANCHE */
-
-else if(day===0){
-
+}else if(day===0){
 programs=sundayPrograms;
-
 }
 
 return programs.find(program=>
@@ -993,11 +889,16 @@ minutes>=program.start && minutes<program.end
 )||null;
 
 }
+
 /* ========================================= */
 /* AFFICHAGE DE L'ÉMISSION EN COURS */
 /* ========================================= */
 
 let currentShowFiles=[];
+
+const currentShowImage=document.getElementById("currentShowImage");
+const currentShowName=document.getElementById("currentShowName");
+const currentShowSchedule=document.getElementById("currentShowSchedule");
 
 function showOffAir(){
 
@@ -1010,11 +911,7 @@ currentShowSchedule.textContent="HORS ANTENNE";
 
 }
 
-const currentShowImage=document.getElementById("currentShowImage");
-const currentShowName=document.getElementById("currentShowName");
-const currentShowSchedule=document.getElementById("currentShowSchedule");
-
-function updateCurrentShow(files){
+function updateCurrentShow(){
 
 const now=new Date();
 const day=now.getDay();
@@ -1024,13 +921,11 @@ const program=getCurrentProgram(now);
 /* HORS ANTENNE */
 
 if(!program){
-
 showOffAir();
 return;
-
 }
 
-/* JOUR DE DIFFUSION */
+/* JOURS DE LA SEMAINE */
 
 const dayNames=[
 "DIMANCHE",
@@ -1058,7 +953,7 @@ String(minutes%60).padStart(2,"0");
 
 };
 
-/* HORAIRES DU PROGRAMME */
+/* HORAIRES DE DIFFUSION */
 
 currentShowSchedule.textContent=
 dayName+" : "+
@@ -1079,36 +974,29 @@ return;
 
 }
 
-/* SAMEDI ET DIMANCHE : RECHERCHE DE L'ÉMISSION */
+/* SAMEDI ET DIMANCHE */
 
 const show=shows.find(item=>
 item.name===program.name
 );
 
 if(!show){
-
 showOffAir();
 return;
-
 }
 
-/* RECHERCHE DU LOGO DANS GITHUB */
+/* ========================================= */
+/* CORRECTION : CHARGEMENT DIRECT GITHUB */
+/* ========================================= */
 
-const imageFile=files.find(file=>
-file.type==="file" &&
-file.name.toLowerCase()===show.logo.toLowerCase()
-);
+/*
+Les pochettes ne dépendent plus de l'API GitHub.
+Le nom exact du fichier est utilisé dans l'adresse RAW.
+*/
 
-/* SI LE LOGO EST INTROUVABLE */
+const logoUrl=getGitHubLogo(show.logo);
 
-if(!imageFile || !imageFile.download_url){
-
-showOffAir();
-return;
-
-}
-
-/* AFFICHAGE DE LA POCHETTE */
+/* AFFICHAGE DU LOGO */
 
 currentShowImage.onerror=function(){
 
@@ -1119,7 +1007,7 @@ this.alt="Logo AGGLORADIO";
 
 };
 
-currentShowImage.src=imageFile.download_url;
+currentShowImage.src=logoUrl;
 currentShowImage.alt="Pochette de "+show.name;
 
 currentShowName.textContent=show.name;
@@ -1131,19 +1019,10 @@ currentShowName.textContent=show.name;
 /* ========================================= */
 
 function refreshCurrentShow(){
-
-if(currentShowFiles.length){
-
-updateCurrentShow(currentShowFiles);
-
-}else{
-
-showOffAir();
-
+updateCurrentShow();
 }
 
-}
-
+/* Actualisation toutes les 30 secondes */
 setInterval(refreshCurrentShow,30000);
 
 /* ========================================= */
@@ -1180,7 +1059,6 @@ setInterval(updateClock,1000);
 
 document.getElementById("year").textContent=
 new Date().getFullYear();
-
 /* ========================================= */
 /* LECTEUR RADIO */
 /* ========================================= */
@@ -1252,8 +1130,6 @@ equalizer.classList.remove("active");
 
 async function loadGitHubContent(){
 
-const loading=document.getElementById("showsLoading");
-
 try{
 
 const response=await fetch(GITHUB_API,{
@@ -1284,18 +1160,6 @@ throw new Error("Réponse GitHub invalide.");
 
 loadLogos(files);
 
-/* CHARGEMENT DES CARTES DES ÉMISSIONS */
-
-displayShows(files);
-
-/* MÉMORISATION DES FICHIERS */
-
-currentShowFiles=files;
-
-/* AFFICHAGE DE L'ÉMISSION ACTUELLE */
-
-updateCurrentShow(files);
-
 }catch(error){
 
 console.error("Erreur GitHub :",error);
@@ -1303,12 +1167,10 @@ console.error("Erreur GitHub :",error);
 logosLoading.textContent=
 "Impossible de charger les logos GitHub.";
 
-loading.textContent=
-"Impossible de charger les émissions. Réessayez ultérieurement.";
-
-/* EN CAS D'ERREUR */
-
-showOffAir();
+/*
+Les émissions et les pochettes continuent
+de fonctionner même si l'API GitHub échoue.
+*/
 
 }
 
@@ -1317,6 +1179,16 @@ showOffAir();
 /* ========================================= */
 /* LANCEMENT DU SITE */
 /* ========================================= */
+
+/* Affichage immédiat des émissions */
+
+displayShows();
+
+/* Affichage immédiat du programme actuel */
+
+updateCurrentShow();
+
+/* Chargement indépendant des logos défilants */
 
 loadGitHubContent();
 
