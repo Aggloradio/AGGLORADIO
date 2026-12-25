@@ -424,22 +424,8 @@ filename.split("/").map(encodeURIComponent).join("/");
 /* ========================================= */
 
 const weekdayPrograms = [
-const djTocheWeekdayPrograms = [
-    ...weekdayPrograms.filter(program => program.start !== 540),
-    {
-        start:540,
-        end:660,
-        time:"09H – 11H",
-        name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"
-    }
-].sort((a,b)=>a.start-b.start);
-{
-    start:420,
-    end:540,
-    time:"07H – 09H",
-    name:"RÉVEIL MATIN AGGLORADIO"
-},
-{start:540,end:660,time:"09H – 11H",name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"},
+{start:420,end:540,time:"07H – 09H",name:"PROGRAMME À VENIR"},
+{start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
 {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
 {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
 {start:780,end:840,time:"13H – 14H",name:"PROGRAMME À VENIR"},
@@ -470,7 +456,7 @@ const sundayPrograms = [
 {start:420,end:540,time:"07H – 09H",name:"French"},
 {start:540,end:600,time:"09H – 10H",name:"100% Français"},
 {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
-{start:720,end:780,time:"12H – 13H",name:"2 CHANSONS UNE VOIX"},
+{start:720,end:780,time:"12H – 13H",name:"CLUB COLLECTION"},
 {start:780,end:840,time:"13H – 14H",name:"CHÂTEAU DES PÉPITES"},
 {start:840,end:900,time:"14H – 15H",name:"SALUT LES SIXTISES"},
 {start:900,end:960,time:"15H – 16H",name:"LA DIMENSION 789"},
@@ -483,13 +469,13 @@ const sundayPrograms = [
 ];
 
 const days = [
-    {name:"LUNDI",type:"blue-day",programs:djTocheWeekdayPrograms,week:true},
-    {name:"MARDI",type:"white-day",programs:djTocheWeekdayPrograms,week:true},
-    {name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true},
-    {name:"JEUDI",type:"white-day",programs:djTocheWeekdayPrograms,week:true},
-    {name:"VENDREDI",type:"blue-day",programs:djTocheWeekdayPrograms,week:true},
-    {name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false},
-    {name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false}
+{name:"LUNDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"MARDI",type:"white-day",programs:weekdayPrograms,week:true},
+{name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"JEUDI",type:"white-day",programs:weekdayPrograms,week:true},
+{name:"VENDREDI",type:"blue-day",programs:weekdayPrograms,week:true},
+{name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false},
+{name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false}
 ];
 
 /* ========================================= */
@@ -532,38 +518,21 @@ nightLogo.loading="lazy";
 night.appendChild(nightLogo);
 item.appendChild(night);
 
-}else if(day.week && program.name==="RÉVEIL MATIN AGGLORADIO"){
-
-    const placeholder=document.createElement("div");
-    placeholder.className="program-placeholder";
-
-    const img=document.createElement("img");
-    img.src=getGitHubLogo("LOGO REVEIL MATIN AGGLORADIO.png");
-    img.alt="Logo Réveil Matin AGGLORADIO";
-    img.loading="lazy";
-
-    const text=document.createElement("span");
-    text.textContent="RÉVEIL MATIN AGGLORADIO";
-
-    placeholder.appendChild(img);
-    placeholder.appendChild(text);
-    item.appendChild(placeholder);
-
 }else if(day.week){
 
-    const placeholder=document.createElement("div");
-    placeholder.className="program-placeholder";
+const placeholder=document.createElement("div");
+placeholder.className="program-placeholder";
 
-    const img=document.createElement("img");
-    img.src=DEFAULT_RADIO_LOGO;
-    img.alt="Logo AGGLORADIO";
+const img=document.createElement("img");
+img.src=DEFAULT_RADIO_LOGO;
+img.alt="Logo AGGLORADIO";
 
-    const text=document.createElement("span");
-    text.textContent="PROGRAMME À VENIR";
+const text=document.createElement("span");
+text.textContent="PROGRAMME À VENIR";
 
-    placeholder.appendChild(img);
-    placeholder.appendChild(text);
-    item.appendChild(placeholder);
+placeholder.appendChild(img);
+placeholder.appendChild(text);
+item.appendChild(placeholder);
 
 }else{
 
@@ -591,36 +560,6 @@ createProgramGrid();
 /* ========================================= */
 
 const shows=[
-
-{
-    name:"RÉVEIL MATIN AGGLORADIO",
-    logo:"LOGO REVEIL MATIN AGGLORADIO.png",
-    initials:"RM",
-
-    description:"Commencez votre journée avec RÉVEIL MATIN AGGLORADIO ! Un rendez-vous musical exclusivement consacré aux meilleures variétés. Retrouvez les plus belles chansons, les grands artistes incontournables et les mélodies qui ont marqué toutes les générations. Deux heures de musique pour démarrer la journée dans la bonne humeur !",
-
-    tags:"VARIÉTÉS",
-
-    mondayFriday:"07H – 09H",
-
-    saturday:null,
-    sunday:null
-},
-
-{
-    name:"DJ TOCHE MIXE LES TUBES FRANÇAIS",
-    logo:"LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png",
-    initials:"DT",
-
-    description:"Retrouvez DJ Toche dans une émission entièrement consacrée aux variétés françaises ! Des grands classiques aux tubes incontournables, en mix live, profitez d'une sélection 100 % française pour redécouvrir les plus belles chansons et les artistes qui ont marqué plusieurs générations. Deux heures de mix à la française, à partager sans modération !",
-
-    tags:"100 % VARIÉTÉS FRANÇAISES • TUBES FRANÇAIS",
-
-    mondayTuesdayThursdayFriday:"09H – 11H",
-
-    saturday:null,
-    sunday:null
-},
 
 {
 name:"FRENCH",
@@ -713,11 +652,11 @@ sunday:null
 },
 
 {
-name:"2 CHANSONS UNE VOIX",
-logo:"2 CHANSONS UNE VOIX.png",
+name:"CLUB COLLECTION",
+logo:"Club-Collection-LOGO.jpg",
 initials:"CC",
-description:"L'émission qui explore l’univers d’un artiste à travers deux de ses titres.",
-tags:"VARIETES",
+description:"Une collection de pépites incontournables qui ont marqué les discothèques. Les grands classiques disco, dance et club réunis pour les passionnés.",
+tags:"DISCO • CLUB • CLASSIQUES",
 saturday:null,
 sunday:"12H – 13H"
 },
@@ -756,8 +695,8 @@ sunday:"15H – 16H"
 name:"60 MINUTES IN THE MIX",
 logo:"logo 60 minutes in the mix.png",
 initials:"60",
-description:"Une heure de mix pour retrouver les meilleurs sons dance, club et divers. Un rendez-vous musical rythmé pour prolonger l'ambiance du week-end.",
-tags:"DIVERS • MIX",
+description:"Une heure de mix pour retrouver les meilleurs sons dance, club et électro. Un rendez-vous musical rythmé pour prolonger l'ambiance du week-end.",
+tags:"DANCE • CLUB • MIX",
 saturday:"19H – 20H",
 sunday:"19H – 20H"
 },
@@ -766,8 +705,8 @@ sunday:"19H – 20H"
 name:"DJ TOCHE EN MIX LIVE",
 logo:"DJ TOCHE.jpg",
 initials:"DJ",
-description:"Retrouvez DJ Toche aux platines pour un mix live rempli de sons festifs, variés et de rythmes incontournables.",
-tags:"DJ SET • LIVE MIX",
+description:"Retrouvez DJ Toche aux platines pour un mix live rempli de sons festifs, de dance et de rythmes incontournables.",
+tags:"DJ SET • LIVE MIX • DANCE",
 saturday:"20H – 22H",
 sunday:"20H – 22H"
 }
@@ -796,25 +735,6 @@ const heading=document.createElement("strong");
 heading.textContent="HORAIRES DE DIFFUSION";
 
 schedule.appendChild(heading);
-if(show.mondayTuesdayThursdayFriday){
-
-    const weekdays=document.createElement("div");
-
-    weekdays.textContent=
-    "LUNDI, MARDI, JEUDI ET VENDREDI : "+
-    show.mondayTuesdayThursdayFriday;
-
-    schedule.appendChild(weekdays);
-if(show.mondayFriday){
-
-    const weekdays=document.createElement("div");
-
-    weekdays.textContent=
-    "DU LUNDI AU VENDREDI : "+show.mondayFriday;
-
-    schedule.appendChild(weekdays);
-
-}
 
 if(show.saturday){
 
@@ -922,10 +842,7 @@ return false;
 
 return /\.(png|jpe?g|webp|gif)$/i.test(file.name)
 && !file.name.toLowerCase().includes("stellar-media")
-&& (
-    !file.name.toLowerCase().includes("aggloradio")
-    || file.name.toLowerCase()==="logo reveil matin aggloradio.png"
-)
+&& !file.name.toLowerCase().includes("aggloradio")
 && file.name.toLowerCase()!=="logo programme de nuit.png";
 
 });
@@ -986,11 +903,8 @@ const minutes=now.getHours()*60+now.getMinutes();
 
 let programs=[];
 
-if(day===1 || day===2 || day===4 || day===5){
-    programs=djTocheWeekdayPrograms;
-}else if(day===3){
-    programs=weekdayPrograms;
-}
+if(day>=1 && day<=5){
+programs=weekdayPrograms;
 }else if(day===6){
 programs=saturdayPrograms;
 }else if(day===0){
