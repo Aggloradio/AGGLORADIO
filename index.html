@@ -1072,29 +1072,7 @@ currentShowSchedule.textContent=
 dayName+" : "+
 formatTime(program.start)+" – "+
 formatTime(program.end);
-/* DJ TOCHE MIXE LES TUBES FRANÇAIS */
 
-if(
-    day>=1 &&
-    day<=5 &&
-    program.name==="DJ TOCHE MIXE LES TUBES FRANÇAIS"
-){
-
-    currentShowImage.onerror=function(){
-        this.onerror=null;
-        this.src=DEFAULT_RADIO_LOGO;
-    };
-
-    currentShowImage.src=getGitHubLogo(
-        "LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png"
-    );
-
-    currentShowImage.alt="DJ Toche mixe les tubes français";
-
-    currentShowName.textContent=program.name;
-
-    return;
-}
 /* DU LUNDI AU VENDREDI */
 
 if(day>=1 && day<=5){
