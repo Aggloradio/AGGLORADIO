@@ -424,13 +424,22 @@ filename.split("/").map(encodeURIComponent).join("/");
 /* ========================================= */
 
 const weekdayPrograms = [
+const djTocheWeekdayPrograms = [
+    ...weekdayPrograms.filter(program => program.start !== 540),
+    {
+        start:540,
+        end:660,
+        time:"09H – 11H",
+        name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"
+    }
+].sort((a,b)=>a.start-b.start);
 {
     start:420,
     end:540,
     time:"07H – 09H",
     name:"RÉVEIL MATIN AGGLORADIO"
 },
-{start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
+{start:540,end:660,time:"09H – 11H",name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"},
 {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
 {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
 {start:780,end:840,time:"13H – 14H",name:"PROGRAMME À VENIR"},
@@ -474,13 +483,13 @@ const sundayPrograms = [
 ];
 
 const days = [
-{name:"LUNDI",type:"blue-day",programs:weekdayPrograms,week:true},
-{name:"MARDI",type:"white-day",programs:weekdayPrograms,week:true},
-{name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true},
-{name:"JEUDI",type:"white-day",programs:weekdayPrograms,week:true},
-{name:"VENDREDI",type:"blue-day",programs:weekdayPrograms,week:true},
-{name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false},
-{name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false}
+    {name:"LUNDI",type:"blue-day",programs:djTocheWeekdayPrograms,week:true},
+    {name:"MARDI",type:"white-day",programs:djTocheWeekdayPrograms,week:true},
+    {name:"MERCREDI",type:"blue-day",programs:weekdayPrograms,week:true},
+    {name:"JEUDI",type:"white-day",programs:djTocheWeekdayPrograms,week:true},
+    {name:"VENDREDI",type:"blue-day",programs:djTocheWeekdayPrograms,week:true},
+    {name:"SAMEDI",type:"white-day",programs:saturdayPrograms,week:false},
+    {name:"DIMANCHE",type:"blue-day",programs:sundayPrograms,week:false}
 ];
 
 /* ========================================= */
@@ -582,6 +591,7 @@ createProgramGrid();
 /* ========================================= */
 
 const shows=[
+
 {
     name:"RÉVEIL MATIN AGGLORADIO",
     logo:"LOGO REVEIL MATIN AGGLORADIO.png",
@@ -592,6 +602,21 @@ const shows=[
     tags:"VARIÉTÉS",
 
     mondayFriday:"07H – 09H",
+
+    saturday:null,
+    sunday:null
+},
+
+{
+    name:"DJ TOCHE MIXE LES TUBES FRANÇAIS",
+    logo:"LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png",
+    initials:"DT",
+
+    description:"Retrouvez DJ Toche dans une émission entièrement consacrée aux variétés françaises ! Des grands classiques aux tubes incontournables, en mix live, profitez d'une sélection 100 % française pour redécouvrir les plus belles chansons et les artistes qui ont marqué plusieurs générations. Deux heures de mix à la française, à partager sans modération !",
+
+    tags:"100 % VARIÉTÉS FRANÇAISES • TUBES FRANÇAIS",
+
+    mondayTuesdayThursdayFriday:"09H – 11H",
 
     saturday:null,
     sunday:null
@@ -771,6 +796,15 @@ const heading=document.createElement("strong");
 heading.textContent="HORAIRES DE DIFFUSION";
 
 schedule.appendChild(heading);
+if(show.mondayTuesdayThursdayFriday){
+
+    const weekdays=document.createElement("div");
+
+    weekdays.textContent=
+    "LUNDI, MARDI, JEUDI ET VENDREDI : "+
+    show.mondayTuesdayThursdayFriday;
+
+    schedule.appendChild(weekdays);
 if(show.mondayFriday){
 
     const weekdays=document.createElement("div");
@@ -952,8 +986,11 @@ const minutes=now.getHours()*60+now.getMinutes();
 
 let programs=[];
 
-if(day>=1 && day<=5){
-programs=weekdayPrograms;
+if(day===1 || day===2 || day===4 || day===5){
+    programs=djTocheWeekdayPrograms;
+}else if(day===3){
+    programs=weekdayPrograms;
+}
 }else if(day===6){
 programs=saturdayPrograms;
 }else if(day===0){
@@ -1035,7 +1072,29 @@ currentShowSchedule.textContent=
 dayName+" : "+
 formatTime(program.start)+" – "+
 formatTime(program.end);
+/* DJ TOCHE MIXE LES TUBES FRANÇAIS */
 
+if(
+    day>=1 &&
+    day<=5 &&
+    program.name==="DJ TOCHE MIXE LES TUBES FRANÇAIS"
+){
+
+    currentShowImage.onerror=function(){
+        this.onerror=null;
+        this.src=DEFAULT_RADIO_LOGO;
+    };
+
+    currentShowImage.src=getGitHubLogo(
+        "LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png"
+    );
+
+    currentShowImage.alt="DJ Toche mixe les tubes français";
+
+    currentShowName.textContent=program.name;
+
+    return;
+}
 /* DU LUNDI AU VENDREDI */
 
 if(day>=1 && day<=5){
