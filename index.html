@@ -424,7 +424,12 @@ filename.split("/").map(encodeURIComponent).join("/");
 /* ========================================= */
 
 const weekdayPrograms = [
-{start:420,end:540,time:"07H – 09H",name:"PROGRAMME À VENIR"},
+{
+    start:420,
+    end:540,
+    time:"07H – 09H",
+    name:"RÉVEIL MATIN AGGLORADIO"
+},
 {start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
 {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
 {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
@@ -518,7 +523,40 @@ nightLogo.loading="lazy";
 night.appendChild(nightLogo);
 item.appendChild(night);
 
+}else if(day.week && program.name==="RÉVEIL MATIN AGGLORADIO"){
+
+    const placeholder=document.createElement("div");
+    placeholder.className="program-placeholder";
+
+    const img=document.createElement("img");
+    img.src=getGitHubLogo("LOGO REVEIL MATIN AGGLORADIO.png");
+    img.alt="Logo Réveil Matin AGGLORADIO";
+    img.loading="lazy";
+
+    const text=document.createElement("span");
+    text.textContent="RÉVEIL MATIN AGGLORADIO";
+
+    placeholder.appendChild(img);
+    placeholder.appendChild(text);
+    item.appendChild(placeholder);
+
 }else if(day.week){
+
+    const placeholder=document.createElement("div");
+    placeholder.className="program-placeholder";
+
+    const img=document.createElement("img");
+    img.src=DEFAULT_RADIO_LOGO;
+    img.alt="Logo AGGLORADIO";
+
+    const text=document.createElement("span");
+    text.textContent="PROGRAMME À VENIR";
+
+    placeholder.appendChild(img);
+    placeholder.appendChild(text);
+    item.appendChild(placeholder);
+
+}else{
 
 const placeholder=document.createElement("div");
 placeholder.className="program-placeholder";
@@ -560,7 +598,20 @@ createProgramGrid();
 /* ========================================= */
 
 const shows=[
+{
+    name:"RÉVEIL MATIN AGGLORADIO",
+    logo:"LOGO REVEIL MATIN AGGLORADIO.png",
+    initials:"RM",
 
+    description:"Commencez votre journée avec RÉVEIL MATIN AGGLORADIO ! Un rendez-vous musical exclusivement consacré aux variétés. Retrouvez les plus belles chansons, les grands artistes incontournables et les mélodies qui ont marqué toutes les générations. Deux heures de musique pour démarrer la journée dans la bonne humeur !",
+
+    tags:"VARIÉTÉS",
+
+    mondayFriday:"07H – 09H",
+
+    saturday:null,
+    sunday:null
+},
 {
 name:"FRENCH",
 logo:"FRENCH.jpg",
@@ -735,6 +786,16 @@ const heading=document.createElement("strong");
 heading.textContent="HORAIRES DE DIFFUSION";
 
 schedule.appendChild(heading);
+if(show.mondayFriday){
+
+    const weekdays=document.createElement("div");
+
+    weekdays.textContent=
+    "DU LUNDI AU VENDREDI : "+show.mondayFriday;
+
+    schedule.appendChild(weekdays);
+
+}
 
 if(show.saturday){
 
@@ -842,7 +903,10 @@ return false;
 
 return /\.(png|jpe?g|webp|gif)$/i.test(file.name)
 && !file.name.toLowerCase().includes("stellar-media")
-&& !file.name.toLowerCase().includes("aggloradio")
+&& (
+    !file.name.toLowerCase().includes("aggloradio")
+    || file.name.toLowerCase()==="logo reveil matin aggloradio.png"
+)
 && file.name.toLowerCase()!=="logo programme de nuit.png";
 
 });
