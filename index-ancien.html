@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>AGGLORADIO - Votre radio en direct</title>
+<meta name="description" content="Les tubes de votre génération ! Écoutez AGGLORADIO en direct.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:linear-gradient(rgba(5,10,25,.86),rgba(5,10,25,.93)),
+ url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=2000") center/cover fixed;
+ color:white;min-height:100vh;display:flex;flex-direction:column
+}
+header{text-align:center;padding:30px 15px;background:#0007;border-bottom:1px solid #ffffff20}
+.logo{font-size:clamp(32px,7vw,52px);font-weight:900;letter-spacing:3px;text-shadow:0 0 20px #008cff}
+.logo span{color:#00aaff}
+header p{margin-top:10px;color:#b9c9df}
+.navigation{display:flex;justify-content:center;gap:15px;padding:15px;background:#050a19e8;flex-wrap:wrap}
+.navigation a{color:white;text-decoration:none;font-weight:bold;padding:11px 20px;border:1px solid #00aaff70;border-radius:25px}
+.navigation a:hover{background:#008cff}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 15px;width:100%}
+.player,.programs,.current-show-section,.logos-section,.shows-section{
+ width:100%;max-width:1100px;margin:25px auto;padding:25px;
+ background:rgba(10,17,34,.96);border:1px solid #00aaff70;
+ border-radius:20px;box-shadow:0 0 25px #008cff25
+}
+.player{max-width:460px;text-align:center;padding:30px 25px}
+.radio-icon{width:125px;height:125px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(145deg,#007bff,#00d4ff);display:flex;align-items:center;justify-content:center;font-size:60px}
+.player h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#a9bdd7;margin-bottom:20px}
+.clock{font-size:36px;font-weight:bold;color:#00baff;margin:15px 0 5px;font-variant-numeric:tabular-nums}
+.date{color:#b9c9df;margin-bottom:15px}
+.equalizer{height:45px;display:flex;justify-content:center;align-items:center;gap:5px;margin:15px}
+.equalizer span{width:5px;height:12px;background:#00baff;border-radius:5px}
+.equalizer.active span{animation:equalize .7s infinite alternate}
+.equalizer span:nth-child(2n){animation-delay:.2s}
+.equalizer span:nth-child(3n){animation-delay:.4s}
+@keyframes equalize{to{height:40px}}
+audio{width:100%;margin:10px 0}
+.play-button{width:100%;border:0;background:linear-gradient(90deg,#007bff,#00c8ff);color:white;font-size:17px;font-weight:bold;padding:16px;border-radius:40px;cursor:pointer}
+.status{margin-top:15px;color:#9fb4ce;font-size:13px;min-height:18px}
+.news-banner{overflow:hidden;background:#d00;padding:12px 0;margin-top:18px;white-space:nowrap}
+.news-banner span{display:inline-block;padding-left:100%;animation:banner 18s linear infinite;font-weight:bold}
+@keyframes banner{to{transform:translateX(-100%)}}
+.partner{margin-top:25px;padding-top:18px;border-top:1px solid #ffffff20;color:#b9c9df}
+.partner img{display:block;width:150px;max-width:80%;max-height:75px;object-fit:contain;background:white;padding:5px;border-radius:5px;margin:12px auto}
+.section-title{text-align:center;color:#00baff;font-size:clamp(23px,5vw,34px);margin-bottom:10px}
+.section-subtitle{text-align:center;color:#00baff;font-weight:bold;letter-spacing:2px;margin-bottom:25px}
+.program-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.program-day{background:#202943;border-radius:14px;padding:15px}
+.program-day h3{text-align:center;margin-bottom:14px;font-size:22px}
+.blue-day h3{color:#00c8ff}
+.program-item{background:#0a1122;border-radius:9px;padding:11px;margin-bottom:9px;border-left:3px solid #00baff}
+.program-time{color:#8ddcff;font-size:13px;font-weight:bold;margin-bottom:5px}
+.program-name{font-size:14px;font-weight:bold}
+.program-placeholder,.program-night{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px;text-align:center;font-size:11px}
+.program-placeholder img,.program-night img{width:100px;height:70px;object-fit:contain;background:white;border-radius:8px;padding:5px}
+.current-show-section{text-align:center}
+.current-show-title,.logos-title{color:#00baff;font-weight:bold;letter-spacing:2px;margin-bottom:18px;text-align:center}
+.current-show-image{display:block;width:100%;max-width:260px;height:200px;object-fit:contain;background:white;border-radius:12px;padding:10px;margin:0 auto 15px}
+.current-show-name{font-size:23px;font-weight:bold;margin-bottom:9px}
+.current-show-schedule{color:#00baff;font-weight:bold;font-size:14px}
+.logos-viewport{width:100%;overflow:hidden}
+.logos-track{display:flex;width:max-content;gap:20px;animation:logos-scroll 40s linear infinite}
+.logos-group{display:flex;align-items:center;gap:20px;flex-shrink:0}
+.logos-group img{width:140px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:8px}
+@keyframes logos-scroll{to{transform:translateX(-50%)}}
+.shows-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.show-card{background:linear-gradient(145deg,#202943,#0a1122);border:1px solid #00aaff50;border-radius:15px;padding:18px;text-align:center;min-width:0}
+.show-card:hover{border-color:#00baff;transform:translateY(-3px)}
+.show-logo,.show-placeholder{width:100%;height:125px;object-fit:contain;background:white;border-radius:10px;padding:9px;margin-bottom:14px}
+.show-placeholder{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0066cc,#00baff);color:white;font-size:32px;font-weight:bold}
+.show-card h3{color:#00baff;font-size:17px;margin-bottom:12px}
+.show-card p{color:#c3d1e4;font-size:14px;line-height:1.65}
+.show-tags{color:#8ddcff;font-size:11px;font-weight:bold;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20}
+.show-schedule{margin-top:14px;padding:10px;background:#0078ff20;border:1px solid #00aaff40;border-radius:9px;font-size:12px;line-height:1.7}
+.show-schedule strong{display:block;color:#00baff;margin-bottom:4px}
+footer{text-align:center;padding:25px 15px;background:#000a;color:#b9c9df;line-height:1.9;border-top:1px solid #00aaff40}
+footer strong{color:white;font-size:18px}
+footer a{color:#00baff;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:850px){.shows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shows-grid,.program-columns{grid-template-columns:1fr}.player,.programs,.shows-section{padding:17px}.logos-group img{width:110px;height:75px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">AGGLO<span>RADIO</span></div>
+ <p>Les tubes de votre génération !</p>
+</header>
+
+<nav class="navigation" aria-label="Navigation principale">
+ <a href="#ecouter">ÉCOUTER</a>
+ <a href="#emissions">GRILLE DES PROGRAMMES</a>
+ <a href="#nos-emissions">NOS ÉMISSIONS</a>
+ <a href="mailto:aggloradio@mail.com">CONTACT</a>
+</nav>
+
+<main>
+
+<!-- LECTEUR RADIO -->
+
+<section class="player" id="ecouter">
+
+ <div class="radio-icon">🎙️</div>
+
+ <h1>AGGLORADIO</h1>
+
+ <p class="subtitle">Écoutez votre webradio en direct</p>
+
+ <div class="clock" id="clock">00:00:00</div>
+
+ <div class="date" id="date"></div>
+
+ <div class="equalizer" id="equalizer">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+ </div>
+
+ <audio id="radio" preload="none">
+  <source src="https://s3.free-shoutcast.com/stream/18122" type="audio/mpeg">
+  Votre navigateur ne supporte pas la lecture audio.
+ </audio>
+
+ <button class="play-button" id="playButton">
+  ▶ ÉCOUTER AGGLORADIO
+ </button>
+
+ <p class="status" id="status" aria-live="polite"></p>
+
+ <div class="news-banner">
+  <span>AGGLORADIO en test, la grille des programmes est en construction, la diffusion de nos émissions débutera en 2027.</span>
+ </div>
+
+ <div class="partner">
+  Avec notre partenaire:
+  <img src="stellar-media.png.png" alt="Logo Stellar Media">
+ </div>
+
+</section>
+<!-- =====================================
+     ACTUELLEMENT SUR AGGLORADIO
+===================================== -->
+
+<section class="current-show-section">
+
+ <div class="current-show-title">
+  ACTUELLEMENT SUR AGGLORADIO
+ </div>
+
+ <img
+  id="currentShowImage"
+  class="current-show-image"
+  src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio%20final.png.png"
+  alt="Logo AGGLORADIO">
+
+ <div id="currentShowName" class="current-show-name">
+  AGGLORADIO
+ </div>
+
+ <div id="currentShowSchedule" class="current-show-schedule">
+  HORS ANTENNE
+ </div>
+
+</section>
+
+
+<!-- =====================================
+     UNIVERS MUSICAUX
+===================================== -->
+
+<section class="logos-section">
+
+ <div class="logos-title">
+  DÉCOUVREZ NOS UNIVERS MUSICAUX
+ </div>
+
+ <div class="logos-viewport">
+  <div class="logos-track" id="logosTrack"></div>
+ </div>
+
+</section>
+
+
+<!-- =====================================
+     NOS EMISSIONS
+===================================== -->
+
+<section class="shows-section" id="nos-emissions">
+
+ <h2 class="section-title">
+  NOS ÉMISSIONS
+ </h2>
+
+ <p class="section-subtitle">
+  DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX
+ </p>
+
+ <div class="shows-grid" id="showsGrid"></div>
+
+</section>
+
+
+<!-- =====================================
+     GRILLE DES PROGRAMMES
+     NOUVEL EMPLACEMENT
+===================================== -->
+
+<section class="programs" id="emissions">
+
+ <h2 class="section-title">
+  GRILLE DES PROGRAMMES
+ </h2>
+
+ <p class="section-subtitle">
+  VOTRE SEMAINE EN MUSIQUE
+ </p>
+
+ <div class="program-columns" id="programColumns"></div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     PIED DE PAGE
+===================================== -->
+
+<footer>
+
+ <strong>AGGLORADIO</strong><br>
+
+ Pour tout contact ou suggestion :<br>
+
+ <a href="mailto:aggloradio@mail.com">
+  aggloradio@mail.com
+ </a>
+
+ <br>
+
+ © <span id="year"></span> AGGLORADIO - Tous droits réservés
+
+</footer>
+<script>
+
+/* =====================================
+   ADRESSE GITHUB DES LOGOS
+===================================== */
+
+window.AGGLO_RAW =
+ "https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/";
+
+
+/* =====================================
+   PROGRAMMES DU LUNDI AU VENDREDI
+===================================== */
+
+window.AGGLO_WEEKDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"RÉVEIL MATIN AGGLORADIO"},
+ {start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
+ {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
+ {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
+ {start:780,end:840,time:"13H – 14H",name:"PROGRAMME À VENIR"},
+ {start:840,end:960,time:"14H – 16H",name:"PROGRAMME À VENIR"},
+ {start:960,end:1080,time:"16H – 18H",name:"PROGRAMME À VENIR"},
+ {start:1080,end:1140,time:"18H – 19H",name:"PROGRAMME À VENIR"},
+ {start:1140,end:1200,time:"19H – 20H",name:"PROGRAMME À VENIR"},
+ {start:1200,end:1320,time:"20H – 22H",name:"PROGRAMME À VENIR"},
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   PROGRAMMES DU SAMEDI
+===================================== */
+
+window.AGGLO_SATURDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
+ {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
+ {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
+ {start:720,end:780,time:"12H – 13H",name:"DRIVE POP"},
+ {start:780,end:840,time:"13H – 14H",name:"TOP RADIO"},
+ {start:840,end:960,time:"14H – 16H",name:"MAXI TUBES"},
+ {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
+ {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
+ {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
+ {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
+ {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   PROGRAMMES DU DIMANCHE
+===================================== */
+
+window.AGGLO_SUNDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
+ {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
+ {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
+ {start:720,end:780,time:"12H – 13H",name:"2 CHANSONS UNE VOIX"},
+ {start:780,end:840,time:"13H – 14H",name:"CHÂTEAU DES PÉPITES"},
+ {start:840,end:900,time:"14H – 15H",name:"SALUT LES SIXTIES"},
+ {start:900,end:960,time:"15H – 16H",name:"LA DIMENSION 789"},
+ {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
+ {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
+ {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
+ {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
+ {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   LES 16 EMISSIONS AGGLORADIO
+===================================== */
+
+window.AGGLO_SHOWS = [
+
+{
+ name:"RÉVEIL MATIN AGGLORADIO",
+ logo:"LOGO REVEIL MATIN AGGLORADIO.png",
+ initials:"RM",
+ description:"Commencez votre journée avec RÉVEIL MATIN AGGLORADIO ! Un rendez-vous musical exclusivement consacré aux variétés. Retrouvez les plus belles chansons, les grands artistes incontournables et les mélodies qui ont marqué toutes les générations. Deux heures de musique pour démarrer la journée dans la bonne humeur !",
+ tags:"VARIÉTÉS",
+ mondayFriday:"07H – 09H"
+},
+
+{
+ name:"FRENCH",
+ logo:"FRENCH.jpg",
+ initials:"FR",
+ description:"Un rendez-vous consacré à la chanson française et à ses plus belles mélodies. Des grands classiques aux succès incontournables, retrouvez les artistes qui ont marqué plusieurs générations.",
+ tags:"CHANSON FRANÇAISE • VARIÉTÉ • POP",
+ saturday:"07H – 09H",
+ sunday:"07H – 09H"
+},
+
+{
+ name:"100 % FRANÇAIS",
+ logo:"100 POUR 100 FRANCAIS.png",
+ initials:"FR",
+ description:"Le meilleur de la musique française réuni dans une seule émission ! Des années 70 à aujourd'hui, retrouvez les tubes qui font chanter et vibrer.",
+ tags:"HITS FRANÇAIS • VARIÉTÉ • POP",
+ saturday:"09H – 10H",
+ sunday:"09H – 10H"
+},
+
+{
+ name:"GÉNÉRATION TUBES",
+ logo:"GENERATION TUBES.png",
+ initials:"GT",
+ description:"Remontez le temps avec les plus grands hits des années 80, 90 et 2000. Des refrains cultes, des souvenirs inoubliables et des mélodies que l'on connaît tous !",
+ tags:"ANNÉES 80 • 90 • 2000",
+ saturday:"10H – 12H",
+ sunday:"10H – 12H"
+},
+
+{
+ name:"DRIVE POP",
+ logo:"DRIVE POP PNG.png",
+ initials:"DP",
+ description:"Le rendez-vous idéal pour accompagner vos déplacements ! Une sélection pop dynamique, des hits entraînants et des mélodies positives pour prendre la route en musique.",
+ tags:"POP • HITS",
+ saturday:"12H – 13H"
+},
+
+{
+ name:"TOP RADIO",
+ logo:"TOP RADIO.png",
+ initials:"TOP",
+ description:"Retrouvez une sélection des titres incontournables et des morceaux qui font vibrer les auditeurs. Le rendez-vous des hits à ne pas manquer !",
+ tags:"HITS • CLASSEMENT • NOUVEAUTÉS",
+ saturday:"13H – 14H"
+},
+
+{
+ name:"MAXI TUBES",
+ logo:"MAXI TUBES.png",
+ initials:"MT",
+ description:"Place aux versions longues et aux grands formats qui ont fait danser les pistes ! Retrouvez les maxi 45 tours et les versions club incontournables.",
+ tags:"MAXI 45 TOURS • EXTENDED • DISCO",
+ saturday:"14H – 16H"
+},
+
+{
+ name:"DANCE SENSATION",
+ logo:"DANCE SENSATION.png",
+ initials:"DS",
+ description:"Préparez-vous à faire monter l'ambiance ! Les meilleurs titres dance, eurodance et dancefloor du moment avec des exclues et bootlegs pour faire vibrer vos enceintes.",
+ tags:"EURODANCE • DANCE • CLUB",
+ saturday:"16H – 17H",
+ sunday:"16H – 17H"
+},
+
+{
+ name:"PARTY MIX",
+ logo:"logo partymix png.png",
+ initials:"PM",
+ description:"Le week-end prend une autre dimension ! Une sélection festive et rythmée par Marco pour retrouver les meilleurs sons et prolonger l'esprit de la fête.",
+ tags:"DANCE • PARTY • MIX",
+ saturday:"17H – 18H",
+ sunday:"17H – 18H"
+},
+
+{
+ name:"EXTRA CLUB",
+ logo:"extra club.png",
+ initials:"EC",
+ description:"Entrez dans l'univers des clubs avec une sélection de musiques électroniques, de dance, d'urban latino et de grands classiques des nuits festives.",
+ tags:"CLUB • DANCE • ÉLECTRO",
+ saturday:"18H – 19H"
+},
+
+{
+ name:"2 CHANSONS UNE VOIX",
+ logo:"2 CHANSONS UNE VOIX.png",
+ initials:"2C",
+ description:"L'émission qui explore l'univers d'un artiste à travers deux de ses titres.",
+ tags:"VARIÉTÉS",
+ sunday:"12H – 13H"
+},
+
+{
+ name:"CHÂTEAU DES PÉPITES",
+ logo:"LE CHATEAU DES PEPITES.png",
+ initials:"CP",
+ description:"Poussez les portes d'un univers rempli de trésors musicaux ! Des titres parfois oubliés, des succès intemporels et des pépites à redécouvrir.",
+ tags:"DÉCOUVERTES • SOUVENIRS • PÉPITES",
+ sunday:"13H – 14H"
+},
+
+{
+ name:"SALUT LES SIXTIES",
+ logo:"SALUT LES SIXTIES.png",
+ initials:"60",
+ description:"Direction les années 60, 70 et parfois 80 ! Retrouvez les artistes légendaires, les mélodies mythiques et les chansons qui ont révolutionné la musique.",
+ tags:"ANNÉES 60 • YÉYÉ • ROCK • POP",
+ sunday:"14H – 15H"
+},
+
+{
+ name:"LA DIMENSION 789",
+ logo:"LA DIMENSION.png",
+ initials:"LD",
+ description:"Changez de dimension et laissez-vous transporter par une sélection de 40 années de musique pleine de surprises, de sons marquants et de voyages musicaux hors du temps.",
+ tags:"VOYAGE MUSICAL • DÉCOUVERTES",
+ sunday:"15H – 16H"
+},
+
+{
+ name:"60 MINUTES IN THE MIX",
+ logo:"logo 60 minutes in the mix.png",
+ initials:"60",
+ description:"Une heure de mix pour retrouver les meilleurs sons dance, club et divers. Un rendez-vous musical rythmé pour prolonger l'ambiance du week-end.",
+ tags:"DIVERS • MIX",
+ saturday:"19H – 20H",
+ sunday:"19H – 20H"
+},
+
+{
+ name:"DJ TOCHE EN MIX LIVE",
+ logo:"DJ TOCHE.jpg",
+ initials:"DJ",
+ description:"Retrouvez DJ Toche aux platines pour un mix live rempli de sons festifs, variés et de rythmes incontournables.",
+ tags:"DJ SET • LIVE MIX",
+ saturday:"20H – 22H",
+ sunday:"20H – 22H"
+}
+
+];
+
+</script>
+<script>
+
+/* =====================================
+   LOGO DE REMPLACEMENT
+===================================== */
+
+window.createShowPlaceholder = function(initials){
+
+ const div = document.createElement("div");
+
+ div.className = "show-placeholder";
+
+ div.textContent = initials;
+
+ return div;
+
+};
+
+
+/* =====================================
+   HORAIRES DES EMISSIONS
+===================================== */
+
+window.createShowSchedule = function(show){
+
+ const box = document.createElement("div");
+
+ box.className = "show-schedule";
+
+ const heading = document.createElement("strong");
+
+ heading.textContent = "HORAIRES DE DIFFUSION";
+
+ box.appendChild(heading);
+
+ [
+  ["DU LUNDI AU VENDREDI",show.mondayFriday],
+  ["SAMEDI",show.saturday],
+  ["DIMANCHE",show.sunday]
+ ].forEach(([day,time])=>{
+
+  if(time){
+
+   const line = document.createElement("div");
+
+   line.textContent = day + " : " + time;
+
+   box.appendChild(line);
+
+  }
+
+ });
+
+ return box;
+
+};
+
+
+/* =====================================
+   AFFICHAGE DES 16 EMISSIONS
+===================================== */
+
+window.displayShows = function(){
+
+ const grid = document.getElementById("showsGrid");
+
+ if(!grid) return;
+
+ grid.innerHTML = "";
+
+ window.AGGLO_SHOWS.forEach(show=>{
+
+  const card = document.createElement("article");
+
+  card.className = "show-card";
+
+  const img = document.createElement("img");
+
+  img.className = "show-logo";
+
+  img.src = window.AGGLO_RAW +
+   encodeURIComponent(show.logo);
+
+  img.alt = "Logo " + show.name;
+
+  img.loading = "lazy";
+
+  img.onerror = function(){
+
+   this.onerror = null;
+
+   this.replaceWith(
+    window.createShowPlaceholder(show.initials)
+   );
+
+  };
+
+  const title = document.createElement("h3");
+
+  title.textContent = show.name;
+
+  const description = document.createElement("p");
+
+  description.textContent = show.description;
+
+  const tags = document.createElement("div");
+
+  tags.className = "show-tags";
+
+  tags.textContent = show.tags;
+
+  card.append(
+   img,
+   title,
+   description,
+   tags,
+   window.createShowSchedule(show)
+  );
+
+  grid.appendChild(card);
+
+ });
+
+};
+
+
+/* =====================================
+   DEFILEMENT DES UNIVERS MUSICAUX
+===================================== */
+
+window.displayMusicalLogos = function(){
+
+ const track = document.getElementById("logosTrack");
+
+ if(!track) return;
+
+ track.innerHTML = "";
+
+ const group = document.createElement("div");
+
+ group.className = "logos-group";
+
+ window.AGGLO_SHOWS.forEach(show=>{
+
+  const img = document.createElement("img");
+
+  img.src = window.AGGLO_RAW +
+   encodeURIComponent(show.logo);
+
+  img.alt = "Univers musical " + show.name;
+
+  img.title = show.name;
+
+  img.loading = "lazy";
+
+  img.onerror = function(){
+
+   this.style.display = "none";
+
+  };
+
+  group.appendChild(img);
+
+ });
+
+ const clone = group.cloneNode(true);
+
+ clone.setAttribute("aria-hidden","true");
+
+ track.append(group,clone);
+
+};
+
+
+/* =====================================
+   CONSTRUCTION DE LA GRILLE
+===================================== */
+
+window.createProgramGrid = function(){
+
+ const container =
+  document.getElementById("programColumns");
+
+ if(!container) return;
+
+ container.innerHTML = "";
+
+ const days = [
+
+  {
+   name:"LUNDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
+
+  {
+   name:"MARDI",
+   type:"",
+   programs:window.AGGLO_WEEKDAY
+  },
+
+  {
+   name:"MERCREDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
+
+  {
+   name:"JEUDI",
+   type:"",
+   programs:window.AGGLO_WEEKDAY
+  },
+
+  {
+   name:"VENDREDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
+
+  {
+   name:"SAMEDI",
+   type:"",
+   programs:window.AGGLO_SATURDAY
+  },
+
+  {
+   name:"DIMANCHE",
+   type:"blue-day",
+   programs:window.AGGLO_SUNDAY
+  }
+
+ ];
+
+ days.forEach(day=>{
+
+  const section = document.createElement("div");
+
+  section.className = "program-day " + day.type;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = day.name;
+
+  section.appendChild(heading);
+
+  day.programs.forEach(program=>{
+
+   const item = document.createElement("div");
+
+   item.className = "program-item";
+
+   const time = document.createElement("div");
+
+   time.className = "program-time";
+
+   time.textContent = program.time;
+
+   item.appendChild(time);
+
+   if(program.night){
+
+    const night = document.createElement("div");
+
+    night.className = "program-night";
+
+    const img = document.createElement("img");
+
+    img.src = window.AGGLO_RAW +
+     encodeURIComponent("logo programme de nuit.png");
+
+    img.alt = "Programme de nuit";
+
+    img.onerror = function(){
+
+     this.style.display = "none";
+
+    };
+
+    night.appendChild(img);
+
+    item.appendChild(night);
+
+   }else if(program.name === "RÉVEIL MATIN AGGLORADIO"){
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "program-placeholder";
+
+    const img = document.createElement("img");
+
+    img.src = window.AGGLO_RAW +
+     encodeURIComponent("LOGO REVEIL MATIN AGGLORADIO.png");
+
+    img.alt = "Réveil Matin AGGLORADIO";
+
+    img.onerror = function(){
+
+     this.style.display = "none";
+
+    };
+
+    const label = document.createElement("span");
+
+    label.textContent = program.name;
+
+    placeholder.append(img,label);
+
+    item.appendChild(placeholder);
+
+   }else{
+
+    const label = document.createElement("div");
+
+    label.className = "program-name";
+
+    label.textContent = program.name;
+
+    item.appendChild(label);
+
+   }
+
+   section.appendChild(item);
+
+  });
+
+  container.appendChild(section);
+
+ });
+
+};
+
+
+/* =====================================
+   HORLOGE ET DATE
+===================================== */
+
+function updateClock(){
+
+ const now = new Date();
+
+ const clock = document.getElementById("clock");
+
+ const date = document.getElementById("date");
+
+ if(clock){
+
+  clock.textContent =
+   now.toLocaleTimeString("fr-FR");
+
+ }
+
+ if(date){
+
+  date.textContent =
+   now.toLocaleDateString("fr-FR",{
+
+    weekday:"long",
+
+    day:"numeric",
+
+    month:"long",
+
+    year:"numeric"
+
+   });
+
+ }
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* =====================================
+   ANNEE AUTOMATIQUE
+===================================== */
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+
+/* =====================================
+   LECTEUR RADIO
+===================================== */
+
+const radio = document.getElementById("radio");
+
+const button = document.getElementById("playButton");
+
+const status = document.getElementById("status");
+
+const equalizer = document.getElementById("equalizer");
+
+
+button.addEventListener("click",async()=>{
+
+ if(radio.paused){
+
+  status.textContent =
+   "Connexion à AGGLORADIO...";
+
+  try{
+
+   await radio.play();
+
+  }catch(error){
+
+   console.error(error);
+
+   status.textContent =
+    "Impossible de démarrer le flux. Réessayez.";
+
+  }
+
+ }else{
+
+  radio.pause();
+
+ }
+
+});
+
+
+radio.addEventListener("playing",()=>{
+
+ button.textContent = "⏸ METTRE EN PAUSE";
+
+ status.textContent = "Vous écoutez AGGLORADIO !";
+
+ equalizer.classList.add("active");
+
+});
+
+
+radio.addEventListener("pause",()=>{
+
+ button.textContent = "▶ ÉCOUTER AGGLORADIO";
+
+ status.textContent = "Lecture en pause";
+
+ equalizer.classList.remove("active");
+
+});
+
+
+radio.addEventListener("waiting",()=>{
+
+ status.textContent = "Chargement du flux audio...";
+
+});
+
+
+radio.addEventListener("error",()=>{
+
+ status.textContent =
+  "Flux momentanément indisponible. Réessayez.";
+
+ equalizer.classList.remove("active");
+
+});
+
+
+/* =====================================
+   RECHERCHE DU PROGRAMME EN COURS
+===================================== */
+
+function getCurrentProgram(now){
+
+ const day = now.getDay();
+
+ const minutes =
+  now.getHours()*60 + now.getMinutes();
+
+ let programs;
+
+ if(day>=1 && day<=5){
+
+  programs = window.AGGLO_WEEKDAY;
+
+ }else if(day===6){
+
+  programs = window.AGGLO_SATURDAY;
+
+ }else{
+
+  programs = window.AGGLO_SUNDAY;
+
+ }
+
+ return programs.find(program=>
+
+  minutes>=program.start &&
+  minutes<program.end
+
+ ) || null;
+
+}
+
+
+/* =====================================
+   FORMAT DES HORAIRES
+===================================== */
+
+function formatProgramTime(minutes){
+
+ if(minutes===1440) return "00H";
+
+ return String(Math.floor(minutes/60)).padStart(2,"0")
+  +"H"+
+  String(minutes%60).padStart(2,"0");
+
+}
+
+
+/* =====================================
+   LOGO RADIO PAR DEFAUT
+===================================== */
+
+const DEFAULT_RADIO_LOGO =
+ window.AGGLO_RAW +
+ encodeURIComponent("logo aggloradio final.png.png");
+
+
+/* =====================================
+   EMISSION ACTUELLEMENT DIFFUSEE
+===================================== */
+
+function updateCurrentShow(){
+
+ const image =
+  document.getElementById("currentShowImage");
+
+ const name =
+  document.getElementById("currentShowName");
+
+ const schedule =
+  document.getElementById("currentShowSchedule");
+
+ if(!image || !name || !schedule) return;
+
+ const now = new Date();
+
+ const day = now.getDay();
+
+ const program = getCurrentProgram(now);
+
+
+ /* HORS ANTENNE */
+
+ if(!program){
+
+  image.onerror = function(){
+
+   this.onerror = null;
+
+  };
+
+  image.src = DEFAULT_RADIO_LOGO;
+
+  name.textContent = "AGGLORADIO";
+
+  schedule.textContent = "HORS ANTENNE";
+
+  return;
+
+ }
+
+
+ /* JOURS */
+
+ const days = [
+
+  "DIMANCHE",
+  "LUNDI",
+  "MARDI",
+  "MERCREDI",
+  "JEUDI",
+  "VENDREDI",
+  "SAMEDI"
+
+ ];
+
+
+ /* HORAIRES */
+
+ schedule.textContent =
+  days[day] + " : " +
+  formatProgramTime(program.start) +
+  " – " +
+  formatProgramTime(program.end);
+
+
+ /* LOGO DE SECOURS */
+
+ image.onerror = function(){
+
+  this.onerror = null;
+
+  this.src = DEFAULT_RADIO_LOGO;
+
+ };
+
+
+ /* PROGRAMME DE NUIT */
+
+ if(program.night){
+
+  image.src = window.AGGLO_RAW +
+   encodeURIComponent("logo programme de nuit.png");
+
+  name.textContent = "PROGRAMME DE NUIT";
+
+  return;
+
+ }
+
+
+ /* RECHERCHE DE L'EMISSION */
+
+ const show = window.AGGLO_SHOWS.find(item=>
+
+  item.name === program.name
+
+ );
+
+
+ if(!show){
+
+  image.src = DEFAULT_RADIO_LOGO;
+
+  name.textContent = program.name;
+
+  return;
+
+ }
+
+
+ /* AFFICHAGE DU BON LOGO */
+
+ image.src = window.AGGLO_RAW +
+  encodeURIComponent(show.logo);
+
+ name.textContent = show.name;
+
+}
+
+
+/* =====================================
+   INITIALISATION GENERALE
+===================================== */
+
+/* AFFICHAGE DES EMISSIONS */
+
+window.displayShows();
+
+
+/* DEFILEMENT DES LOGOS */
+
+window.displayMusicalLogos();
+
+
+/* GRILLE DES PROGRAMMES */
+
+window.createProgramGrid();
+
+
+/* EMISSION ACTUELLE */
+
+updateCurrentShow();
+
+
+/* ACTUALISATION AUTOMATIQUE */
+
+setInterval(updateCurrentShow,30000);
+
+</script>
+
+</body>
+</html>
