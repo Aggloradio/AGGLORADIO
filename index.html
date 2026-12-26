@@ -10,87 +10,68 @@
 <meta name="description" content="Les tubes de votre génération ! Écoutez AGGLORADIO en direct.">
 
 <style>
-* {
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-html {
- scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
-body {
+body{
  font-family:Arial,Helvetica,sans-serif;
- background:
- linear-gradient(rgba(5,10,25,.86),rgba(5,10,25,.93)),
- url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=2000")
- center/cover fixed;
+ background:linear-gradient(rgba(5,10,25,.86),rgba(5,10,25,.93)),
+ url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=2000") center/cover fixed;
  color:white;
  min-height:100vh;
  display:flex;
- flex-direction:column;
+ flex-direction:column
 }
 
-header {
+header{
  text-align:center;
  padding:30px 15px;
  background:#0007;
- border-bottom:1px solid #ffffff20;
+ border-bottom:1px solid #ffffff20
 }
 
-.logo {
+.logo{
  font-size:clamp(32px,7vw,52px);
  font-weight:900;
  letter-spacing:3px;
- text-shadow:0 0 20px #008cff;
+ text-shadow:0 0 20px #008cff
 }
 
-.logo span {
- color:#00aaff;
-}
+.logo span{color:#00aaff}
 
-header p {
- margin-top:10px;
- color:#b9c9df;
-}
+header p{margin-top:10px;color:#b9c9df}
 
-.navigation {
+.navigation{
  display:flex;
  justify-content:center;
  gap:15px;
  padding:15px;
  background:#050a19e8;
- flex-wrap:wrap;
+ flex-wrap:wrap
 }
 
-.navigation a {
+.navigation a{
  color:white;
  text-decoration:none;
  font-weight:bold;
  padding:11px 20px;
  border:1px solid #00aaff70;
- border-radius:25px;
+ border-radius:25px
 }
 
-.navigation a:hover {
- background:#008cff;
-}
+.navigation a:hover{background:#008cff}
 
-main {
+main{
  flex:1;
  display:flex;
  flex-direction:column;
  align-items:center;
  padding:30px 15px;
- width:100%;
+ width:100%
 }
 
-.player,
-.programs,
-.current-show-section,
-.logos-section,
-.shows-section {
+.player,.programs,.current-show-section,.logos-section,.shows-section{
  width:100%;
  max-width:1100px;
  margin:25px auto;
@@ -98,16 +79,16 @@ main {
  background:rgba(10,17,34,.96);
  border:1px solid #00aaff70;
  border-radius:20px;
- box-shadow:0 0 25px #008cff25;
+ box-shadow:0 0 25px #008cff25
 }
 
-.player {
+.player{
  max-width:460px;
  text-align:center;
- padding:30px 25px;
+ padding:30px 25px
 }
 
-.radio-icon {
+.radio-icon{
  width:125px;
  height:125px;
  margin:0 auto 20px;
@@ -116,70 +97,48 @@ main {
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:60px;
+ font-size:60px
 }
 
-.player h1 {
- font-size:27px;
- margin-bottom:8px;
-}
+.player h1{font-size:27px;margin-bottom:8px}
 
-.subtitle {
- color:#a9bdd7;
- margin-bottom:20px;
-}
+.subtitle{color:#a9bdd7;margin-bottom:20px}
 
-.clock {
+.clock{
  font-size:36px;
  font-weight:bold;
  color:#00baff;
  margin:15px 0 5px;
- font-variant-numeric:tabular-nums;
+ font-variant-numeric:tabular-nums
 }
 
-.date {
- color:#b9c9df;
- margin-bottom:15px;
-}
+.date{color:#b9c9df;margin-bottom:15px}
 
-.equalizer {
+.equalizer{
  height:45px;
  display:flex;
  justify-content:center;
  align-items:center;
  gap:5px;
- margin:15px;
+ margin:15px
 }
 
-.equalizer span {
+.equalizer span{
  width:5px;
  height:12px;
  background:#00baff;
- border-radius:5px;
+ border-radius:5px
 }
 
-.equalizer.active span {
- animation:equalize .7s infinite alternate;
-}
+.equalizer.active span{animation:equalize .7s infinite alternate}
+.equalizer span:nth-child(2n){animation-delay:.2s}
+.equalizer span:nth-child(3n){animation-delay:.4s}
 
-.equalizer span:nth-child(2n) {
- animation-delay:.2s;
-}
+@keyframes equalize{to{height:40px}}
 
-.equalizer span:nth-child(3n) {
- animation-delay:.4s;
-}
+audio{width:100%;margin:10px 0}
 
-@keyframes equalize {
- to {height:40px;}
-}
-
-audio {
- width:100%;
- margin:10px 0;
-}
-
-.play-button {
+.play-button{
  width:100%;
  border:0;
  background:linear-gradient(90deg,#007bff,#00c8ff);
@@ -188,43 +147,41 @@ audio {
  font-weight:bold;
  padding:16px;
  border-radius:40px;
- cursor:pointer;
+ cursor:pointer
 }
 
-.status {
+.status{
  margin-top:15px;
  color:#9fb4ce;
  font-size:13px;
- min-height:18px;
+ min-height:18px
 }
 
-.news-banner {
+.news-banner{
  overflow:hidden;
  background:#d00;
  padding:12px 0;
  margin-top:18px;
- white-space:nowrap;
+ white-space:nowrap
 }
 
-.news-banner span {
+.news-banner span{
  display:inline-block;
  padding-left:100%;
  animation:banner 18s linear infinite;
- font-weight:bold;
+ font-weight:bold
 }
 
-@keyframes banner {
- to {transform:translateX(-100%);}
-}
+@keyframes banner{to{transform:translateX(-100%)}}
 
-.partner {
+.partner{
  margin-top:25px;
  padding-top:18px;
  border-top:1px solid #ffffff20;
- color:#b9c9df;
+ color:#b9c9df
 }
 
-.partner img {
+.partner img{
  display:block;
  width:150px;
  max-width:80%;
@@ -233,101 +190,91 @@ audio {
  background:white;
  padding:5px;
  border-radius:5px;
- margin:12px auto;
+ margin:12px auto
 }
 
-.section-title {
+.section-title{
  text-align:center;
  color:#00baff;
  font-size:clamp(23px,5vw,34px);
- margin-bottom:10px;
+ margin-bottom:10px
 }
 
-.section-subtitle {
+.section-subtitle{
  text-align:center;
  color:#00baff;
  font-weight:bold;
  letter-spacing:2px;
- margin-bottom:25px;
+ margin-bottom:25px
 }
 
-.program-columns {
+.program-columns{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
+ gap:18px
 }
 
-.program-day {
+.program-day{
  background:#202943;
  border-radius:14px;
- padding:15px;
+ padding:15px
 }
 
-.program-day h3 {
+.program-day h3{
  text-align:center;
  margin-bottom:14px;
- font-size:22px;
+ font-size:22px
 }
 
-.blue-day h3 {
- color:#00c8ff;
-}
+.blue-day h3{color:#00c8ff}
 
-.program-item {
+.program-item{
  background:#0a1122;
  border-radius:9px;
  padding:11px;
  margin-bottom:9px;
- border-left:3px solid #00baff;
+ border-left:3px solid #00baff
 }
 
-.program-time {
+.program-time{
  color:#8ddcff;
  font-size:13px;
  font-weight:bold;
- margin-bottom:5px;
+ margin-bottom:5px
 }
 
-.program-name {
- font-size:14px;
- font-weight:bold;
-}
+.program-name{font-size:14px;font-weight:bold}
 
-.program-placeholder,
-.program-night {
+.program-placeholder,.program-night{
  display:flex;
  flex-direction:column;
  align-items:center;
  gap:7px;
  padding:10px;
  text-align:center;
- font-size:11px;
+ font-size:11px
 }
 
-.program-placeholder img,
-.program-night img {
+.program-placeholder img,.program-night img{
  width:100px;
  height:70px;
  object-fit:contain;
  background:white;
  border-radius:8px;
- padding:5px;
+ padding:5px
 }
 
-.current-show-section {
- text-align:center;
-}
+.current-show-section{text-align:center}
 
-.current-show-title,
-.logos-title {
+.current-show-title,.logos-title{
  color:#00baff;
  font-weight:bold;
  letter-spacing:2px;
  margin-bottom:18px;
- text-align:center;
+ text-align:center
 }
 
-.current-show-image {
+.current-show-image{
  display:block;
  width:100%;
  max-width:260px;
@@ -336,185 +283,154 @@ audio {
  background:white;
  border-radius:12px;
  padding:10px;
- margin:0 auto 15px;
+ margin:0 auto 15px
 }
 
-.current-show-name {
+.current-show-name{
  font-size:23px;
  font-weight:bold;
- margin-bottom:9px;
+ margin-bottom:9px
 }
 
-.current-show-schedule {
+.current-show-schedule{
  color:#00baff;
  font-weight:bold;
- font-size:14px;
+ font-size:14px
 }
 
-.logos-viewport {
- width:100%;
- overflow:hidden;
-}
+.logos-viewport{width:100%;overflow:hidden}
 
-.logos-track {
+.logos-track{
  display:flex;
  width:max-content;
  gap:20px;
- animation:logos-scroll 40s linear infinite;
+ animation:logos-scroll 40s linear infinite
 }
 
-.logos-group {
+.logos-group{
  display:flex;
  align-items:center;
  gap:20px;
- flex-shrink:0;
+ flex-shrink:0
 }
 
-.logos-group img {
+.logos-group img{
  width:140px;
  height:90px;
  object-fit:contain;
  background:white;
  border-radius:10px;
- padding:8px;
+ padding:8px
 }
 
-@keyframes logos-scroll {
- to {transform:translateX(-50%);}
-}
+@keyframes logos-scroll{to{transform:translateX(-50%)}}
 
-.shows-grid {
+.shows-grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:20px;
+ gap:20px
 }
 
-.show-card {
+.show-card{
  background:linear-gradient(145deg,#202943,#0a1122);
  border:1px solid #00aaff50;
  border-radius:15px;
  padding:18px;
  text-align:center;
  min-width:0;
- transition:.2s;
+ transition:.2s
 }
 
-.show-card:hover {
+.show-card:hover{
  border-color:#00baff;
- transform:translateY(-3px);
+ transform:translateY(-3px)
 }
 
-.show-logo,
-.show-placeholder {
+.show-logo,.show-placeholder{
  width:100%;
  height:125px;
  object-fit:contain;
  background:white;
  border-radius:10px;
  padding:9px;
- margin-bottom:14px;
+ margin-bottom:14px
 }
 
-.show-placeholder {
+.show-placeholder{
  display:flex;
  align-items:center;
  justify-content:center;
  background:linear-gradient(135deg,#0066cc,#00baff);
  color:white;
  font-size:32px;
- font-weight:bold;
+ font-weight:bold
 }
 
-.show-card h3 {
+.show-card h3{
  color:#00baff;
  font-size:17px;
- margin-bottom:12px;
+ margin-bottom:12px
 }
 
-.show-card p {
+.show-card p{
  color:#c3d1e4;
  font-size:14px;
- line-height:1.65;
+ line-height:1.65
 }
 
-.show-tags {
+.show-tags{
  color:#8ddcff;
  font-size:11px;
  font-weight:bold;
  margin-top:14px;
  padding-top:12px;
- border-top:1px solid #ffffff20;
+ border-top:1px solid #ffffff20
 }
 
-.show-schedule {
+.show-schedule{
  margin-top:14px;
  padding:10px;
  background:#0078ff20;
  border:1px solid #00aaff40;
  border-radius:9px;
  font-size:12px;
- line-height:1.7;
+ line-height:1.7
 }
 
-.show-schedule strong {
+.show-schedule strong{
  display:block;
  color:#00baff;
- margin-bottom:4px;
+ margin-bottom:4px
 }
 
-footer {
+footer{
  text-align:center;
  padding:25px 15px;
  background:#000a;
  color:#b9c9df;
  line-height:1.9;
- border-top:1px solid #00aaff40;
+ border-top:1px solid #00aaff40
 }
 
-footer strong {
- color:white;
- font-size:18px;
+footer strong{color:white;font-size:18px}
+footer a{color:#00baff;text-decoration:none}
+
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+ .shows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-footer a {
- color:#00baff;
- text-decoration:none;
+@media(max-width:600px){
+ .shows-grid,.program-columns{grid-template-columns:1fr}
+ .player,.programs,.shows-section{padding:17px}
+ .logos-group img{width:110px;height:75px}
 }
 
-[hidden] {
- display:none!important;
-}
-
-@media(max-width:850px) {
- .shows-grid {
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
-}
-
-@media(max-width:600px) {
- .shows-grid,
- .program-columns {
-  grid-template-columns:1fr;
- }
-
- .player,
- .programs,
- .shows-section {
-  padding:17px;
- }
-
- .logos-group img {
-  width:110px;
-  height:75px;
- }
-}
-
-@media(prefers-reduced-motion:reduce) {
- *,
- *::before,
- *::after {
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
   animation:none!important;
-  scroll-behavior:auto!important;
+  scroll-behavior:auto!important
  }
 }
 </style>
@@ -522,7 +438,7 @@ footer a {
 
 <body>
 
-<!-- ADRESSE UNIQUE DES LOGOS GITHUB -->
+<!-- ADRESSE UNIQUE DES LOGOS -->
 
 <script>
 window.AGGLO_RAW =
@@ -551,9 +467,7 @@ window.AGGLO_RAW =
 
  <h1>AGGLORADIO</h1>
 
- <p class="subtitle">
- Écoutez votre webradio en direct
- </p>
+ <p class="subtitle">Écoutez votre webradio en direct</p>
 
  <div class="clock" id="clock">00:00:00</div>
 
@@ -568,9 +482,7 @@ window.AGGLO_RAW =
  </div>
 
  <audio id="radio" preload="none">
-  <source
-   src="https://s3.free-shoutcast.com/stream/18122"
-   type="audio/mpeg">
+  <source src="https://s3.free-shoutcast.com/stream/18122" type="audio/mpeg">
   Votre navigateur ne supporte pas la lecture audio.
  </audio>
 
@@ -581,10 +493,7 @@ window.AGGLO_RAW =
  <p class="status" id="status" aria-live="polite"></p>
 
  <div class="news-banner">
-  <span>
-   AGGLORADIO en test, la grille des programmes est en construction,
-   la diffusion de nos émissions débutera en 2027.
-  </span>
+  <span>AGGLORADIO en test, la grille des programmes est en construction, la diffusion de nos émissions débutera en 2027.</span>
  </div>
 
  <div class="partner">
@@ -595,246 +504,7 @@ window.AGGLO_RAW =
 </section>
 
 <!-- FIN PARTIE 1 -->
- <!-- GRILLE DES PROGRAMMES -->
-
-<section class="programs" id="emissions">
-
- <h2 class="section-title">GRILLE DES PROGRAMMES</h2>
-
- <p class="section-subtitle">
-  VOTRE SEMAINE EN MUSIQUE
- </p>
-
- <div class="program-columns" id="programColumns"></div>
-
-</section>
-
-<script>
-
-/* PROGRAMMES DU LUNDI AU VENDREDI */
-
-window.AGGLO_WEEKDAY = [
-
- {start:420,end:540,time:"07H – 09H",name:"RÉVEIL MATIN AGGLORADIO"},
-
- {start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
-
- {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
-
- {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
-
- {start:780,end:840,time:"13H – 14H",name:"PROGRAMME À VENIR"},
-
- {start:840,end:960,time:"14H – 16H",name:"PROGRAMME À VENIR"},
-
- {start:960,end:1080,time:"16H – 18H",name:"PROGRAMME À VENIR"},
-
- {start:1080,end:1140,time:"18H – 19H",name:"PROGRAMME À VENIR"},
-
- {start:1140,end:1200,time:"19H – 20H",name:"PROGRAMME À VENIR"},
-
- {start:1200,end:1320,time:"20H – 22H",name:"PROGRAMME À VENIR"},
-
- {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
-
-];
-
-
-/* SAMEDI */
-
-window.AGGLO_SATURDAY = [
-
- {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
-
- {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
-
- {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
-
- {start:720,end:780,time:"12H – 13H",name:"DRIVE POP"},
-
- {start:780,end:840,time:"13H – 14H",name:"TOP RADIO"},
-
- {start:840,end:960,time:"14H – 16H",name:"MAXI TUBES"},
-
- {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
-
- {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
-
- {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
-
- {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
-
- {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
-
- {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
-
-];
-
-
-/* DIMANCHE */
-
-window.AGGLO_SUNDAY = [
-
- {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
-
- {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
-
- {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
-
- {start:720,end:780,time:"12H – 13H",name:"2 CHANSONS UNE VOIX"},
-
- {start:780,end:840,time:"13H – 14H",name:"CHÂTEAU DES PÉPITES"},
-
- {start:840,end:900,time:"14H – 15H",name:"SALUT LES SIXTIES"},
-
- {start:900,end:960,time:"15H – 16H",name:"LA DIMENSION 789"},
-
- {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
-
- {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
-
- {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
-
- {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
-
- {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
-
- {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
-
-];
-
-
-/* CONSTRUCTION DE LA GRILLE */
-
-window.createProgramGrid = function(){
-
- const container = document.getElementById("programColumns");
-
- if(!container) return;
-
- container.innerHTML = "";
-
- const days = [
-
-  {name:"LUNDI",type:"blue-day",programs:window.AGGLO_WEEKDAY},
-
-  {name:"MARDI",type:"",programs:window.AGGLO_WEEKDAY},
-
-  {name:"MERCREDI",type:"blue-day",programs:window.AGGLO_WEEKDAY},
-
-  {name:"JEUDI",type:"",programs:window.AGGLO_WEEKDAY},
-
-  {name:"VENDREDI",type:"blue-day",programs:window.AGGLO_WEEKDAY},
-
-  {name:"SAMEDI",type:"",programs:window.AGGLO_SATURDAY},
-
-  {name:"DIMANCHE",type:"blue-day",programs:window.AGGLO_SUNDAY}
-
- ];
-
- days.forEach(day=>{
-
-  const section = document.createElement("div");
-
-  section.className = "program-day " + day.type;
-
-  const heading = document.createElement("h3");
-
-  heading.textContent = day.name;
-
-  section.appendChild(heading);
-
-  day.programs.forEach(program=>{
-
-   const item = document.createElement("div");
-
-   item.className = "program-item";
-
-   const time = document.createElement("div");
-
-   time.className = "program-time";
-
-   time.textContent = program.time;
-
-   item.appendChild(time);
-
-   if(program.night){
-
-    const night = document.createElement("div");
-
-    night.className = "program-night";
-
-    const img = document.createElement("img");
-
-    img.src = window.AGGLO_RAW +
-     encodeURIComponent("logo programme de nuit.png");
-
-    img.alt = "Programme de nuit";
-
-    img.onerror = function(){
-     this.style.display = "none";
-    };
-
-    night.appendChild(img);
-
-    item.appendChild(night);
-
-   }else if(program.name === "RÉVEIL MATIN AGGLORADIO"){
-
-    const placeholder = document.createElement("div");
-
-    placeholder.className = "program-placeholder";
-
-    const img = document.createElement("img");
-
-    img.src = window.AGGLO_RAW +
-     encodeURIComponent("LOGO REVEIL MATIN AGGLORADIO.png");
-
-    img.alt = "Réveil Matin AGGLORADIO";
-
-    img.onerror = function(){
-     this.style.display = "none";
-    };
-
-    const label = document.createElement("span");
-
-    label.textContent = program.name;
-
-    placeholder.append(img,label);
-
-    item.appendChild(placeholder);
-
-   }else{
-
-    const label = document.createElement("div");
-
-    label.className = "program-name";
-
-    label.textContent = program.name;
-
-    item.appendChild(label);
-
-   }
-
-   section.appendChild(item);
-
-  });
-
-  container.appendChild(section);
-
- });
-
-};
-
-
-/* PREMIERE CONSTRUCTION DE LA GRILLE */
-
-window.createProgramGrid();
-
-</script>
-
-
-<!-- ACTUELLEMENT SUR AGGLORADIO -->
+ <!-- ACTUELLEMENT SUR AGGLORADIO -->
 
 <section class="current-show-section">
 
@@ -868,19 +538,19 @@ window.createProgramGrid();
  </div>
 
  <div class="logos-viewport">
-
   <div class="logos-track" id="logosTrack"></div>
-
  </div>
 
 </section>
 
-<!-- FIN PARTIE 2 -->
- <!-- NOS EMISSIONS -->
+
+<!-- NOS EMISSIONS -->
 
 <section class="shows-section" id="nos-emissions">
 
- <h2 class="section-title">NOS ÉMISSIONS</h2>
+ <h2 class="section-title">
+  NOS ÉMISSIONS
+ </h2>
 
  <p class="section-subtitle">
   DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX
@@ -891,9 +561,128 @@ window.createProgramGrid();
 </section>
 
 
-<script>
+<!-- GRILLE DES PROGRAMMES -->
+<!-- DEPLACEE SOUS NOS EMISSIONS -->
 
-/* LES 16 EMISSIONS AGGLORADIO */
+<section class="programs" id="emissions">
+
+ <h2 class="section-title">
+  GRILLE DES PROGRAMMES
+ </h2>
+
+ <p class="section-subtitle">
+  VOTRE SEMAINE EN MUSIQUE
+ </p>
+
+ <div class="program-columns" id="programColumns"></div>
+
+</section>
+
+<!-- FIN PARTIE 2 -->
+ <script>
+
+/* =====================================
+   PROGRAMMES DU LUNDI AU VENDREDI
+===================================== */
+
+window.AGGLO_WEEKDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"RÉVEIL MATIN AGGLORADIO"},
+
+ {start:540,end:600,time:"09H – 10H",name:"PROGRAMME À VENIR"},
+
+ {start:600,end:720,time:"10H – 12H",name:"PROGRAMME À VENIR"},
+
+ {start:720,end:780,time:"12H – 13H",name:"PROGRAMME À VENIR"},
+
+ {start:780,end:840,time:"13H – 14H",name:"PROGRAMME À VENIR"},
+
+ {start:840,end:960,time:"14H – 16H",name:"PROGRAMME À VENIR"},
+
+ {start:960,end:1080,time:"16H – 18H",name:"PROGRAMME À VENIR"},
+
+ {start:1080,end:1140,time:"18H – 19H",name:"PROGRAMME À VENIR"},
+
+ {start:1140,end:1200,time:"19H – 20H",name:"PROGRAMME À VENIR"},
+
+ {start:1200,end:1320,time:"20H – 22H",name:"PROGRAMME À VENIR"},
+
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   SAMEDI
+===================================== */
+
+window.AGGLO_SATURDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
+
+ {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
+
+ {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
+
+ {start:720,end:780,time:"12H – 13H",name:"DRIVE POP"},
+
+ {start:780,end:840,time:"13H – 14H",name:"TOP RADIO"},
+
+ {start:840,end:960,time:"14H – 16H",name:"MAXI TUBES"},
+
+ {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
+
+ {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
+
+ {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
+
+ {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
+
+ {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
+
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   DIMANCHE
+===================================== */
+
+window.AGGLO_SUNDAY = [
+
+ {start:420,end:540,time:"07H – 09H",name:"FRENCH"},
+
+ {start:540,end:600,time:"09H – 10H",name:"100 % FRANÇAIS"},
+
+ {start:600,end:720,time:"10H – 12H",name:"GÉNÉRATION TUBES"},
+
+ {start:720,end:780,time:"12H – 13H",name:"2 CHANSONS UNE VOIX"},
+
+ {start:780,end:840,time:"13H – 14H",name:"CHÂTEAU DES PÉPITES"},
+
+ {start:840,end:900,time:"14H – 15H",name:"SALUT LES SIXTIES"},
+
+ {start:900,end:960,time:"15H – 16H",name:"LA DIMENSION 789"},
+
+ {start:960,end:1020,time:"16H – 17H",name:"DANCE SENSATION"},
+
+ {start:1020,end:1080,time:"17H – 18H",name:"PARTY MIX"},
+
+ {start:1080,end:1140,time:"18H – 19H",name:"EXTRA CLUB"},
+
+ {start:1140,end:1200,time:"19H – 20H",name:"60 MINUTES IN THE MIX"},
+
+ {start:1200,end:1320,time:"20H – 22H",name:"DJ TOCHE EN MIX LIVE"},
+
+ {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
+
+];
+
+
+/* =====================================
+   LES 16 EMISSIONS AGGLORADIO
+===================================== */
 
 window.AGGLO_SHOWS = [
 
@@ -1050,8 +839,16 @@ window.AGGLO_SHOWS = [
 
 ];
 
+/* FIN DES DONNEES AGGLORADIO */
 
-/* CREATION D'UN LOGO DE REMPLACEMENT */
+</script>
+
+<!-- FIN PARTIE 3 -->
+ <script>
+
+/* =====================================
+   LOGO DE REMPLACEMENT
+===================================== */
 
 window.createShowPlaceholder = function(initials){
 
@@ -1066,7 +863,9 @@ window.createShowPlaceholder = function(initials){
 };
 
 
-/* CREATION DES HORAIRES */
+/* =====================================
+   HORAIRES DES EMISSIONS
+===================================== */
 
 window.createShowSchedule = function(show){
 
@@ -1107,7 +906,9 @@ window.createShowSchedule = function(show){
 };
 
 
-/* AFFICHAGE DES CARTES */
+/* =====================================
+   AFFICHAGE DES 16 EMISSIONS
+===================================== */
 
 window.displayShows = function(){
 
@@ -1126,8 +927,6 @@ window.displayShows = function(){
   const img = document.createElement("img");
 
   img.className = "show-logo";
-
-  /* ADRESSE EXACTE DU LOGO */
 
   img.src = window.AGGLO_RAW +
    encodeURIComponent(show.logo);
@@ -1175,7 +974,9 @@ window.displayShows = function(){
 };
 
 
-/* DEFILEMENT DES LOGOS MUSICAUX */
+/* =====================================
+   DEFILEMENT DES UNIVERS MUSICAUX
+===================================== */
 
 window.displayMusicalLogos = function(){
 
@@ -1212,8 +1013,6 @@ window.displayMusicalLogos = function(){
 
  });
 
- /* DUPLICATION POUR LE DEFILEMENT CONTINU */
-
  const clone = group.cloneNode(true);
 
  clone.setAttribute("aria-hidden","true");
@@ -1223,42 +1022,162 @@ window.displayMusicalLogos = function(){
 };
 
 
-/* INITIALISATION DES AFFICHAGES */
+/* =====================================
+   CONSTRUCTION DE LA GRILLE
+===================================== */
 
-window.displayShows();
+window.createProgramGrid = function(){
 
-window.displayMusicalLogos();
+ const container = document.getElementById("programColumns");
 
-</script>
+ if(!container) return;
 
-<!-- FIN PARTIE 3 --
- <!-- PIED DE PAGE -->
+ container.innerHTML = "";
 
-</main>
+ const days = [
 
-<footer>
+  {
+   name:"LUNDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
 
- <strong>AGGLORADIO</strong>
+  {
+   name:"MARDI",
+   type:"",
+   programs:window.AGGLO_WEEKDAY
+  },
 
- <br>
+  {
+   name:"MERCREDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
 
- Pour tout contact ou suggestion :
+  {
+   name:"JEUDI",
+   type:"",
+   programs:window.AGGLO_WEEKDAY
+  },
 
- <br>
+  {
+   name:"VENDREDI",
+   type:"blue-day",
+   programs:window.AGGLO_WEEKDAY
+  },
 
- <a href="mailto:aggloradio@mail.com">
-  aggloradio@mail.com
- </a>
+  {
+   name:"SAMEDI",
+   type:"",
+   programs:window.AGGLO_SATURDAY
+  },
 
- <br>
+  {
+   name:"DIMANCHE",
+   type:"blue-day",
+   programs:window.AGGLO_SUNDAY
+  }
 
- © <span id="year"></span>
- AGGLORADIO - Tous droits réservés
+ ];
 
-</footer>
+ days.forEach(day=>{
 
+  const section = document.createElement("div");
 
-<script>
+  section.className = "program-day " + day.type;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = day.name;
+
+  section.appendChild(heading);
+
+  day.programs.forEach(program=>{
+
+   const item = document.createElement("div");
+
+   item.className = "program-item";
+
+   const time = document.createElement("div");
+
+   time.className = "program-time";
+
+   time.textContent = program.time;
+
+   item.appendChild(time);
+
+   if(program.night){
+
+    const night = document.createElement("div");
+
+    night.className = "program-night";
+
+    const img = document.createElement("img");
+
+    img.src = window.AGGLO_RAW +
+     encodeURIComponent("logo programme de nuit.png");
+
+    img.alt = "Programme de nuit";
+
+    img.onerror = function(){
+
+     this.style.display = "none";
+
+    };
+
+    night.appendChild(img);
+
+    item.appendChild(night);
+
+   }else if(program.name === "RÉVEIL MATIN AGGLORADIO"){
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "program-placeholder";
+
+    const img = document.createElement("img");
+
+    img.src = window.AGGLO_RAW +
+     encodeURIComponent("LOGO REVEIL MATIN AGGLORADIO.png");
+
+    img.alt = "Réveil Matin AGGLORADIO";
+
+    img.onerror = function(){
+
+     this.style.display = "none";
+
+    };
+
+    const label = document.createElement("span");
+
+    label.textContent = program.name;
+
+    placeholder.append(img,label);
+
+    item.appendChild(placeholder);
+
+   }else{
+
+    const label = document.createElement("div");
+
+    label.className = "program-name";
+
+    label.textContent = program.name;
+
+    item.appendChild(label);
+
+   }
+
+   section.appendChild(item);
+
+  });
+
+  container.appendChild(section);
+
+ });
+
+};
+
 
 /* =====================================
    HORLOGE ET DATE
@@ -1307,14 +1226,8 @@ setInterval(updateClock,1000);
    ANNEE AUTOMATIQUE
 ===================================== */
 
-const yearElement = document.getElementById("year");
-
-if(yearElement){
-
- yearElement.textContent =
-  new Date().getFullYear();
-
-}
+document.getElementById("year").textContent =
+ new Date().getFullYear();
 
 
 /* =====================================
@@ -1361,11 +1274,9 @@ button.addEventListener("click",async()=>{
 
 radio.addEventListener("playing",()=>{
 
- button.textContent =
-  "⏸ METTRE EN PAUSE";
+ button.textContent = "⏸ METTRE EN PAUSE";
 
- status.textContent =
-  "Vous écoutez AGGLORADIO !";
+ status.textContent = "Vous écoutez AGGLORADIO !";
 
  equalizer.classList.add("active");
 
@@ -1374,11 +1285,9 @@ radio.addEventListener("playing",()=>{
 
 radio.addEventListener("pause",()=>{
 
- button.textContent =
-  "▶ ÉCOUTER AGGLORADIO";
+ button.textContent = "▶ ÉCOUTER AGGLORADIO";
 
- status.textContent =
-  "Lecture en pause";
+ status.textContent = "Lecture en pause";
 
  equalizer.classList.remove("active");
 
@@ -1387,8 +1296,7 @@ radio.addEventListener("pause",()=>{
 
 radio.addEventListener("waiting",()=>{
 
- status.textContent =
-  "Chargement du flux audio...";
+ status.textContent = "Chargement du flux audio...";
 
 });
 
@@ -1404,7 +1312,7 @@ radio.addEventListener("error",()=>{
 
 
 /* =====================================
-   PROGRAMME EN COURS
+   RECHERCHE DU PROGRAMME EN COURS
 ===================================== */
 
 function getCurrentProgram(now){
@@ -1446,11 +1354,7 @@ function getCurrentProgram(now){
 
 function formatProgramTime(minutes){
 
- if(minutes===1440){
-
-  return "00H";
-
- }
+ if(minutes===1440) return "00H";
 
  return String(Math.floor(minutes/60)).padStart(2,"0")
   +"H"+
@@ -1469,7 +1373,7 @@ const DEFAULT_RADIO_LOGO =
 
 
 /* =====================================
-   AFFICHAGE DE L'EMISSION ACTUELLE
+   EMISSION ACTUELLEMENT DIFFUSEE
 ===================================== */
 
 function updateCurrentShow(){
@@ -1483,11 +1387,7 @@ function updateCurrentShow(){
  const schedule =
   document.getElementById("currentShowSchedule");
 
- if(!image || !name || !schedule){
-
-  return;
-
- }
+ if(!image || !name || !schedule) return;
 
  const now = new Date();
 
@@ -1507,7 +1407,7 @@ function updateCurrentShow(){
  };
 
 
- /* AUCUN PROGRAMME */
+ /* HORS ANTENNE */
 
  if(!program){
 
@@ -1522,7 +1422,7 @@ function updateCurrentShow(){
  }
 
 
- /* NOM DES JOURS */
+ /* JOURS */
 
  const days = [
 
@@ -1550,8 +1450,7 @@ function updateCurrentShow(){
 
  if(program.night){
 
-  image.src =
-   window.AGGLO_RAW +
+  image.src = window.AGGLO_RAW +
    encodeURIComponent("logo programme de nuit.png");
 
   name.textContent = "PROGRAMME DE NUIT";
@@ -1561,7 +1460,7 @@ function updateCurrentShow(){
  }
 
 
- /* RECHERCHE DE L'EMISSION */
+ /* RECHERCHE DU LOGO */
 
  const show = window.AGGLO_SHOWS.find(item=>
 
@@ -1569,8 +1468,6 @@ function updateCurrentShow(){
 
  );
 
-
- /* EMISSION SANS LOGO ASSOCIE */
 
  if(!show){
 
@@ -1583,10 +1480,7 @@ function updateCurrentShow(){
  }
 
 
- /* CHARGEMENT DU VERITABLE LOGO */
-
- image.src =
-  window.AGGLO_RAW +
+ image.src = window.AGGLO_RAW +
   encodeURIComponent(show.logo);
 
  name.textContent = show.name;
@@ -1594,7 +1488,26 @@ function updateCurrentShow(){
 }
 
 
-/* PREMIER AFFICHAGE */
+/* =====================================
+   INITIALISATION GENERALE
+===================================== */
+
+/* AFFICHAGE DES EMISSIONS */
+
+window.displayShows();
+
+
+/* DEFILEMENT DES LOGOS */
+
+window.displayMusicalLogos();
+
+
+/* CONSTRUCTION DE LA GRILLE */
+
+window.createProgramGrid();
+
+
+/* EMISSION ACTUELLE */
 
 updateCurrentShow();
 
@@ -1604,11 +1517,10 @@ updateCurrentShow();
 setInterval(updateCurrentShow,30000);
 
 
-/* =====================================
-   FIN DU PROGRAMME
-===================================== */
-
 </script>
+
+
+<!-- FIN DE LA PAGE -->
 
 </body>
 </html>
