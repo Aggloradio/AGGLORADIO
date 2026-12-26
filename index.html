@@ -281,6 +281,24 @@ window.AGGLO_WEEKDAY = [
 
 ];
 
+window.AGGLO_WEEKDAY_DJ_TOCHE =
+ window.AGGLO_WEEKDAY.map(program=>{
+
+  if(program.start === 600){
+
+   return {
+    start:600,
+    end:720,
+    time:"10H – 12H",
+    name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"
+   };
+
+  }
+
+  return {...program};
+
+ });
+
 
 /* =====================================
    PROGRAMMES DU SAMEDI
@@ -483,8 +501,20 @@ window.AGGLO_SHOWS = [
  tags:"DJ SET • LIVE MIX",
  saturday:"20H – 22H",
  sunday:"20H – 22H"
-}
+},
 
+{
+ name:"DJ TOCHE MIXE LES TUBES FRANÇAIS",
+ logo:"DJ TOCHE MIXE LES TUBES FRANCAIS.png",
+ initials:"DJ",
+ description:"Retrouvez DJ Toche dans un mix consacré aux plus grands tubes français ! Une sélection de chansons incontournables, de grands succès populaires et de pépites de la variété française.",
+ tags:"TUBES FRANÇAIS • VARIÉTÉ • DJ MIX",
+ monday:"10H – 12H",
+ tuesday:"10H – 12H",
+ thursday:"10H – 12H",
+ friday:"10H – 12H"
+}
+ 
 ];
 
 </script>
@@ -524,6 +554,11 @@ window.createShowSchedule = function(show){
  box.appendChild(heading);
 
  [
+  ["LUNDI",show.monday],
+  ["MARDI",show.tuesday],
+  ["MERCREDI",show.wednesday],
+  ["JEUDI",show.thursday],
+  ["VENDREDI",show.friday],
   ["DU LUNDI AU VENDREDI",show.mondayFriday],
   ["SAMEDI",show.saturday],
   ["DIMANCHE",show.sunday]
@@ -677,35 +712,35 @@ window.createProgramGrid = function(){
 
  const days = [
 
-  {
-   name:"LUNDI",
-   type:"blue-day",
-   programs:window.AGGLO_WEEKDAY
-  },
+ {
+  name:"LUNDI",
+  type:"blue-day",
+  programs:window.AGGLO_WEEKDAY_DJ_TOCHE
+ },
 
-  {
-   name:"MARDI",
-   type:"",
-   programs:window.AGGLO_WEEKDAY
-  },
+ {
+  name:"MARDI",
+  type:"",
+  programs:window.AGGLO_WEEKDAY_DJ_TOCHE
+ },
 
-  {
-   name:"MERCREDI",
-   type:"blue-day",
-   programs:window.AGGLO_WEEKDAY
-  },
+ {
+  name:"MERCREDI",
+  type:"blue-day",
+  programs:window.AGGLO_WEEKDAY
+ },
 
-  {
-   name:"JEUDI",
-   type:"",
-   programs:window.AGGLO_WEEKDAY
-  },
+ {
+  name:"JEUDI",
+  type:"",
+  programs:window.AGGLO_WEEKDAY_DJ_TOCHE
+ },
 
-  {
-   name:"VENDREDI",
-   type:"blue-day",
-   programs:window.AGGLO_WEEKDAY
-  },
+ {
+  name:"VENDREDI",
+  type:"blue-day",
+  programs:window.AGGLO_WEEKDAY_DJ_TOCHE
+ },
 
   {
    name:"SAMEDI",
@@ -967,7 +1002,15 @@ function getCurrentProgram(now){
 
  if(day>=1 && day<=5){
 
-  programs = window.AGGLO_WEEKDAY;
+  if(day===1 || day===2 || day===4 || day===5){
+
+   programs = window.AGGLO_WEEKDAY_DJ_TOCHE;
+
+  }else{
+
+   programs = window.AGGLO_WEEKDAY;
+
+  }
 
  }else if(day===6){
 
