@@ -147,9 +147,6 @@ footer a{color:#00baff;text-decoration:none}
  </div>
 
 </section>
-<!-- =====================================
-     ACTUELLEMENT SUR AGGLORADIO
-===================================== -->
 
 <section class="current-show-section">
 
@@ -173,11 +170,6 @@ footer a{color:#00baff;text-decoration:none}
 
 </section>
 
-
-<!-- =====================================
-     UNIVERS MUSICAUX
-===================================== -->
-
 <section class="logos-section">
 
  <div class="logos-title">
@@ -189,11 +181,6 @@ footer a{color:#00baff;text-decoration:none}
  </div>
 
 </section>
-
-
-<!-- =====================================
-     NOS EMISSIONS
-===================================== -->
 
 <section class="shows-section" id="nos-emissions">
 
@@ -208,12 +195,6 @@ footer a{color:#00baff;text-decoration:none}
  <div class="shows-grid" id="showsGrid"></div>
 
 </section>
-
-
-<!-- =====================================
-     GRILLE DES PROGRAMMES
-     NOUVEL EMPLACEMENT
-===================================== -->
 
 <section class="programs" id="emissions">
 
@@ -230,11 +211,6 @@ footer a{color:#00baff;text-decoration:none}
 </section>
 
 </main>
-
-
-<!-- =====================================
-     PIED DE PAGE
-===================================== -->
 
 <footer>
 
@@ -291,6 +267,15 @@ window.AGGLO_WEEKDAY_DJ_TOCHE =
     end:720,
     time:"10H – 12H",
     name:"DJ TOCHE MIXE LES TUBES FRANÇAIS"
+   };
+
+  }
+
+  if(program.start === 1080){
+
+   return {
+    ...program,
+    name:"DANCE SENSATION"
    };
 
   }
@@ -423,6 +408,10 @@ window.AGGLO_SHOWS = [
  initials:"DS",
  description:"Préparez-vous à faire monter l'ambiance ! Les meilleurs titres dance, eurodance et dancefloor du moment avec des exclues et bootlegs pour faire vibrer vos enceintes.",
  tags:"EURODANCE • DANCE • CLUB",
+ monday:"18H – 19H",
+ tuesday:"18H – 19H",
+ thursday:"18H – 19H",
+ friday:"18H – 19H",
  saturday:"16H – 17H",
  sunday:"16H – 17H"
 },
@@ -514,7 +503,7 @@ window.AGGLO_SHOWS = [
  thursday:"10H – 12H",
  friday:"10H – 12H"
 }
- 
+
 ];
 
 </script>
@@ -858,8 +847,7 @@ window.createProgramGrid = function(){
 /* =====================================
    HORLOGE ET DATE
 ===================================== */
-
-function updateClock(){
+ function updateClock(){
 
  const now = new Date();
 
