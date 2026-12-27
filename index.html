@@ -288,7 +288,9 @@ window.AGGLO_SHOWS = [
  logo:"TOP RADIO.png",
  initials:"TOP",
  description:"Retrouvez une sélection des titres incontournables et des morceaux qui font vibrer les auditeurs. Le rendez-vous des hits à ne pas manquer !",
- tags:"HITS • CLASSEMENT • NOUVEAUTÉS",saturday:"13H – 14H"
+ tags:"HITS • CLASSEMENT • NOUVEAUTÉS",
+ wednesday:"13H – 14H",
+ saturday:"13H – 14H"
 },
 {
  name:"MAXI TUBES",
@@ -616,12 +618,16 @@ window.createProgramGrid = function(){
   {
  name:"MERCREDI",
  type:"blue-day",
- programs:window.AGGLO_WEEKDAY.map(program=>
-  program.start===960
-   ? {...program,name:"EXTRA CLUB"}
-   : program
-  )
-  },
+ programs:window.AGGLO_WEEKDAY.map(program=>{
+  if(program.start===780){
+   return {...program,name:"TOP RADIO"};
+  }
+  if(program.start===960){
+   return {...program,name:"EXTRA CLUB"};
+  }
+  return program;
+ })
+},
   {
  name:"JEUDI",
  type:"",
