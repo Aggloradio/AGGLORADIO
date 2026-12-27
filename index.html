@@ -317,10 +317,12 @@ window.AGGLO_SHOWS = [
 },
 {
  name:"EXTRA CLUB",
- logo:"extra club.png",
+ logo:"lextra club.png",
  initials:"EC",
  description:"Entrez dans l'univers des clubs avec une sélection de musiques électroniques, de dance, d'urban latino et de grands classiques des nuits festives.",
- tags:"CLUB • DANCE • ÉLECTRO",saturday:"18H – 19H"
+ tags:"CLUB • DANCE • ÉLECTRO",
+ wednesday:"16H – 18H",
+ saturday:"18H – 19H"
 },
 {
  name:"2 CHANSONS UNE VOIX",
@@ -612,9 +614,13 @@ window.createProgramGrid = function(){
   )
   },
   {
-   name:"MERCREDI",
-   type:"blue-day",
-   programs:window.AGGLO_WEEKDAY
+ name:"MERCREDI",
+ type:"blue-day",
+ programs:window.AGGLO_WEEKDAY.map(program=>
+  program.start===960
+   ? {...program,name:"EXTRA CLUB"}
+   : program
+  )
   },
   {
  name:"JEUDI",
