@@ -458,6 +458,14 @@ window.AGGLO_SHOWS = [
  monday:"20H – 22H",
  tuesday:"20H – 22H",
  friday:"20H – 22H"
+},
+{
+ name:"DANCE FEVER",
+ logo:"logo dance fever.png",
+ initials:"DF",
+ description:"DANCE FEVER vous donne rendez-vous pour deux heures de musiquemixée par les plus grands deejays ! Retrouvez les vieux tubes dance,  les grands classiques des clubs et les sons incontournables pour faire vibrer vos soirées.",
+ tags:"DANCE • CLUB • ÉLECTRO • PARTY",
+ thursday:"20H – 22H"
 }
 ];
 /* LOGO DE REMPLACEMENT */
@@ -609,9 +617,13 @@ window.createProgramGrid = function(){
    programs:window.AGGLO_WEEKDAY
   },
   {
-   name:"JEUDI",
-   type:"",
-   programs:window.AGGLO_WEEKDAY_DJ_TOCHE
+ name:"JEUDI",
+ type:"",
+ programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
+  program.start===1200
+   ? {...program,name:"DANCE FEVER"}
+   : program
+  )
   },
   {
  name:"VENDREDI",
