@@ -611,21 +611,21 @@ window.createProgramGrid = function(){
 {
  name:"LUNDI",
  type:"blue-day",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===840
-   ? {...program,name:"CLUB COLLECTION"}
-   : program
- )
- }, 
+ programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
+  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
+  return program;
+ })
+},
  {
  name:"MARDI",
  type:"",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===840
-   ? {...program,name:"CLUB COLLECTION"}
-   : program
- )
- },
+ programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
+  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
+  return program;
+ })
+},
   {
  name:"MERCREDI",
  type:"blue-day",
@@ -655,12 +655,12 @@ window.createProgramGrid = function(){
  {
  name:"VENDREDI",
  type:"blue-day",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===840
-   ? {...program,name:"CLUB COLLECTION"}
-   : program
- )
-}, 
+ programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
+  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
+  return program;
+ })
+},
   {
    name:"SAMEDI",
    type:"",
