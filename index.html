@@ -470,6 +470,17 @@ window.AGGLO_SHOWS = [
  description:"DANCE FEVER vous donne rendez-vous pour deux heures de musiquemixée par les plus grands deejays ! Retrouvez les vieux tubes dance,  les grands classiques des clubs et les sons incontournables pour faire vibrer vos soirées.",
  tags:"DANCE • CLUB • ÉLECTRO • PARTY",
  thursday:"20H – 22H"
+},
+{
+ name:"CLUB COLLECTION",
+ logo:"LOGO CLUB COLLECTION.png",
+ initials:"CC",
+ description:"CLUB COLLECTION vous propose des grands classiques de la musique club ! Retrouvez les meilleurs tubes dance, disco, et les incontournables qui ont marqué les pistes de danse. Un véritable voyage musical à travers les années !",
+ tags:"CLUB • DANCE • DISCO",
+ monday:"14H – 16H",
+ tuesday:"14H – 16H",
+ thursday:"14H – 16H",
+ friday:"14H – 16H"
 }
 ];
 /* LOGO DE REMPLACEMENT */
@@ -597,24 +608,24 @@ window.createProgramGrid = function(){
  container.innerHTML="";
 
  const days=[
- {
+{
  name:"LUNDI",
  type:"blue-day",
  programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===1200
-   ? {...program,name:"HOUSE MUSIC"}
+  program.start===840
+   ? {...program,name:"CLUB COLLECTION"}
    : program
  )
- },
-{
+ }, 
+ {
  name:"MARDI",
  type:"",
  programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===1200
-   ? {...program,name:"HOUSE MUSIC"}
+  program.start===840
+   ? {...program,name:"CLUB COLLECTION"}
    : program
-  )
-  },
+ )
+ },
   {
  name:"MERCREDI",
  type:"blue-day",
@@ -631,21 +642,25 @@ window.createProgramGrid = function(){
   {
  name:"JEUDI",
  type:"",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===1200
-   ? {...program,name:"DANCE FEVER"}
-   : program
-  )
-  },
-  {
+ programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  if(program.start===840){
+   return {...program,name:"CLUB COLLECTION"};
+  }
+  if(program.start===1200){
+   return {...program,name:"DANCE FEVER"};
+  }
+  return program;
+ })
+},
+ {
  name:"VENDREDI",
  type:"blue-day",
  programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>
-  program.start===1200
-   ? {...program,name:"HOUSE MUSIC"}
+  program.start===840
+   ? {...program,name:"CLUB COLLECTION"}
    : program
-  )
-  },
+ )
+}, 
   {
    name:"SAMEDI",
    type:"",
