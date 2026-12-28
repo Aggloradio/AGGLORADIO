@@ -468,7 +468,7 @@ window.AGGLO_SHOWS = [
  logo:"logo dance fever.png",
  initials:"DF",
  description:"DANCE FEVER vous donne rendez-vous pour deux heures de musiquemixée par les plus grands deejays ! Retrouvez les vieux tubes dance,  les grands classiques des clubs et les sons incontournables pour faire vibrer vos soirées.",
- tags:"DANCE • CLUB • ÉLECTRO • PARTY",
+ tags:"FUNK • DISCO • DANCE",
  thursday:"20H – 22H"
 },
 {
@@ -481,7 +481,15 @@ window.AGGLO_SHOWS = [
  tuesday:"14H – 16H",
  thursday:"14H – 16H",
  friday:"14H – 16H"
-}
+},
+{
+ name:"BACK TO 80s",
+ logo:"BACK TO 80s.png",
+ initials:"80s",
+ description:"BELLE BOUTIQUE PARIS vous propose BACK TO 80s, un mix musical au cœur des années 80 ! Retrouvez les plus grands tubes, les artistes incontournables et les mélodies cultes qui ont marqué cette décennie. Une heure de musique et de souvenirs sur AGGLORADIO !",
+ tags:"ANNÉES 80 • POP • DANCE • HITS",
+ friday:"09H – 10H"
+},
 ];
 /* LOGO DE REMPLACEMENT */
 
@@ -656,6 +664,7 @@ window.createProgramGrid = function(){
  name:"VENDREDI",
  type:"blue-day",
  programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  if(program.start===540)return {...program,name:"BACK TO 80s"};
   if(program.start===840)return {...program,name:"CLUB COLLECTION"};
   if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
   return program;
