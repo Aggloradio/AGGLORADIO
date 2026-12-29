@@ -830,15 +830,62 @@ function getCurrentProgram(now){
 
  let programs;
 
- if(day>=1 && day<=5){
-  if(day===1 || day===2 || day===4 || day===5){
-   programs=window.AGGLO_WEEKDAY_DJ_TOCHE;
-  }else{
-   programs=window.AGGLO_WEEKDAY;
-  }
+ /* LUNDI, MARDI, JEUDI ET VENDREDI */
+
+ if(day===1 || day===2 || day===4 || day===5){
+
+  programs=window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+
+   /* CLUB COLLECTION : 14H - 16H */
+   if(program.start===840){
+    return {...program,name:"CLUB COLLECTION"};
+   }
+
+   /* MAISON MUSICALE SELON LE JOUR : 20H - 22H */
+   if(program.start===1200){
+    return {
+     ...program,
+     name:day===4 ? "DANCE FEVER" : "HOUSE MUSIC"
+    };
+   }
+
+   /* VENDREDI : BACK TO 80s */
+   if(day===5 && program.start===540){
+    return {...program,name:"BACK TO 80s"};
+   }
+
+   return program;
+  });
+
+ /* MERCREDI */
+
+ }else if(day===3){
+
+  programs=window.AGGLO_WEEKDAY.map(program=>{
+
+   /* TOP RADIO : 13H - 14H */
+   if(program.start===780){
+    return {...program,name:"TOP RADIO"};
+   }
+
+   /* EXTRA CLUB : 16H - 18H */
+   if(program.start===960){
+    return {...program,name:"EXTRA CLUB"};
+   }
+
+   return program;
+  });
+
+ /* SAMEDI */
+
  }else if(day===6){
+
   programs=window.AGGLO_SATURDAY;
+
+ /* DIMANCHE */
+
  }else{
+
   programs=window.AGGLO_SUNDAY;
  }
 
