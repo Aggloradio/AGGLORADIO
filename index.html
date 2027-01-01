@@ -10,87 +10,467 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
 font-family:Arial,Helvetica,sans-serif;
 background:linear-gradient(rgba(5,10,25,.86),rgba(5,10,25,.93)),
 url("https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&fm=jpg&q=85&w=2000") center/cover fixed;
-color:white;min-height:100vh;display:flex;flex-direction:column
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column
 }
-header{text-align:center;padding:30px 15px;background:#0007;border-bottom:1px solid #ffffff20}
-.logo{font-size:clamp(32px,7vw,52px);font-weight:900;letter-spacing:3px;text-shadow:0 0 20px #008cff}
+
+header{
+text-align:center;
+padding:30px 15px;
+background:#0007;
+border-bottom:1px solid #ffffff20
+}
+
+.logo{
+font-size:clamp(32px,7vw,52px);
+font-weight:900;
+letter-spacing:3px;
+text-shadow:0 0 20px #008cff
+}
+
 .logo span{color:#00aaff}
 header p{margin-top:10px;color:#b9c9df}
-.navigation{display:flex;justify-content:center;gap:15px;padding:15px;background:#050a19e8;flex-wrap:wrap}
-.navigation a{color:white;text-decoration:none;font-weight:bold;padding:11px 20px;border:1px solid #00aaff70;border-radius:25px}
-.navigation a:hover{background:#008cff}
-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 15px;width:100%}
-.player,.programs,.current-show-section,.logos-section,.shows-section{
-width:100%;max-width:1100px;margin:25px auto;padding:25px;
-background:rgba(10,17,34,.96);border:1px solid #00aaff70;
-border-radius:20px;box-shadow:0 0 25px #008cff25
+
+.navigation{
+display:flex;
+justify-content:center;
+gap:15px;
+padding:15px;
+background:#050a19e8;
+flex-wrap:wrap
 }
-.player{max-width:460px;text-align:center;padding:30px 25px}
-.radio-icon{width:125px;height:125px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(145deg,#007bff,#00d4ff);display:flex;align-items:center;justify-content:center;font-size:60px}
+
+.navigation a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+padding:11px 20px;
+border:1px solid #00aaff70;
+border-radius:25px
+}
+
+.navigation a:hover{background:#008cff}
+
+main{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:30px 15px;
+width:100%
+}
+
+.player,.programs,.current-show-section,.logos-section,.shows-section{
+width:100%;
+max-width:1100px;
+margin:25px auto;
+padding:25px;
+background:rgba(10,17,34,.96);
+border:1px solid #00aaff70;
+border-radius:20px;
+box-shadow:0 0 25px #008cff25
+}
+
+.player{
+max-width:460px;
+text-align:center;
+padding:30px 25px
+}
+
+.radio-icon{
+width:125px;
+height:125px;
+margin:0 auto 20px;
+border-radius:50%;
+background:linear-gradient(145deg,#007bff,#00d4ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:60px
+}
+
 .player h1{font-size:27px;margin-bottom:8px}
 .subtitle{color:#a9bdd7;margin-bottom:20px}
-.clock{font-size:36px;font-weight:bold;color:#00baff;margin:15px 0 5px;font-variant-numeric:tabular-nums}
+
+.clock{
+font-size:36px;
+font-weight:bold;
+color:#00baff;
+margin:15px 0 5px;
+font-variant-numeric:tabular-nums
+}
+
 .date{color:#b9c9df;margin-bottom:15px}
-.equalizer{height:45px;display:flex;justify-content:center;align-items:center;gap:5px;margin:15px}
-.equalizer span{width:5px;height:12px;background:#00baff;border-radius:5px}
+
+.equalizer{
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:5px;
+margin:15px
+}
+
+.equalizer span{
+width:5px;
+height:12px;
+background:#00baff;
+border-radius:5px
+}
+
 .equalizer.active span{animation:equalize .7s infinite alternate}
 .equalizer span:nth-child(2n){animation-delay:.2s}
 .equalizer span:nth-child(3n){animation-delay:.4s}
+
 @keyframes equalize{to{height:40px}}
+
 audio{width:100%;margin:10px 0}
-.play-button{width:100%;border:0;background:linear-gradient(90deg,#007bff,#00c8ff);color:white;font-size:17px;font-weight:bold;padding:16px;border-radius:40px;cursor:pointer}
-.status{margin-top:15px;color:#9fb4ce;font-size:13px;min-height:18px}
-.news-banner{overflow:hidden;background:#d00;padding:12px 0;margin-top:18px;white-space:nowrap}
-.news-banner span{display:inline-block;padding-left:100%;animation:banner 18s linear infinite;font-weight:bold}
+
+.play-button{
+width:100%;
+border:0;
+background:linear-gradient(90deg,#007bff,#00c8ff);
+color:white;
+font-size:17px;
+font-weight:bold;
+padding:16px;
+border-radius:40px;
+cursor:pointer
+}
+
+.status{
+margin-top:15px;
+color:#9fb4ce;
+font-size:13px;
+min-height:18px
+}
+
+.news-banner{
+overflow:hidden;
+background:#d00;
+padding:12px 0;
+margin-top:18px;
+white-space:nowrap
+}
+
+.news-banner span{
+display:inline-block;
+padding-left:100%;
+animation:banner 18s linear infinite;
+font-weight:bold
+}
+
 @keyframes banner{to{transform:translateX(-100%)}}
-.partner{margin-top:25px;padding-top:18px;border-top:1px solid #ffffff20;color:#b9c9df}
-.partner img{display:block;width:150px;max-width:80%;max-height:75px;object-fit:contain;background:white;padding:5px;border-radius:5px;margin:12px auto}
-.section-title{text-align:center;color:#00baff;font-size:clamp(23px,5vw,34px);margin-bottom:10px}
-.section-subtitle{text-align:center;color:#00baff;font-weight:bold;letter-spacing:2px;margin-bottom:25px}
-.program-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.program-day{background:#202943;border-radius:14px;padding:15px}
-.program-day h3{text-align:center;margin-bottom:14px;font-size:22px}
+
+.partner{
+margin-top:25px;
+padding-top:18px;
+border-top:1px solid #ffffff20;
+color:#b9c9df
+}
+
+.partner img{
+display:block;
+width:150px;
+max-width:80%;
+max-height:75px;
+object-fit:contain;
+background:white;
+padding:5px;
+border-radius:5px;
+margin:12px auto
+}
+
+.section-title{
+text-align:center;
+color:#00baff;
+font-size:clamp(23px,5vw,34px);
+margin-bottom:10px
+}
+
+.section-subtitle{
+text-align:center;
+color:#00baff;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:25px
+}
+
+/* GRILLE DES PROGRAMMES */
+
+.program-columns{display:block}
+
+.program-day-nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:9px;
+margin:25px 0
+}
+
+.program-day-nav button{
+background:#202943;
+color:white;
+border:1px solid #00aaff70;
+border-radius:25px;
+padding:12px 17px;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s
+}
+
+.program-day-nav button:hover,
+.program-day-nav button.active{
+background:linear-gradient(90deg,#007bff,#00c8ff);
+border-color:#00c8ff;
+color:white
+}
+
+.program-day{
+max-width:750px;
+margin:0 auto;
+background:#202943;
+border-radius:14px;
+padding:15px
+}
+
+.program-day h3{
+text-align:center;
+margin-bottom:18px;
+font-size:22px
+}
+
 .blue-day h3{color:#00c8ff}
-.program-item{background:#0a1122;border-radius:9px;padding:11px;margin-bottom:9px;border-left:3px solid #00baff}
-.program-time{color:#8ddcff;font-size:13px;font-weight:bold;margin-bottom:5px}
-.program-name{font-size:14px;font-weight:bold}
-.program-placeholder,.program-night{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px;text-align:center;font-size:11px}
-.program-placeholder img,.program-night img{width:100px;height:70px;object-fit:contain;background:white;border-radius:8px;padding:5px}
+
+.program-item{
+display:flex;
+align-items:center;
+gap:15px;
+background:#0a1122;
+border-radius:9px;
+padding:13px;
+margin-bottom:9px;
+border-left:3px solid #00baff
+}
+
+.program-time{
+color:#8ddcff;
+font-size:13px;
+font-weight:bold;
+min-width:105px
+}
+
+.program-name{
+font-size:14px;
+font-weight:bold;
+flex:1
+}
+
+/* ÉMISSION ACTUELLE */
+
 .current-show-section{text-align:center}
-.current-show-title,.logos-title{color:#00baff;font-weight:bold;letter-spacing:2px;margin-bottom:18px;text-align:center}
-.current-show-image{display:block;width:100%;max-width:260px;height:200px;object-fit:contain;background:white;border-radius:12px;padding:10px;margin:0 auto 15px}
-.current-show-name{font-size:23px;font-weight:bold;margin-bottom:9px}
-.current-show-schedule{color:#00baff;font-weight:bold;font-size:14px}
+
+.current-show-title,.logos-title{
+color:#00baff;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:18px;
+text-align:center
+}
+
+.current-show-image{
+display:block;
+width:100%;
+max-width:260px;
+height:200px;
+object-fit:contain;
+background:white;
+border-radius:12px;
+padding:10px;
+margin:0 auto 15px
+}
+
+.current-show-name{
+font-size:23px;
+font-weight:bold;
+margin-bottom:9px
+}
+
+.current-show-schedule{
+color:#00baff;
+font-weight:bold;
+font-size:14px
+}
+
+/* DÉFILEMENT DES LOGOS */
+
 .logos-viewport{width:100%;overflow:hidden}
-.logos-track{display:flex;width:max-content;gap:20px;animation:logos-scroll 40s linear infinite}
-.logos-group{display:flex;align-items:center;gap:20px;flex-shrink:0}
-.logos-group img{width:140px;height:90px;object-fit:contain;background:white;border-radius:10px;padding:8px}
+
+.logos-track{
+display:flex;
+width:max-content;
+gap:20px;
+animation:logos-scroll 40s linear infinite
+}
+
+.logos-group{
+display:flex;
+align-items:center;
+gap:20px;
+flex-shrink:0
+}
+
+.logos-group img{
+width:140px;
+height:90px;
+object-fit:contain;
+background:white;
+border-radius:10px;
+padding:8px
+}
+
 @keyframes logos-scroll{to{transform:translateX(-50%)}}
-.shows-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.show-card{background:linear-gradient(145deg,#202943,#0a1122);border:1px solid #00aaff50;border-radius:15px;padding:18px;text-align:center;min-width:0}
-.show-card:hover{border-color:#00baff;transform:translateY(-3px)}
-.show-logo,.show-placeholder{width:100%;height:125px;object-fit:contain;background:white;border-radius:10px;padding:9px;margin-bottom:14px}
-.show-placeholder{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0066cc,#00baff);color:white;font-size:32px;font-weight:bold}
-.show-card h3{color:#00baff;font-size:17px;margin-bottom:12px}
-.show-card p{color:#c3d1e4;font-size:14px;line-height:1.65}
-.show-tags{color:#8ddcff;font-size:11px;font-weight:bold;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20}
-.show-schedule{margin-top:14px;padding:10px;background:#0078ff20;border:1px solid #00aaff40;border-radius:9px;font-size:12px;line-height:1.7}
-.show-schedule strong{display:block;color:#00baff;margin-bottom:4px}
-footer{text-align:center;padding:25px 15px;background:#000a;color:#b9c9df;line-height:1.9;border-top:1px solid #00aaff40}
+
+/* NOS ÉMISSIONS */
+
+.shows-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:20px
+}
+
+.show-card{
+background:linear-gradient(145deg,#202943,#0a1122);
+border:1px solid #00aaff50;
+border-radius:15px;
+padding:18px;
+text-align:center;
+min-width:0
+}
+
+.show-card:hover{
+border-color:#00baff;
+transform:translateY(-3px)
+}
+
+.show-logo,.show-placeholder{
+width:100%;
+height:125px;
+object-fit:contain;
+background:white;
+border-radius:10px;
+padding:9px;
+margin-bottom:14px
+}
+
+.show-placeholder{
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#0066cc,#00baff);
+color:white;
+font-size:32px;
+font-weight:bold
+}
+
+.show-card h3{
+color:#00baff;
+font-size:17px;
+margin-bottom:12px
+}
+
+.show-card p{
+color:#c3d1e4;
+font-size:14px;
+line-height:1.65
+}
+
+.show-tags{
+color:#8ddcff;
+font-size:11px;
+font-weight:bold;
+margin-top:14px;
+padding-top:12px;
+border-top:1px solid #ffffff20
+}
+
+.show-schedule{
+margin-top:14px;
+padding:10px;
+background:#0078ff20;
+border:1px solid #00aaff40;
+border-radius:9px;
+font-size:12px;
+line-height:1.7
+}
+
+.show-schedule strong{
+display:block;
+color:#00baff;
+margin-bottom:4px
+}
+
+footer{
+text-align:center;
+padding:25px 15px;
+background:#000a;
+color:#b9c9df;
+line-height:1.9;
+border-top:1px solid #00aaff40
+}
+
 footer strong{color:white;font-size:18px}
 footer a{color:#00baff;text-decoration:none}
 [hidden]{display:none!important}
-@media(max-width:850px){.shows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.shows-grid,.program-columns{grid-template-columns:1fr}.player,.programs,.shows-section{padding:17px}.logos-group img{width:110px;height:75px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:850px){
+.shows-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+.shows-grid{grid-template-columns:1fr}
+.player,.programs,.shows-section{padding:17px}
+.logos-group img{width:110px;height:75px}
+
+.program-day-nav{gap:6px}
+
+.program-day-nav button{
+padding:10px 12px;
+font-size:11px
+}
+
+.program-item{
+gap:8px;
+padding:11px 8px
+}
+
+.program-time{
+min-width:85px;
+font-size:11px
+}
+
+.program-name{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+scroll-behavior:auto!important
+}
+}
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="logo">AGGLO<span>RADIO</span></div>
  <p>Les tubes de votre génération !</p>
@@ -104,59 +484,101 @@ footer a{color:#00baff;text-decoration:none}
 </nav>
 
 <main>
+
 <section class="player" id="ecouter">
+
  <div class="radio-icon">🎙️</div>
  <h1>AGGLORADIO</h1>
  <p class="subtitle">Écoutez votre webradio en direct</p>
+
  <div class="clock" id="clock">00:00:00</div>
  <div class="date" id="date"></div>
+
  <div class="equalizer" id="equalizer">
   <span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span><span></span>
  </div>
+
  <audio id="radio" preload="none">
   <source src="https://s3.free-shoutcast.com/stream/18122" type="audio/mpeg">
   Votre navigateur ne supporte pas la lecture audio.
  </audio>
- <button class="play-button" id="playButton">▶ ÉCOUTER AGGLORADIO</button>
+
+ <button class="play-button" id="playButton">
+  ▶ ÉCOUTER AGGLORADIO
+ </button>
+
  <p class="status" id="status" aria-live="polite"></p>
+
  <div class="news-banner">
   <span>AGGLORADIO en test, la grille des programmes est en construction, le site est une version béta et est susceptible de changer, la diffusion de nos émissions débutera en 2027.</span>
  </div>
+
  <div class="partner">
   Avec notre partenaire:
   <img src="stellar-media.png.png" alt="Logo Stellar Media">
  </div>
+
 </section>
 
 <section class="current-show-section">
- <div class="current-show-title">ACTUELLEMENT SUR AGGLORADIO</div>
- <img id="currentShowImage" class="current-show-image"
+
+ <div class="current-show-title">
+  ACTUELLEMENT SUR AGGLORADIO
+ </div>
+
+ <img id="currentShowImage"
+ class="current-show-image"
  src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio%20final.png.png"
  alt="Logo AGGLORADIO">
- <div id="currentShowName" class="current-show-name">AGGLORADIO</div>
- <div id="currentShowSchedule" class="current-show-schedule">HORS ANTENNE</div>
+
+ <div id="currentShowName" class="current-show-name">
+  AGGLORADIO
+ </div>
+
+ <div id="currentShowSchedule" class="current-show-schedule">
+  HORS ANTENNE
+ </div>
+
 </section>
 
 <section class="logos-section">
- <div class="logos-title">DÉCOUVREZ NOS UNIVERS MUSICAUX</div>
+
+ <div class="logos-title">
+  DÉCOUVREZ NOS UNIVERS MUSICAUX
+ </div>
+
  <div class="logos-viewport">
   <div class="logos-track" id="logosTrack"></div>
  </div>
+
 </section>
 
 <section class="shows-section" id="nos-emissions">
+
  <h2 class="section-title">NOS ÉMISSIONS</h2>
- <p class="section-subtitle">DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX</p>
+
+ <p class="section-subtitle">
+  DÉCOUVREZ TOUS NOS UNIVERS MUSICAUX
+ </p>
+
  <div class="shows-grid" id="showsGrid"></div>
+
 </section>
 
 <section class="programs" id="emissions">
+
  <h2 class="section-title">GRILLE DES PROGRAMMES</h2>
- <p class="section-subtitle">VOTRE SEMAINE EN MUSIQUE</p>
+
+ <p class="section-subtitle">
+  VOTRE SEMAINE EN MUSIQUE
+ </p>
+
  <div class="program-columns" id="programColumns"></div>
+
 </section>
+
 </main>
 
 <footer>
@@ -204,7 +626,7 @@ window.AGGLO_WEEKDAY_DJ_TOCHE =
    return {...program,name:"DANCE SENSATION"};
   }
   return {...program};
-});
+ });
 
 /* PROGRAMMES DU SAMEDI */
 
@@ -241,9 +663,10 @@ window.AGGLO_SUNDAY = [
  {start:1320,end:1440,time:"22H – 00H",name:"PROGRAMME DE NUIT",night:true}
 ];
 
-/* LES 17 ÉMISSIONS AGGLORADIO */
+/* LES ÉMISSIONS AGGLORADIO */
 
 window.AGGLO_SHOWS = [
+
 {
  name:"RÉVEIL MATIN AGGLORADIO",
  logo:"LOGO REVEIL MATIN AGGLORADIO.png",
@@ -252,6 +675,7 @@ window.AGGLO_SHOWS = [
  tags:"VARIÉTÉS",
  mondayFriday:"07H – 09H"
 },
+
 {
  name:"FRENCH",
  logo:"FRENCH.jpg",
@@ -260,6 +684,7 @@ window.AGGLO_SHOWS = [
  tags:"CHANSON FRANÇAISE • VARIÉTÉ • POP",
  saturday:"07H – 09H",sunday:"07H – 09H"
 },
+
 {
  name:"100 % FRANÇAIS",
  logo:"100 POUR 100 FRANCAIS.png",
@@ -268,6 +693,7 @@ window.AGGLO_SHOWS = [
  tags:"HITS FRANÇAIS • VARIÉTÉ • POP",
  saturday:"09H – 10H",sunday:"09H – 10H"
 },
+
 {
  name:"GÉNÉRATION TUBES",
  logo:"GENERATION TUBES.png",
@@ -276,6 +702,7 @@ window.AGGLO_SHOWS = [
  tags:"ANNÉES 80 • 90 • 2000",
  saturday:"10H – 12H",sunday:"10H – 12H"
 },
+
 {
  name:"DRIVE POP",
  logo:"DRIVE POP PNG.png",
@@ -283,6 +710,7 @@ window.AGGLO_SHOWS = [
  description:"Le rendez-vous idéal pour accompagner vos déplacements ! Une sélection pop dynamique, des hits entraînants et des mélodies positives pour prendre la route en musique.",
  tags:"POP • HITS",saturday:"12H – 13H"
 },
+
 {
  name:"TOP RADIO",
  logo:"TOP RADIO.png",
@@ -292,31 +720,41 @@ window.AGGLO_SHOWS = [
  wednesday:"13H – 14H",
  saturday:"13H – 14H"
 },
+
 {
  name:"MAXI TUBES",
  logo:"MAXI TUBES.png",
  initials:"MT",
  description:"Place aux versions longues et aux grands formats qui ont fait danser les pistes ! Retrouvez les maxi 45 tours et les versions club incontournables.",
- tags:"MAXI 45 TOURS • EXTENDED • DISCO",saturday:"14H – 16H"
+ tags:"MAXI 45 TOURS • EXTENDED • DISCO",
+ saturday:"14H – 16H"
 },
+
 {
  name:"DANCE SENSATION",
  logo:"DANCE SENSATION.png",
  initials:"DS",
  description:"Préparez-vous à faire monter l'ambiance ! Les meilleurs titres dance, eurodance et dancefloor du moment avec des exclues et bootlegs pour faire vibrer vos enceintes.",
  tags:"EURODANCE • DANCE • CLUB",
- monday:"18H – 19H",tuesday:"18H – 19H",
- thursday:"18H – 19H",friday:"18H – 19H",
- saturday:"16H – 17H",sunday:"16H – 17H"
+ monday:"18H – 19H",
+ tuesday:"18H – 19H",
+ thursday:"18H – 19H",
+ friday:"18H – 19H",
+ saturday:"16H – 17H",
+ sunday:"16H – 17H"
 },
+
 {
  name:"PARTY MIX",
  logo:"logo partymix png.png",
  initials:"PM",
  description:"La semaine et le week-end prennent une autre dimension ! Une sélection festive et rythmée par Marco pour retrouver les meilleurs sons et prolonger l'esprit de la fête.",
  tags:"DANCE • PARTY • MIX",
- mondayFriday:"19H – 20H",saturday:"17H – 18H",sunday:"17H – 18H"
+ mondayFriday:"19H – 20H",
+ saturday:"17H – 18H",
+ sunday:"17H – 18H"
 },
+
 {
  name:"EXTRA CLUB",
  logo:"extra club.png",
@@ -326,57 +764,75 @@ window.AGGLO_SHOWS = [
  wednesday:"16H – 18H",
  saturday:"18H – 19H"
 },
+
 {
  name:"2 CHANSONS UNE VOIX",
  logo:"2 CHANSONS UNE VOIX.png",
  initials:"2C",
  description:"L'émission qui explore l'univers d'un artiste à travers deux de ses titres.",
- tags:"VARIÉTÉS",sunday:"12H – 13H"
+ tags:"VARIÉTÉS",
+ sunday:"12H – 13H"
 },
+
 {
  name:"CHÂTEAU DES PÉPITES",
  logo:"LE CHATEAU DES PEPITES.png",
  initials:"CP",
  description:"Poussez les portes d'un univers rempli de trésors musicaux ! Des titres parfois oubliés, des succès intemporels et des pépites à redécouvrir.",
- tags:"DÉCOUVERTES • SOUVENIRS • PÉPITES",sunday:"13H – 14H"
+ tags:"DÉCOUVERTES • SOUVENIRS • PÉPITES",
+ sunday:"13H – 14H"
 },
+
 {
  name:"SALUT LES SIXTIES",
  logo:"SALUT LES SIXTIES.png",
  initials:"60",
  description:"Direction les années 60, 70 et parfois 80 ! Retrouvez les artistes légendaires, les mélodies mythiques et les chansons qui ont révolutionné la musique.",
- tags:"ANNÉES 60 • YÉYÉ • ROCK • POP",sunday:"14H – 15H"
+ tags:"ANNÉES 60 • YÉYÉ • ROCK • POP",
+ sunday:"14H – 15H"
 },
+
 {
  name:"LA DIMENSION 789",
  logo:"LA DIMENSION.png",
  initials:"LD",
  description:"Changez de dimension et laissez-vous transporter par une sélection de 40 années de musique pleine de surprises, de sons marquants et de voyages musicaux hors du temps.",
- tags:"VOYAGE MUSICAL • DÉCOUVERTES",sunday:"15H – 16H"
+ tags:"VOYAGE MUSICAL • DÉCOUVERTES",
+ sunday:"15H – 16H"
 },
+
 {
  name:"60 MINUTES IN THE MIX",
  logo:"logo 60 minutes in the mix.png",
  initials:"60",
  description:"Une heure de mix pour retrouver les meilleurs sons dance, club et divers. Un rendez-vous musical rythmé pour prolonger l'ambiance du week-end.",
- tags:"DIVERS • MIX",saturday:"19H – 20H",sunday:"19H – 20H"
+ tags:"DIVERS • MIX",
+ saturday:"19H – 20H",
+ sunday:"19H – 20H"
 },
+
 {
  name:"DJ TOCHE EN MIX LIVE",
  logo:"DJ TOCHE.jpg",
  initials:"DJ",
  description:"Retrouvez DJ Toche aux platines pour un mix live rempli de sons festifs, variés et de rythmes incontournables.",
- tags:"DJ SET • LIVE MIX",saturday:"20H – 22H",sunday:"20H – 22H"
+ tags:"DJ SET • LIVE MIX",
+ saturday:"20H – 22H",
+ sunday:"20H – 22H"
 },
+
 {
  name:"DJ TOCHE MIXE LES TUBES FRANÇAIS",
  logo:"LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png",
  initials:"DJ",
  description:"Retrouvez DJ Toche dans un mix consacré aux plus grands tubes français ! Une sélection de chansons incontournables, de grands succès populaires et de pépites de la variété française.",
  tags:"TUBES FRANÇAIS • VARIÉTÉ • DJ MIX",
- monday:"10H – 12H",tuesday:"10H – 12H",
- thursday:"10H – 12H",friday:"10H – 12H"
+ monday:"10H – 12H",
+ tuesday:"10H – 12H",
+ thursday:"10H – 12H",
+ friday:"10H – 12H"
 },
+
 {
  name:"MAXI 45 T AGGLO",
  logo:"LOGO MAXI 45 T AGGLO.png",
@@ -388,6 +844,7 @@ window.AGGLO_SHOWS = [
  wednesday:"09H – 10H",
  thursday:"09H – 10H"
 },
+
 {
  name:"SEVEN AND EIGHTIES",
  logo:"LOGO SEVEN AND EIGHTIES.png",
@@ -399,6 +856,7 @@ window.AGGLO_SHOWS = [
  thursday:"12H – 13H",
  friday:"12H – 13H"
 },
+
 {
  name:"DANCE CLASSIC",
  logo:"LOGO DANCE CLASSIC.jpg",
@@ -410,6 +868,7 @@ window.AGGLO_SHOWS = [
  thursday:"13H – 14H",
  friday:"13H – 14H"
 },
+
 {
  name:"FRENCH PARTY MIX",
  logo:"LOGO FRENCH PARTY MIX.png",
@@ -421,6 +880,7 @@ window.AGGLO_SHOWS = [
  thursday:"16H – 18H",
  friday:"16H – 18H"
 },
+
 {
  name:"AGGLO TUBES GENERATION",
  logo:"LOGO AGGLO TUBES GENERATION.png",
@@ -429,6 +889,7 @@ window.AGGLO_SHOWS = [
  tags:"GÉNÉRATION • HITS • SOUVENIRS",
  wednesday:"10H – 12H"
 },
+
 {
  name:"EURODANCE 80",
  logo:"EURODANCE 80.jpg",
@@ -437,6 +898,7 @@ window.AGGLO_SHOWS = [
  tags:"EURODANCE • ANNÉES 80 • HITS",
  wednesday:"14H – 16H"
 },
+
 {
  name:"MOOV PARTY",
  logo:"LOGO MOOV PARTY.png",
@@ -445,6 +907,7 @@ window.AGGLO_SHOWS = [
  tags:"90's • POP • CLUB • PARTY",
  wednesday:"18H – 19H"
 },
+
 {
  name:"BRITISH CONNECTION",
  logo:"logo british connection.jpg",
@@ -453,6 +916,7 @@ window.AGGLO_SHOWS = [
  tags:"BRITISH POP • ROCK • NEW WAVE • HITS",
  wednesday:"20H – 22H"
 },
+
 {
  name:"HOUSE MUSIC",
  logo:"LOGO HOUSE MUSIC.png",
@@ -463,14 +927,16 @@ window.AGGLO_SHOWS = [
  tuesday:"20H – 22H",
  friday:"20H – 22H"
 },
+
 {
  name:"DANCE FEVER",
  logo:"logo dance fever.png",
  initials:"DF",
- description:"DANCE FEVER vous donne rendez-vous pour deux heures de musiquemixée par les plus grands deejays ! Retrouvez les vieux tubes dance,  les grands classiques des clubs et les sons incontournables pour faire vibrer vos soirées.",
+ description:"DANCE FEVER vous donne rendez-vous pour deux heures de musique mixée par les plus grands deejays ! Retrouvez les vieux tubes dance, les grands classiques des clubs et les sons incontournables pour faire vibrer vos soirées.",
  tags:"FUNK • DISCO • DANCE",
  thursday:"20H – 22H"
 },
+
 {
  name:"CLUB COLLECTION",
  logo:"LOGO CLUB COLLECTION.png",
@@ -482,6 +948,7 @@ window.AGGLO_SHOWS = [
  thursday:"14H – 16H",
  friday:"14H – 16H"
 },
+
 {
  name:"BACK TO 80s",
  logo:"LOGO BACK TO 80s.png",
@@ -489,25 +956,34 @@ window.AGGLO_SHOWS = [
  description:"BELLE BOUTIQUE PARIS vous propose BACK TO 80s, un mix musical au cœur des années 80 ! Retrouvez les plus grands tubes, les artistes incontournables et les mélodies cultes qui ont marqué cette décennie. Une heure de musique et de souvenirs sur AGGLORADIO !",
  tags:"ANNÉES 80 • POP • DANCE • HITS",
  friday:"09H – 10H"
-},
+}
+
 ];
+</script>
+<script>
+
 /* LOGO DE REMPLACEMENT */
 
 window.createShowPlaceholder = function(initials){
- const div=document.createElement("div");
- div.className="show-placeholder";
- div.textContent=initials;
+
+ const div = document.createElement("div");
+
+ div.className = "show-placeholder";
+ div.textContent = initials;
+
  return div;
 };
 
 /* HORAIRES DES ÉMISSIONS */
 
 window.createShowSchedule = function(show){
- const box=document.createElement("div");
- box.className="show-schedule";
 
- const heading=document.createElement("strong");
- heading.textContent="HORAIRES DE DIFFUSION";
+ const box = document.createElement("div");
+ box.className = "show-schedule";
+
+ const heading = document.createElement("strong");
+ heading.textContent = "HORAIRES DE DIFFUSION";
+
  box.appendChild(heading);
 
  [
@@ -520,48 +996,56 @@ window.createShowSchedule = function(show){
   ["SAMEDI",show.saturday],
   ["DIMANCHE",show.sunday]
  ].forEach(([day,time])=>{
+
   if(time){
-   const line=document.createElement("div");
-   line.textContent=day+" : "+time;
+
+   const line = document.createElement("div");
+   line.textContent = day + " : " + time;
+
    box.appendChild(line);
   }
+
  });
 
  return box;
 };
 
-/* AFFICHAGE DES 17 ÉMISSIONS */
+/* AFFICHAGE DES ÉMISSIONS */
 
 window.displayShows = function(){
- const grid=document.getElementById("showsGrid");
+
+ const grid = document.getElementById("showsGrid");
+
  if(!grid)return;
 
- grid.innerHTML="";
+ grid.innerHTML = "";
 
  window.AGGLO_SHOWS.forEach(show=>{
-  const card=document.createElement("article");
-  card.className="show-card";
 
-  const img=document.createElement("img");
-  img.className="show-logo";
-  img.src=window.AGGLO_RAW+encodeURIComponent(show.logo);
-  img.alt="Logo "+show.name;
-  img.loading="lazy";
+  const card = document.createElement("article");
+  card.className = "show-card";
 
-  img.onerror=function(){
-   this.onerror=null;
+  const img = document.createElement("img");
+
+  img.className = "show-logo";
+  img.src = window.AGGLO_RAW + encodeURIComponent(show.logo);
+  img.alt = "Logo " + show.name;
+  img.loading = "lazy";
+
+  img.onerror = function(){
+   this.onerror = null;
    this.replaceWith(window.createShowPlaceholder(show.initials));
   };
 
-  const title=document.createElement("h3");
-  title.textContent=show.name;
+  const title = document.createElement("h3");
+  title.textContent = show.name;
 
-  const description=document.createElement("p");
-  description.textContent=show.description;
+  const description = document.createElement("p");
+  description.textContent = show.description;
 
-  const tags=document.createElement("div");
-  tags.className="show-tags";
-  tags.textContent=show.tags;
+  const tags = document.createElement("div");
+  tags.className = "show-tags";
+  tags.textContent = show.tags;
 
   card.append(
    img,
@@ -572,375 +1056,548 @@ window.displayShows = function(){
   );
 
   grid.appendChild(card);
+
  });
+
 };
 
 /* DÉFILEMENT DES UNIVERS MUSICAUX */
 
 window.displayMusicalLogos = function(){
- const track=document.getElementById("logosTrack");
+
+ const track = document.getElementById("logosTrack");
+
  if(!track)return;
 
- track.innerHTML="";
+ track.innerHTML = "";
 
- const group=document.createElement("div");
- group.className="logos-group";
+ const group = document.createElement("div");
+ group.className = "logos-group";
 
  window.AGGLO_SHOWS.forEach(show=>{
-  const img=document.createElement("img");
 
-  img.src=window.AGGLO_RAW+encodeURIComponent(show.logo);
-  img.alt="Univers musical "+show.name;
-  img.title=show.name;
-  img.loading="lazy";
+  const img = document.createElement("img");
 
-  img.onerror=function(){
-   this.style.display="none";
+  img.src = window.AGGLO_RAW + encodeURIComponent(show.logo);
+  img.alt = "Univers musical " + show.name;
+  img.title = show.name;
+  img.loading = "lazy";
+
+  img.onerror = function(){
+   this.style.display = "none";
   };
 
   group.appendChild(img);
+
  });
 
- const clone=group.cloneNode(true);
+ const clone = group.cloneNode(true);
  clone.setAttribute("aria-hidden","true");
 
  track.append(group,clone);
+
 };
 
-/* CONSTRUCTION DE LA GRILLE DES PROGRAMMES */
+/* CONSTRUCTION DE LA NOUVELLE GRILLE DES PROGRAMMES */
 
 window.createProgramGrid = function(){
- const container=document.getElementById("programColumns");
+
+ const container = document.getElementById("programColumns");
+
  if(!container)return;
 
- container.innerHTML="";
+ container.innerHTML = "";
 
- const days=[
-{
- name:"LUNDI",
- type:"blue-day",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
-  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
-  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
-  return program;
- })
-},
- {
- name:"MARDI",
- type:"",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
-  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
-  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
-  return program;
- })
-},
+ /* LES 7 JOURS DE PROGRAMMATION */
+
+ const days = [
+
   {
- name:"MERCREDI",
- type:"blue-day",
- programs:window.AGGLO_WEEKDAY.map(program=>{
-  if(program.start===780){
-   return {...program,name:"TOP RADIO"};
-  }
-  if(program.start===960){
-   return {...program,name:"EXTRA CLUB"};
-  }
-  return program;
- })
-},
+   name:"LUNDI",
+   type:"blue-day",
+
+   programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+
+    if(program.start===840)
+     return {...program,name:"CLUB COLLECTION"};
+
+    if(program.start===1200)
+     return {...program,name:"HOUSE MUSIC"};
+
+    return program;
+
+   })
+  },
+
   {
- name:"JEUDI",
- type:"",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
-  if(program.start===840){
-   return {...program,name:"CLUB COLLECTION"};
-  }
-  if(program.start===1200){
-   return {...program,name:"DANCE FEVER"};
-  }
-  return program;
- })
-},
- {
- name:"VENDREDI",
- type:"blue-day",
- programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
-  if(program.start===540)return {...program,name:"BACK TO 80s"};
-  if(program.start===840)return {...program,name:"CLUB COLLECTION"};
-  if(program.start===1200)return {...program,name:"HOUSE MUSIC"};
-  return program;
- })
-},
+   name:"MARDI",
+   type:"",
+
+   programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+
+    if(program.start===840)
+     return {...program,name:"CLUB COLLECTION"};
+
+    if(program.start===1200)
+     return {...program,name:"HOUSE MUSIC"};
+
+    return program;
+
+   })
+  },
+
+  {
+   name:"MERCREDI",
+   type:"blue-day",
+
+   programs:window.AGGLO_WEEKDAY.map(program=>{
+
+    if(program.start===780)
+     return {...program,name:"TOP RADIO"};
+
+    if(program.start===960)
+     return {...program,name:"EXTRA CLUB"};
+
+    return program;
+
+   })
+  },
+
+  {
+   name:"JEUDI",
+   type:"",
+
+   programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+
+    if(program.start===840)
+     return {...program,name:"CLUB COLLECTION"};
+
+    if(program.start===1200)
+     return {...program,name:"DANCE FEVER"};
+
+    return program;
+
+   })
+  },
+
+  {
+   name:"VENDREDI",
+   type:"blue-day",
+
+   programs:window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+
+    if(program.start===540)
+     return {...program,name:"BACK TO 80s"};
+
+    if(program.start===840)
+     return {...program,name:"CLUB COLLECTION"};
+
+    if(program.start===1200)
+     return {...program,name:"HOUSE MUSIC"};
+
+    return program;
+
+   })
+  },
+
   {
    name:"SAMEDI",
    type:"",
    programs:window.AGGLO_SATURDAY
   },
+
   {
    name:"DIMANCHE",
    type:"blue-day",
    programs:window.AGGLO_SUNDAY
   }
+
  ];
 
- days.forEach(day=>{
-  const section=document.createElement("div");
-  section.className="program-day "+day.type;
+ /* NAVIGATION DES JOURS */
 
-  const heading=document.createElement("h3");
-  heading.textContent=day.name;
-  section.appendChild(heading);
+ const navigation = document.createElement("div");
 
-  day.programs.forEach(program=>{
-   const item=document.createElement("div");
-   item.className="program-item";
+ navigation.className = "program-day-nav";
 
-   const time=document.createElement("div");
-   time.className="program-time";
-   time.textContent=program.time;
-   item.appendChild(time);
+ navigation.setAttribute(
+  "aria-label",
+  "Choisir un jour de programmation"
+ );
 
-   if(program.night){
-    const night=document.createElement("div");
-    night.className="program-night";
+ /* CONTENEUR DU PROGRAMME */
 
-    const img=document.createElement("img");
-    img.src=window.AGGLO_RAW+
-     encodeURIComponent("logo programme de nuit.png");
-    img.alt="Programme de nuit";
+ const display = document.createElement("div");
 
-    img.onerror=function(){
-     this.style.display="none";
-    };
+ display.className = "program-day-display";
 
-    night.appendChild(img);
-    item.appendChild(night);
+ container.append(navigation,display);
 
-   }else if(program.name==="RÉVEIL MATIN AGGLORADIO"){
-    const placeholder=document.createElement("div");
-    placeholder.className="program-placeholder";
+ /* AFFICHAGE DU JOUR SÉLECTIONNÉ */
 
-    const img=document.createElement("img");
-    img.src=window.AGGLO_RAW+
-     encodeURIComponent("LOGO REVEIL MATIN AGGLORADIO.png");
-    img.alt="Réveil Matin AGGLORADIO";
+ function showDay(index){
 
-    img.onerror=function(){
-     this.style.display="none";
-    };
+  /* ACTIVATION DU BOUTON */
 
-    const label=document.createElement("span");
-    label.textContent=program.name;
+  navigation.querySelectorAll("button").forEach((btn,i)=>{
 
-    placeholder.append(img,label);
-    item.appendChild(placeholder);
+   const active = i === index;
 
-   }else{
-    const label=document.createElement("div");
-    label.className="program-name";
-    label.textContent=program.name;
-    item.appendChild(label);
-   }
+   btn.classList.toggle("active",active);
 
-   section.appendChild(item);
+   btn.setAttribute(
+    "aria-pressed",
+    String(active)
+   );
+
   });
 
-  container.appendChild(section);
+  /* SUPPRESSION DE L'AFFICHAGE PRÉCÉDENT */
+
+  display.innerHTML = "";
+
+  const day = days[index];
+
+  /* CRÉATION DU JOUR */
+
+  const section = document.createElement("div");
+
+  section.className = "program-day " + day.type;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = day.name;
+
+  section.appendChild(heading);
+
+  /* AFFICHAGE DES PROGRAMMES */
+
+  day.programs.forEach(program=>{
+
+   const item = document.createElement("div");
+
+   item.className = "program-item";
+
+   /* HORAIRES */
+
+   const time = document.createElement("div");
+
+   time.className = "program-time";
+
+   time.textContent = program.time;
+
+   /* NOM DU PROGRAMME */
+
+   const label = document.createElement("div");
+
+   label.className = "program-name";
+
+   label.textContent = program.name;
+
+   /*
+    Tous les programmes sont affichés
+    de manière identique.
+    Aucun logo dans la grille.
+   */
+
+   item.append(time,label);
+
+   section.appendChild(item);
+
+  });
+
+  display.appendChild(section);
+
+ }
+
+ /* CRÉATION DES 7 BOUTONS */
+
+ days.forEach((day,index)=>{
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+
+  button.textContent = day.name;
+
+  button.addEventListener("click",()=>{
+
+   showDay(index);
+
+  });
+
+  navigation.appendChild(button);
+
  });
+
+ /* AFFICHAGE DU LUNDI PAR DÉFAUT */
+
+ showDay(0);
+
 };
+
+</script>
 /* HORLOGE ET DATE */
 
 function updateClock(){
- const now=new Date();
 
- const clock=document.getElementById("clock");
- const date=document.getElementById("date");
+ const now = new Date();
+
+ const clock = document.getElementById("clock");
+ const date = document.getElementById("date");
 
  if(clock){
-  clock.textContent=now.toLocaleTimeString("fr-FR");
+  clock.textContent = now.toLocaleTimeString("fr-FR");
  }
 
  if(date){
-  date.textContent=now.toLocaleDateString("fr-FR",{
+  date.textContent = now.toLocaleDateString("fr-FR",{
    weekday:"long",
    day:"numeric",
    month:"long",
    year:"numeric"
   });
  }
+
 }
 
 updateClock();
+
 setInterval(updateClock,1000);
+
 
 /* ANNÉE AUTOMATIQUE */
 
-document.getElementById("year").textContent=
+document.getElementById("year").textContent =
  new Date().getFullYear();
+
 
 /* LECTEUR RADIO */
 
-const radio=document.getElementById("radio");
-const button=document.getElementById("playButton");
-const status=document.getElementById("status");
-const equalizer=document.getElementById("equalizer");
+const radio = document.getElementById("radio");
+const button = document.getElementById("playButton");
+const status = document.getElementById("status");
+const equalizer = document.getElementById("equalizer");
 
 button.addEventListener("click",async()=>{
+
  if(radio.paused){
-  status.textContent="Connexion à AGGLORADIO...";
+
+  status.textContent = "Connexion à AGGLORADIO...";
 
   try{
+
    await radio.play();
+
   }catch(error){
+
    console.error(error);
-   status.textContent=
+
+   status.textContent =
     "Impossible de démarrer le flux. Réessayez.";
+
   }
+
  }else{
+
   radio.pause();
+
  }
+
 });
 
+
+/* ÉTAT DU LECTEUR */
+
 radio.addEventListener("playing",()=>{
- button.textContent="⏸ METTRE EN PAUSE";
- status.textContent="Vous écoutez AGGLORADIO !";
+
+ button.textContent = "⏸ METTRE EN PAUSE";
+
+ status.textContent = "Vous écoutez AGGLORADIO !";
+
  equalizer.classList.add("active");
+
 });
 
 radio.addEventListener("pause",()=>{
- button.textContent="▶ ÉCOUTER AGGLORADIO";
- status.textContent="Lecture en pause";
+
+ button.textContent = "▶ ÉCOUTER AGGLORADIO";
+
+ status.textContent = "Lecture en pause";
+
  equalizer.classList.remove("active");
+
 });
 
 radio.addEventListener("waiting",()=>{
- status.textContent="Chargement du flux audio...";
+
+ status.textContent = "Chargement du flux audio...";
+
 });
 
 radio.addEventListener("error",()=>{
- status.textContent=
+
+ status.textContent =
   "Flux momentanément indisponible. Réessayez.";
+
  equalizer.classList.remove("active");
+
 });
+
 
 /* RECHERCHE DU PROGRAMME EN COURS */
 
 function getCurrentProgram(now){
- const day=now.getDay();
- const minutes=now.getHours()*60+now.getMinutes();
+
+ const day = now.getDay();
+
+ const minutes =
+  now.getHours()*60 + now.getMinutes();
 
  let programs;
+
 
  /* LUNDI, MARDI, JEUDI ET VENDREDI */
 
  if(day===1 || day===2 || day===4 || day===5){
 
-  programs=window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
+  programs = window.AGGLO_WEEKDAY_DJ_TOCHE.map(program=>{
 
-   /* CLUB COLLECTION : 14H - 16H */
    if(program.start===840){
+
     return {...program,name:"CLUB COLLECTION"};
+
    }
 
-   /* MAISON MUSICALE SELON LE JOUR : 20H - 22H */
    if(program.start===1200){
+
     return {
      ...program,
      name:day===4 ? "DANCE FEVER" : "HOUSE MUSIC"
     };
+
    }
 
-   /* VENDREDI : BACK TO 80s */
    if(day===5 && program.start===540){
+
     return {...program,name:"BACK TO 80s"};
+
    }
 
    return program;
+
   });
+
 
  /* MERCREDI */
 
  }else if(day===3){
 
-  programs=window.AGGLO_WEEKDAY.map(program=>{
+  programs = window.AGGLO_WEEKDAY.map(program=>{
 
-   /* TOP RADIO : 13H - 14H */
    if(program.start===780){
+
     return {...program,name:"TOP RADIO"};
+
    }
 
-   /* EXTRA CLUB : 16H - 18H */
    if(program.start===960){
+
     return {...program,name:"EXTRA CLUB"};
+
    }
 
    return program;
+
   });
+
 
  /* SAMEDI */
 
  }else if(day===6){
 
-  programs=window.AGGLO_SATURDAY;
+  programs = window.AGGLO_SATURDAY;
+
 
  /* DIMANCHE */
 
  }else{
 
-  programs=window.AGGLO_SUNDAY;
+  programs = window.AGGLO_SUNDAY;
+
  }
+
 
  return programs.find(program=>
   minutes>=program.start &&
   minutes<program.end
  ) || null;
+
 }
+
 
 /* FORMAT DES HORAIRES */
 
 function formatProgramTime(minutes){
+
  if(minutes===1440)return "00H";
 
  return String(Math.floor(minutes/60)).padStart(2,"0")
   +"H"+
   String(minutes%60).padStart(2,"0");
+
 }
+
 
 /* LOGO RADIO PAR DÉFAUT */
 
-const DEFAULT_RADIO_LOGO=
- window.AGGLO_RAW+
+const DEFAULT_RADIO_LOGO =
+ window.AGGLO_RAW +
  encodeURIComponent("logo aggloradio final.png.png");
+
 
 /* ÉMISSION ACTUELLEMENT DIFFUSÉE */
 
 function updateCurrentShow(){
- const image=document.getElementById("currentShowImage");
- const name=document.getElementById("currentShowName");
- const schedule=document.getElementById("currentShowSchedule");
+
+ const image = document.getElementById("currentShowImage");
+
+ const name = document.getElementById("currentShowName");
+
+ const schedule = document.getElementById("currentShowSchedule");
 
  if(!image || !name || !schedule)return;
 
- const now=new Date();
- const day=now.getDay();
 
- const program=getCurrentProgram(now);
+ const now = new Date();
+
+ const day = now.getDay();
+
+ const program = getCurrentProgram(now);
+
 
  /* HORS ANTENNE */
 
  if(!program){
-  image.onerror=function(){
-   this.onerror=null;
+
+  image.onerror = function(){
+   this.onerror = null;
   };
 
-  image.src=DEFAULT_RADIO_LOGO;
-  name.textContent="AGGLORADIO";
-  schedule.textContent="HORS ANTENNE";
+  image.src = DEFAULT_RADIO_LOGO;
+
+  name.textContent = "AGGLORADIO";
+
+  schedule.textContent = "HORS ANTENNE";
+
   return;
+
  }
+
 
  /* JOURS */
 
- const days=[
+ const days = [
   "DIMANCHE",
   "LUNDI",
   "MARDI",
@@ -950,78 +1607,102 @@ function updateCurrentShow(){
   "SAMEDI"
  ];
 
+
  /* HORAIRES */
 
- schedule.textContent=
+ schedule.textContent =
   days[day]+" : "+
   formatProgramTime(program.start)+
   " – "+
   formatProgramTime(program.end);
 
+
  /* LOGO DE SECOURS */
 
- image.onerror=function(){
-  this.onerror=null;
-  this.src=DEFAULT_RADIO_LOGO;
+ image.onerror = function(){
+
+  this.onerror = null;
+
+  this.src = DEFAULT_RADIO_LOGO;
+
  };
+
 
  /* PROGRAMME DE NUIT */
 
  if(program.night){
-  image.src=window.AGGLO_RAW+
+
+  image.src = window.AGGLO_RAW +
    encodeURIComponent("logo programme de nuit.png");
 
-  name.textContent="PROGRAMME DE NUIT";
+  name.textContent = "PROGRAMME DE NUIT";
+
   return;
+
  }
+
 
  /* RECHERCHE DE L'ÉMISSION */
 
- const show=window.AGGLO_SHOWS.find(item=>
+ const show = window.AGGLO_SHOWS.find(item=>
   item.name===program.name
  );
 
+
  if(!show){
-  image.src=DEFAULT_RADIO_LOGO;
-  name.textContent=program.name;
+
+  image.src = DEFAULT_RADIO_LOGO;
+
+  name.textContent = program.name;
+
   return;
+
  }
+
 
  /* AFFICHAGE DU BON LOGO */
 
- image.src=window.AGGLO_RAW+
+ image.src = window.AGGLO_RAW +
   encodeURIComponent(show.logo);
 
- name.textContent=show.name;
+ name.textContent = show.name;
+
 }
 
+
 /* INITIALISATION GÉNÉRALE */
+
 
 /* AFFICHAGE DES ÉMISSIONS */
 
 window.displayShows();
 
+
 /* DÉFILEMENT DES LOGOS */
 
 window.displayMusicalLogos();
 
-/* GRILLE DES PROGRAMMES */
+
+/* NOUVELLE GRILLE DES PROGRAMMES */
 
 window.createProgramGrid();
+
 
 /* ÉMISSION ACTUELLE */
 
 updateCurrentShow();
 
+
 /* ACTUALISATION AUTOMATIQUE */
 
 setInterval(updateCurrentShow,30000);
-
-</script>
-
 <!-- COMPTEUR STATISTIQUES AGGLORADIO -->
-<script data-goatcounter="https://aggloradio.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script> 
+
+<script
+ data-goatcounter="https://aggloradio.goatcounter.com/count"
+ async
+ src="https://gc.zgo.at/count.js">
+</script>
 
 </body>
 </html>
