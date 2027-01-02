@@ -591,6 +591,332 @@ scroll-behavior:auto!important
 @keyframes connectionPulse{
     50%{opacity:.3}
 }
+
+/* =========================================
+   AGGLORADIO - REACTEUR HOLOGRAPHIQUE
+========================================= */
+
+.reactor {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    margin: 15px auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+/* HALO EXTERIEUR */
+
+.reactor::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #00baff18 0%,
+        #007bff12 45%,
+        transparent 72%
+    );
+    box-shadow:
+        0 0 25px #008cff30,
+        inset 0 0 25px #00baff20;
+}
+
+/* ANNEAUX HOLOGRAPHIQUES */
+
+.reactor-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #00baff70;
+    box-shadow:
+        0 0 8px #00baff60,
+        inset 0 0 8px #00baff30;
+}
+
+.orbit-one {
+    inset: 9px;
+    border-top: 3px solid #00d9ff;
+    border-bottom: 2px solid #007bff;
+    animation: reactorRotate 9s linear infinite;
+}
+
+.orbit-two {
+    inset: 23px;
+    border: 2px dashed #00baff90;
+    animation: reactorRotateReverse 14s linear infinite;
+}
+
+.orbit-three {
+    inset: 36px;
+    border-left: 3px solid #00e5ff;
+    border-right: 3px solid #007bff;
+    animation: reactorRotate 5s linear infinite;
+}
+
+/* EFFETS ENERGETIQUES */
+
+.reactor-energy {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.energy-one {
+    inset: 0;
+    border: 2px solid transparent;
+    border-top-color: #00eaff;
+    border-right-color: #007bff;
+    filter: drop-shadow(0 0 7px #00baff);
+    animation: reactorRotate 4s linear infinite;
+}
+
+.energy-two {
+    inset: 16px;
+    border: 1px solid transparent;
+    border-bottom-color: #00eaff;
+    border-left-color: #008cff;
+    filter: drop-shadow(0 0 5px #00baff);
+    animation: reactorRotateReverse 7s linear infinite;
+}
+
+/* NOYAU CENTRAL */
+
+.reactor-core {
+    position: relative;
+    z-index: 3;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #174d80,
+        #07182e 60%,
+        #020916
+    );
+    border: 2px solid #00baff;
+    box-shadow:
+        0 0 12px #00baff,
+        0 0 30px #007bff90,
+        inset 0 0 20px #00baff60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.core-glow {
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #00c8ff55,
+        transparent 65%
+    );
+    animation: corePulse 2.5s ease-in-out infinite;
+}
+
+.core-logo {
+    position: relative;
+    z-index: 2;
+    font-size: 31px;
+    margin-bottom: 2px;
+    filter: drop-shadow(0 0 8px #00c8ff);
+}
+
+.core-name {
+    position: relative;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px #00baff;
+}
+
+.core-name span {
+    color: #00caff;
+}
+
+.core-frequency {
+    position: relative;
+    z-index: 2;
+    color: #8ddfff;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+/* PARTICULES LUMINEUSES */
+
+.reactor-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.reactor-particles span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00eaff;
+    box-shadow: 0 0 8px 2px #00baff;
+    animation: particlePulse 2s infinite alternate;
+}
+
+.reactor-particles span:nth-child(1) {top: 12%;left: 48%}
+.reactor-particles span:nth-child(2) {top: 25%;right: 9%}
+.reactor-particles span:nth-child(3) {top: 50%;right: 2%}
+.reactor-particles span:nth-child(4) {bottom: 20%;right: 15%}
+.reactor-particles span:nth-child(5) {bottom: 8%;left: 48%}
+.reactor-particles span:nth-child(6) {bottom: 22%;left: 12%}
+.reactor-particles span:nth-child(7) {top: 48%;left: 3%}
+.reactor-particles span:nth-child(8) {top: 23%;left: 14%}
+.reactor-particles span:nth-child(9) {top: 35%;right: 4%}
+.reactor-particles span:nth-child(10) {bottom: 37%;right: 5%}
+.reactor-particles span:nth-child(11) {bottom: 10%;right: 35%}
+.reactor-particles span:nth-child(12) {top: 10%;left: 30%}
+
+/* ROTATIONS */
+
+@keyframes reactorRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes reactorRotateReverse {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes corePulse {
+    50% { opacity: .35; transform: scale(1.15); }
+}
+
+@keyframes particlePulse {
+    from { opacity: .3; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* MODE LECTURE */
+
+.reactor.active .orbit-one {
+    animation-duration: 3s;
+}
+
+.reactor.active .orbit-two {
+    animation-duration: 5s;
+}
+
+.reactor.active .orbit-three {
+    animation-duration: 2s;
+}
+
+.reactor.active .energy-one {
+    animation-duration: 1.8s;
+}
+
+.reactor.active .energy-two {
+    animation-duration: 3s;
+}
+
+.reactor.active .reactor-core {
+    box-shadow:
+        0 0 20px #00eaff,
+        0 0 45px #007bff,
+        0 0 75px #008cff70,
+        inset 0 0 25px #00baff90;
+    animation: activeCorePulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes activeCorePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+.reactor.active .reactor-particles span {
+    animation-duration: .65s;
+}
+
+/* MODE VEILLE */
+
+.reactor:not(.active) .reactor-particles span {
+    opacity: .35;
+    animation-duration: 3s;
+}
+
+/* BOUTON MUET */
+
+.mute-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #00aaff70;
+    border-radius: 50%;
+    background: #101e36;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.mute-button:hover {
+    background: #007bff;
+    box-shadow: 0 0 12px #00baff;
+}
+
+.mute-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* STATUT DU LECTEUR */
+
+.status {
+    margin-top: 15px;
+    color: #9fb4ce;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.live-indicator {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #888;
+    margin-right: 7px;
+}
+
+.live-indicator.active {
+    background: #00e676;
+    box-shadow: 0 0 10px #00e676;
+    animation: livePulse 1.2s infinite;
+}
+
+/* PETITS ECRANS */
+
+@media(max-width:600px) {
+    .reactor {
+        width: 210px;
+        height: 210px;
+    }
+
+    .reactor-core {
+        width: 102px;
+        height: 102px;
+    }
+}
+
+/* ACCESSIBILITE */
+
+@media(prefers-reduced-motion:reduce) {
+    .reactor *,
+    .reactor::before {
+        animation: none !important;
+    }
+}
 </style>
 </head>
 
@@ -627,26 +953,53 @@ scroll-behavior:auto!important
     <span class="connection-dot"></span>
     <span id="connectionText">PRÊT À ÉCOUTER</span>
 </div>
- <div class="equalizer" id="equalizer">
-  <span></span><span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span><span></span>
- </div>
+ <div class="reactor" id="reactor" aria-label="Réacteur holographique AGGLORADIO">
+  <div class="reactor-orbit orbit-one"></div>
+  <div class="reactor-orbit orbit-two"></div>
+  <div class="reactor-orbit orbit-three"></div>
+
+  <div class="reactor-energy energy-one"></div>
+  <div class="reactor-energy energy-two"></div>
+
+  <div class="reactor-core">
+    <div class="core-glow"></div>
+    <div class="core-logo">🎙️</div>
+    <div class="core-name">AGGLO<span>RADIO</span></div>
+    <div class="core-frequency">LIVE FREQUENCY</div>
+  </div>
+
+  <div class="reactor-particles">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+</div>
 
  <audio id="radio" preload="none">
   <source src="https://s3.free-shoutcast.com/stream/18122" type="audio/mpeg">
   Votre navigateur ne supporte pas la lecture audio.
  </audio>
  <div class="volume-control">
-    <label for="radioVolume">🔊 VOLUME</label>
-    <input
-        type="range"
-        id="radioVolume"
-        min="0"
-        max="100"
-        value="80"
-        aria-label="Régler le volume"
-    >
+
+  <button
+    type="button"
+    id="muteButton"
+    class="mute-button"
+    aria-label="Couper le son"
+    aria-pressed="false"
+  >🔊</button>
+
+  <label for="radioVolume">VOLUME</label>
+
+  <input
+    type="range"
+    id="radioVolume"
+    min="0"
+    max="100"
+    value="80"
+    aria-label="Régler le volume"
+  >
     <span id="volumeValue">80 %</span>
 </div>
 
@@ -1921,158 +2274,312 @@ if (yearElement) {
    LECTEUR RADIO
 ========================================= */
 
+/* =========================================
+   AGGLORADIO - NOUVEAU LECTEUR FUTURISTE
+========================================= */
+
 const radio = document.getElementById("radio");
+const button = document.getElementById("playButton");
 
 const radioVolume = document.getElementById("radioVolume");
 const volumeValue = document.getElementById("volumeValue");
+const muteButton = document.getElementById("muteButton");
 
-if (radio && radioVolume) {
-
-    radio.volume = 0.8;
-
-    radioVolume.addEventListener("input", function() {
-
-        radio.volume = Number(this.value) / 100;
-
-        if (volumeValue) {
-            volumeValue.textContent = this.value + " %";
-        }
-
-    });
-
-}
-const button = document.getElementById("playButton");
+const reactor = document.getElementById("reactor");
 const status = document.getElementById("status");
 const equalizer = document.getElementById("equalizer");
 
-if (radio && button) {
+const liveIndicator = document.getElementById("liveIndicator");
+const liveText = document.getElementById("liveText");
 
-    button.addEventListener("click", async () => {
-    if (radio.paused) {
+const connectionText = document.getElementById("connectionText");
+const connectionStatus = document.getElementById("connectionStatus");
 
-        const connectionText = document.getElementById("connectionText");
-        const connectionStatus = document.getElementById("connectionStatus");
 
-        if (status) status.textContent = "";
+/* =========================================
+   GESTION DE L'ETAT DU LECTEUR
+========================================= */
+
+function updateRadioInterface(state) {
+
+    if (state === "playing") {
+
+        button.textContent = "⏸ METTRE EN PAUSE";
+
+        if (liveIndicator) {
+            liveIndicator.classList.add("active");
+        }
+
+        if (liveText) {
+            liveText.textContent = "EN DIRECT";
+        }
+
+        if (connectionText) {
+            connectionText.textContent = "CONNECTÉ";
+        }
+
+        if (connectionStatus) {
+            connectionStatus.classList.remove("connecting", "offline");
+            connectionStatus.classList.add("active");
+        }
+
+        if (reactor) {
+            reactor.classList.add("active");
+        }
+
+        if (status) {
+            status.textContent = "";
+        }
+
+    } else if (state === "paused") {
+
+        button.textContent = "▶ ÉCOUTER AGGLORADIO";
+
+        if (liveIndicator) {
+            liveIndicator.classList.remove("active");
+        }
+
+        if (liveText) {
+            liveText.textContent = "EN PAUSE";
+        }
+
+        if (connectionText) {
+            connectionText.textContent = "EN PAUSE";
+        }
+
+        if (connectionStatus) {
+            connectionStatus.classList.remove("active", "connecting", "offline");
+        }
+
+        if (reactor) {
+            reactor.classList.remove("active");
+        }
+
+        if (status) {
+            status.textContent = "Lecture en pause";
+        }
+
+    } else if (state === "connecting") {
 
         if (connectionText) {
             connectionText.textContent = "CONNEXION EN COURS...";
         }
 
         if (connectionStatus) {
-            connectionStatus.classList.remove("active");
+            connectionStatus.classList.remove("active", "offline");
+            connectionStatus.classList.add("connecting");
         }
 
-            try {
-                await radio.play();
-            } catch (error) {
-                console.error(error);
-
-                if (status) {
-                    status.textContent =
-                        "Impossible de démarrer le flux. Réessayez.";
-                }
-            }
-        } else {
-            radio.pause();
+        if (status) {
+            status.textContent = "Chargement du flux audio...";
         }
+
+    } else if (state === "offline") {
+
+        button.textContent = "▶ ÉCOUTER AGGLORADIO";
+
+        if (liveIndicator) {
+            liveIndicator.classList.remove("active");
+        }
+
+        if (liveText) {
+            liveText.textContent = "HORS LIGNE";
+        }
+
+        if (connectionText) {
+            connectionText.textContent = "PROBLÈME DE CONNEXION";
+        }
+
+        if (connectionStatus) {
+            connectionStatus.classList.remove("active", "connecting");
+            connectionStatus.classList.add("offline");
+        }
+
+        if (reactor) {
+            reactor.classList.remove("active");
+        }
+
+        if (status) {
+            status.textContent =
+                "Flux momentanément indisponible. Réessayez.";
+        }
+    }
+
+    // Egaliseur historique non utilisé
+    if (equalizer) {
+        equalizer.classList.toggle(
+            "active",
+            state === "playing"
+        );
+    }
+}
+
+
+/* =========================================
+   MEMORISATION DU VOLUME
+========================================= */
+
+let savedVolume = 80;
+
+try {
+    const storedVolume = localStorage.getItem("aggloRadioVolume");
+
+    if (storedVolume !== null) {
+        const parsedVolume = Number(storedVolume);
+
+        if (
+            Number.isFinite(parsedVolume) &&
+            parsedVolume >= 0 &&
+            parsedVolume <= 100
+        ) {
+            savedVolume = parsedVolume;
+        }
+    }
+} catch (error) {
+    console.warn("Mémorisation du volume indisponible.");
+}
+
+if (radio && radioVolume) {
+
+    radio.volume = savedVolume / 100;
+    radioVolume.value = savedVolume;
+
+    if (volumeValue) {
+        volumeValue.textContent = savedVolume + " %";
+    }
+
+    radioVolume.addEventListener("input", function() {
+
+        const volume = Number(this.value);
+
+        radio.volume = volume / 100;
+
+        if (volumeValue) {
+            volumeValue.textContent = volume + " %";
+        }
+
+        try {
+            localStorage.setItem("aggloRadioVolume", volume);
+        } catch (error) {
+            // Le lecteur continue normalement.
+        }
+
+        updateMuteButton();
+
     });
 
-    radio.addEventListener("playing", () => {
+}
 
-    button.textContent = "⏸ METTRE EN PAUSE";
 
-    const liveIndicator = document.getElementById("liveIndicator");
-    const liveText = document.getElementById("liveText");
-    const connectionText = document.getElementById("connectionText");
-    const connectionStatus = document.getElementById("connectionStatus");
+/* =========================================
+   BOUTON MUET
+========================================= */
 
-    if (status) status.textContent = "";
+function updateMuteButton() {
 
-    if (liveIndicator) liveIndicator.classList.add("active");
-    if (liveText) liveText.textContent = "EN DIRECT";
+    if (!radio || !muteButton) return;
 
-    if (connectionText) connectionText.textContent = "CONNECTÉ";
+    const muted = radio.muted || radio.volume === 0;
 
-    if (connectionStatus) connectionStatus.classList.add("active");
+    muteButton.textContent = muted ? "🔇" : "🔊";
 
-    if (equalizer) equalizer.classList.add("active");
+    muteButton.setAttribute(
+        "aria-label",
+        muted ? "Rétablir le son" : "Couper le son"
+    );
 
-});
-    radio.addEventListener("pause", () => {
-    button.textContent = "▶ ÉCOUTER AGGLORADIO";
+    muteButton.setAttribute(
+        "aria-pressed",
+        String(radio.muted)
+    );
+}
 
-    const liveIndicator = document.getElementById("liveIndicator");
-    const liveText = document.getElementById("liveText");
+if (radio && muteButton) {
 
-    if (status) status.textContent = "Lecture en pause";
+    muteButton.addEventListener("click", function() {
 
-    if (liveIndicator) liveIndicator.classList.remove("active");
-    if (liveText) liveText.textContent = "EN PAUSE";
+        radio.muted = !radio.muted;
 
-    if (equalizer) equalizer.classList.remove("active");
-});
-   radio.addEventListener("pause", () => {
+        updateMuteButton();
 
-    button.textContent = "▶ ÉCOUTER AGGLORADIO";
+    });
 
-    const liveIndicator = document.getElementById("liveIndicator");
-    const liveText = document.getElementById("liveText");
-    const connectionText = document.getElementById("connectionText");
-    const connectionStatus = document.getElementById("connectionStatus");
+    updateMuteButton();
+}
 
-    if (liveIndicator) liveIndicator.classList.remove("active");
-    if (liveText) liveText.textContent = "EN PAUSE";
 
-    if (connectionText) connectionText.textContent = "EN PAUSE";
+/* =========================================
+   BOUTON LECTURE / PAUSE
+========================================= */
 
-    if (connectionStatus) connectionStatus.classList.remove("active");
+if (radio && button) {
 
-    if (equalizer) equalizer.classList.remove("active");
+    button.addEventListener("click", async function() {
 
-}); 
- radio.addEventListener("waiting", () => {
+        if (radio.paused) {
 
-    const connectionText = document.getElementById("connectionText");
-    const connectionStatus = document.getElementById("connectionStatus");
+            updateRadioInterface("connecting");
 
-    if (status) status.textContent = "Chargement du flux audio...";
+            try {
 
-    if (connectionText) {
-        connectionText.textContent = "MISE EN MÉMOIRE TAMPON...";
-    }
+                await radio.play();
 
-    if (connectionStatus) {
-        connectionStatus.classList.remove("active");
-    }
+            } catch (error) {
 
-    if (equalizer) equalizer.classList.remove("active");
+                console.error("Erreur de lecture :", error);
 
-});
+                updateRadioInterface("offline");
 
-    radio.addEventListener("error", () => {
+            }
 
-    button.textContent = "▶ ÉCOUTER AGGLORADIO";
+        } else {
 
-    const liveIndicator = document.getElementById("liveIndicator");
-    const liveText = document.getElementById("liveText");
-    const connectionText = document.getElementById("connectionText");
-    const connectionStatus = document.getElementById("connectionStatus");
+            radio.pause();
 
-    if (status) {
-        status.textContent = "Flux momentanément indisponible. Réessayez.";
-    }
+        }
 
-    if (liveIndicator) liveIndicator.classList.remove("active");
-    if (liveText) liveText.textContent = "HORS LIGNE";
+    });
 
-    if (connectionText) connectionText.textContent = "PROBLÈME DE CONNEXION";
 
-    if (connectionStatus) connectionStatus.classList.remove("active");
+    /* LECTURE EFFECTIVE */
 
-    if (equalizer) equalizer.classList.remove("active");
+    radio.addEventListener("playing", function() {
 
-});
+        updateRadioInterface("playing");
+
+        updateMuteButton();
+
+    });
+
+
+    /* MISE EN PAUSE */
+
+    radio.addEventListener("pause", function() {
+
+        updateRadioInterface("paused");
+
+        updateMuteButton();
+
+    });
+
+
+    /* CHARGEMENT DU FLUX */
+
+    radio.addEventListener("waiting", function() {
+
+        updateRadioInterface("connecting");
+
+    });
+
+
+    /* ERREUR DU SERVEUR */
+
+    radio.addEventListener("error", function() {
+
+        updateRadioInterface("offline");
+
+    });
+
 }
 
 
