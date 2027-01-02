@@ -1478,10 +1478,10 @@ window.createProgramGrid = function(){
 
 
 // AFFICHAGE AUTOMATIQUE DU JOUR ACTUEL
-const today = new Date().getDay();
-const todayIndex = (today + 6) % 7;
+const today = new Date();
+const todayIndex = (today.getDay() + 6) % 7;
 
-showDay(todayIndex); 
+showDay(todayIndex);
 };
 
 
