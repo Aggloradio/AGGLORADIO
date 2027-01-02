@@ -137,6 +137,28 @@ border-radius:5px
 @keyframes equalize{to{height:40px}}
 
 audio{width:100%;margin:10px 0}
+.volume-control{
+display:flex;
+align-items:center;
+gap:12px;
+margin:15px 0 5px;
+color:#b9c9df;
+font-size:12px;
+font-weight:bold;
+}
+
+.volume-control input{
+flex:1;
+accent-color:#00baff;
+cursor:pointer;
+min-width:0;
+}
+
+.volume-control span{
+min-width:38px;
+color:#00baff;
+text-align:right;
+}
 
 .play-button{
 width:100%;
@@ -145,9 +167,25 @@ background:linear-gradient(90deg,#007bff,#00c8ff);
 color:white;
 font-size:17px;
 font-weight:bold;
-padding:16px;
+padding:17px;
 border-radius:40px;
-cursor:pointer
+cursor:pointer;
+box-shadow:0 0 18px #008cff55;
+transition:transform .2s,box-shadow .2s;
+}
+
+.play-button:hover{
+transform:scale(1.02);
+box-shadow:0 0 25px #008cff99;
+}
+
+.play-button:active{
+transform:scale(.98);
+}
+
+.play-button:focus-visible{
+outline:3px solid white;
+outline-offset:4px;
 }
 
 .status{
@@ -529,6 +567,18 @@ scroll-behavior:auto!important
   <source src="https://s3.free-shoutcast.com/stream/18122" type="audio/mpeg">
   Votre navigateur ne supporte pas la lecture audio.
  </audio>
+ <div class="volume-control">
+    <label for="radioVolume">🔊 VOLUME</label>
+    <input
+        type="range"
+        id="radioVolume"
+        min="0"
+        max="100"
+        value="80"
+        aria-label="Régler le volume"
+    >
+    <span id="volumeValue">80 %</span>
+</div>
 
  <button class="play-button" id="playButton">
   ▶ ÉCOUTER AGGLORADIO
@@ -1799,6 +1849,25 @@ if (yearElement) {
 ========================================= */
 
 const radio = document.getElementById("radio");
+
+const radioVolume = document.getElementById("radioVolume");
+const volumeValue = document.getElementById("volumeValue");
+
+if (radio && radioVolume) {
+
+    radio.volume = 0.8;
+
+    radioVolume.addEventListener("input", function() {
+
+        radio.volume = Number(this.value) / 100;
+
+        if (volumeValue) {
+            volumeValue.textContent = this.value + " %";
+        }
+
+    });
+
+}
 const button = document.getElementById("playButton");
 const status = document.getElementById("status");
 const equalizer = document.getElementById("equalizer");
