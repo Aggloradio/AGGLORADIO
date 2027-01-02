@@ -1618,8 +1618,8 @@ window.displayMusicalLogos = function() {
 ========================================= */
 
 window.createProgramGrid = function() {
-    const container = document.getElementById("programColumns");
 
+    const container = document.getElementById("programColumns");
     if (!container) return;
 
     container.innerHTML = "";
@@ -1685,10 +1685,10 @@ window.createProgramGrid = function() {
     container.append(navigation, display);
 
     function showDay(index) {
+
         navigation.querySelectorAll("button").forEach((btn, i) => {
-            const active = i === index;
-            btn.classList.toggle("active", active);
-            btn.setAttribute("aria-pressed", String(active));
+            btn.classList.toggle("active", i === index);
+            btn.setAttribute("aria-pressed", String(i === index));
         });
 
         display.innerHTML = "";
@@ -1723,7 +1723,6 @@ window.createProgramGrid = function() {
 
     days.forEach((day, index) => {
         const btn = document.createElement("button");
-
         btn.type = "button";
         btn.textContent = day.name;
 
@@ -1732,9 +1731,28 @@ window.createProgramGrid = function() {
         navigation.appendChild(btn);
     });
 
-    const todayIndex = (new Date().getDay() + 6) % 7;
-showDay(todayIndex);
+    // DETECTION DU JOUR EN FRANCE
+    const todayName = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long",
+        timeZone: "Europe/Paris"
+    }).format(new Date());
+
+    const dayNames = [
+        "lundi",
+        "mardi",
+        "mercredi",
+        "jeudi",
+        "vendredi",
+        "samedi",
+        "dimanche"
+    ];
+
+    const todayIndex = dayNames.indexOf(todayName.toLowerCase());
+
+    showDay(todayIndex >= 0 ? todayIndex : 0);
+
 };
+ 
 
 
 /* =========================================
