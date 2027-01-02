@@ -1732,7 +1732,8 @@ window.createProgramGrid = function() {
         navigation.appendChild(btn);
     });
 
-    showDay(0);
+    const todayIndex = (new Date().getDay() + 6) % 7;
+showDay(todayIndex);
 };
 
 
