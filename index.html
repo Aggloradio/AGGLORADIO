@@ -101,7 +101,7 @@ justify-content:center;
 font-size:60px
 }
 
-.player h1{font-size:27px;margin-bottom:8px}
+.player-logo{display:block;width:clamp(180px,55vw,300px);max-width:100%;height:auto;max-height:100px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 0 10px #008cff55)}
 .subtitle{color:#a9bdd7;margin-bottom:20px}
 
 .clock{
@@ -681,7 +681,6 @@ scroll-behavior:auto!important
     filter: drop-shadow(0 0 5px #00baff);
     animation: reactorRotateReverse 7s linear infinite;
 }
-
 /* NOYAU CENTRAL */
 
 .reactor-core {
@@ -941,7 +940,7 @@ scroll-behavior:auto!important
 <section class="player" id="ecouter">
 
 
- <h1>AGGLORADIO</h1>
+ <img class="player-logo" src="https://raw.githubusercontent.com/aggloradio/AGGLORADIO/main/logo%20aggloradio%20final.png.png" alt="Logo AGGLORADIO">
 
  <p class="subtitle">Écoutez votre webradio en direct</p>
 
@@ -964,7 +963,7 @@ scroll-behavior:auto!important
     <div class="core-glow"></div>
     <div class="core-logo">🎙️</div>
     <div class="core-name">AGGLO<span>RADIO</span></div>
-    
+
   </div>
 
   <div class="reactor-particles">
@@ -1364,7 +1363,6 @@ tags:"DJ SET • LIVE MIX",
 saturday:"20H – 22H",
 sunday:"20H – 22H"
 },
-
 {
 name:"DJ TOCHE MIXE LES TUBES FRANÇAIS",
 logo:"LOGO DJ TOCHE MIXE LES TUBES FRANCAIS.png",
@@ -2049,8 +2047,6 @@ window.displayShows = function() {
         grid.appendChild(card);
     });
 };
-
-
 /* =========================================
    DÉFILEMENT DES LOGOS MUSICAUX
 ========================================= */
@@ -2227,7 +2223,7 @@ window.createProgramGrid = function() {
     showDay(todayIndex >= 0 ? todayIndex : 0);
 
 };
- 
+
 
 
 /* =========================================
