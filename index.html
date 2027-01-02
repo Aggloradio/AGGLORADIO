@@ -189,6 +189,24 @@ outline-offset:4px;
 }
 
 .status{
+.live-indicator{
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+background:#888;
+margin-right:7px;
+}
+
+.live-indicator.active{
+background:#00e676;
+box-shadow:0 0 10px #00e676;
+animation:livePulse 1.2s infinite;
+}
+
+@keyframes livePulse{
+50%{opacity:.35}
+}
 margin-top:15px;
 color:#9fb4ce;
 font-size:13px;
@@ -584,7 +602,10 @@ scroll-behavior:auto!important
   ▶ ÉCOUTER AGGLORADIO
  </button>
 
- <p class="status" id="status" aria-live="polite"></p>
+ <p class="status" id="status" aria-live="polite">
+    <span id="liveIndicator" class="live-indicator"></span>
+    <span id="liveText">PRÊT À ÉCOUTER</span>
+</p>
 
  <div class="news-banner">
   <span>AGGLORADIO en test, la grille des programmes est en construction, le site est une version béta et est susceptible de changer, la diffusion de nos émissions débutera en 2027.</span>
@@ -1896,19 +1917,31 @@ if (radio && button) {
     });
 
     radio.addEventListener("playing", () => {
-        button.textContent = "⏸ METTRE EN PAUSE";
+    button.textContent = "⏸ METTRE EN PAUSE";
 
-        if (status) status.textContent = "Vous écoutez AGGLORADIO !";
-        if (equalizer) equalizer.classList.add("active");
-    });
+    const liveIndicator = document.getElementById("liveIndicator");
+    const liveText = document.getElementById("liveText");
 
+    if (status) status.textContent = "";
+
+    if (liveIndicator) liveIndicator.classList.add("active");
+    if (liveText) liveText.textContent = "EN DIRECT";
+
+    if (equalizer) equalizer.classList.add("active");
+});
     radio.addEventListener("pause", () => {
-        button.textContent = "▶ ÉCOUTER AGGLORADIO";
+    button.textContent = "▶ ÉCOUTER AGGLORADIO";
 
-        if (status) status.textContent = "Lecture en pause";
-        if (equalizer) equalizer.classList.remove("active");
-    });
+    const liveIndicator = document.getElementById("liveIndicator");
+    const liveText = document.getElementById("liveText");
 
+    if (status) status.textContent = "Lecture en pause";
+
+    if (liveIndicator) liveIndicator.classList.remove("active");
+    if (liveText) liveText.textContent = "EN PAUSE";
+
+    if (equalizer) equalizer.classList.remove("active");
+});
     radio.addEventListener("waiting", () => {
         if (status) status.textContent = "Chargement du flux audio...";
     });
